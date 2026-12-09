@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import importlib.util
+import os
 import sys
 import tempfile
 import unittest
@@ -90,7 +92,42 @@ class BuildInfoTest(unittest.TestCase):
         self.assertEqual(buildinfo.full_version("1.0.0-SNAPSHOT", self.info(sha)), "1.0.0-SNAPSHOT+f0112bf")
         self.assertEqual(buildinfo.full_version("1.0.0-SNAPSHOT", self.info(sha, True)), "1.0.0-SNAPSHOT+f0112bf.dirty")
         self.assertEqual(buildinfo.full_version("1.0.0-SNAPSHOT", self.info()), "1.0.0-SNAPSHOT+src-0123456789ab")
-        self.assertEqual(buildinfo.numeric_version("1.2.3-SNAPSHOT", self.info()), "1.2.3.12")
+        self.assertEqual(buildinfo.numeric_version("1.2.3-SNAPSHOT", self.info()), "1.2.3.120")
+        self.assertEqual(buildinfo.numeric_version("1.2.3-rc.2", self.info()), "1.2.3.122")
+        self.assertEqual(buildinfo.numeric_version("1.2.3", self.info()), "1.2.3.129")
+        for bad in ("1.2", "1.2.3-beta", "1.2.3-rc.0", "1.2.3-SNAPSHOT+x"):
+            with self.assertRaises(ValueError, msg=bad):
+                buildinfo.numeric_version(bad, self.info())
+
+    def test_upgrade_order(self) -> None:
+        """Each build in a typical release cycle must install over the previous one."""
+        def version(base: str, commits: int) -> tuple[int, ...]:
+            info = buildinfo.SourceInfo("local", "x", "x", False, "main", None, commits, "src-0")
+            return tuple(int(part) for part in buildinfo.numeric_version(base, info).split("."))
+
+        cycle = [("1.0.0-SNAPSHOT", 40), ("1.0.0-SNAPSHOT", 41), ("1.0.0-rc.1", 41), ("1.0.0-SNAPSHOT", 42),
+                 ("1.0.0-rc.2", 43), ("1.0.0", 43), ("1.0.1-SNAPSHOT", 44)]
+        versions = [version(base, commits) for base, commits in cycle]
+        self.assertEqual(versions, sorted(versions))
+        self.assertEqual(len(set(versions)), len(versions))
+        with self.assertRaises(ValueError):
+            version("1.0.0", 6554)
+
+    def test_source_hash_covers_packaged_inputs(self) -> None:
+        spec = importlib.util.spec_from_file_location("shx_build", ROOT / "build.py")
+        build = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build)
+        files = {Path(os.path.relpath(f, ROOT)).as_posix() for f in build.source_files()}
+        for name in ("build.py", "project.properties", "src/shx_theme/theme.py", "assets/icon.png"):
+            self.assertIn(name, files)
+        self.assertTrue({"LICENSE", "../LICENSE"} & files, "LICENSE")
+
+    def test_source_hash_accepts_files_outside_the_project(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "proj"
+            root.mkdir()
+            (Path(tmp) / "LICENSE").write_text("MIT\n")
+            self.assertRegex(buildinfo.source_hash(root, [Path(tmp) / "LICENSE"]), r"^src-[0-9a-f]{12}$")
 
     def test_source_hash_ignores_line_endings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

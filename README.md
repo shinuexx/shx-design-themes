@@ -32,7 +32,7 @@ cd visual-studio && python build.py   # Python 3.10+, no Visual Studio SDK
 cd vscode && npm ci && npm run build  # Node 20+
 ```
 
-Every build generates BuildInfo (like `shx.build-info` in the ShX Minecraft plugins), checks its output (known colour ids, WCAG contrast) and writes a `build/preview.html` preview.
+Every build generates BuildInfo (like `shx.build-info` in the ShX Minecraft plugins), checks its output (known colour ids; contrast: text and syntax at least 4.5:1 (WCAG AA), comments and line numbers deliberately only 3:1, below AA) and writes a `build/preview.html` preview.
 
 ## CI and releases
 

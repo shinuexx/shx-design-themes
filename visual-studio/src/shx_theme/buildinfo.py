@@ -61,7 +61,8 @@ def source_hash(root: Path, files: list[Path]) -> str:
     """SHA-256 over sorted relative paths and contents, CRLF normalised to LF in text files,
     so a Windows checkout with autocrlf hashes the same as a Linux one."""
     digest = hashlib.sha256()
-    entries = sorted((f.relative_to(root).as_posix(), f) for f in files if f.is_file())
+    # relpath, not relative_to: inputs may live outside the project (the monorepo's LICENSE).
+    entries = sorted((Path(os.path.relpath(f, root)).as_posix(), f) for f in files if f.is_file())
     for rel, path in entries:
         data = path.read_bytes()
         if _is_text(data):
@@ -118,13 +119,38 @@ def full_version(base: str, info: SourceInfo) -> str:
     return f"{base}+{ident}{'.dirty' if info.git_dirty else ''}"
 
 
-def numeric_version(base: str, info: SourceInfo) -> str:
-    """The VSIX Identity version must be numeric: X.Y.Z.<commit count>, so every new commit
-    installs over the previous build and a release installs over its snapshots."""
-    match = re.match(r"^(\d+)\.(\d+)\.(\d+)", base)
+VERSION_PATTERN = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-SNAPSHOT|-rc\.([1-9]\d*))?$")
+MAX_REVISION = 65535
+
+
+def channel_rank(base: str) -> int:
+    """Orders the builds of one commit: snapshot 0, rc.1..rc.8 -> 1..8 (rc.9+ count as 8), release 9."""
+    match = VERSION_PATTERN.match(base)
     if not match:
-        raise ValueError(f"Version must start with X.Y.Z, got {base!r}")
-    return f"{match.group(1)}.{match.group(2)}.{match.group(3)}.{min(info.commit_count, 65534)}"
+        raise ValueError(f"Version must be X.Y.Z, X.Y.Z-SNAPSHOT or X.Y.Z-rc.N, got {base!r}")
+    if base.endswith("-SNAPSHOT"):
+        return 0
+    if match.group(4):
+        return min(int(match.group(4)), 8)
+    return 9
+
+
+def numeric_version(base: str, info: SourceInfo) -> str:
+    """The VSIX Identity version, which Visual Studio requires to be numeric: X.Y.Z.R with
+    R = commit count * 10 + channel rank.
+
+    Upgrade strategy: a build from a later commit always has a higher R, and for the same commit a
+    release outranks its release candidates, which outrank snapshots, so each of them installs over
+    the one before. Two builds of the same commit and channel (a rebuild, or a dirty working tree)
+    get the same version: uninstall the old one first. Without git the commit count is 0.
+    """
+    rank = channel_rank(base)
+    revision = info.commit_count * 10 + rank
+    if revision > MAX_REVISION:
+        raise ValueError(f"VSIX revision {revision} exceeds {MAX_REVISION}: too many commits for X.Y.Z.R")
+    match = VERSION_PATTERN.match(base)
+    assert match
+    return f"{match.group(1)}.{match.group(2)}.{match.group(3)}.{revision}"
 
 
 @dataclass(frozen=True)
@@ -183,7 +209,7 @@ def render_module(info: BuildInfo) -> str:
 NAME = {lit(info.name)}
 # Full version: X.Y.Z for releases, X.Y.Z-SNAPSHOT+sha for snapshots.
 VERSION = {lit(info.version)}
-# Numeric version written to the VSIX manifest (Visual Studio requires digits only).
+# VSIX manifest version X.Y.Z.R, R = commit count * 10 + channel rank (snapshot 0, rc.N N, release 9).
 VSIX_VERSION = {lit(info.vsix_version)}
 # release, prerelease, snapshot (CI without a tag) or local.
 CHANNEL = {lit(info.channel)}

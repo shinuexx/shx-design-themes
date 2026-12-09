@@ -28,6 +28,14 @@ RELEASE_VERSION=1.0.0 npm run build   # release
 npm test
 ```
 
-Node 20+. The `prebuild` hook generates `build/generated/build-info.mjs`; the build logs its `summary()`, builds the theme from `src/theme.mjs`, rejects colour ids VS Code does not register (`src/color-keys.json`, extracted from the microsoft/vscode sources) and unreadable contrast, writes `themes/ShX-color-theme.json` and `build/preview.html`, then packages the staged extension with `@vscode/vsce`. Open the `vscode/` folder in VS Code and press **F5** (`.vscode/launch.json`) for an Extension Development Host with the theme.
+Node 20+. The `prebuild` hook generates `build/generated/build-info.mjs`; the build logs its `summary()`, builds the theme from `src/theme.mjs`, rejects colour ids VS Code does not register (`src/color-keys.json`, extracted from the microsoft/vscode sources) and checks contrast: text and syntax at least 4.5:1 (WCAG AA), comments and line numbers deliberately only 3:1, below AA, writes `themes/ShX-color-theme.json` and `build/preview.html`, then packages the staged extension with `@vscode/vsce`. Open the `vscode/` folder in VS Code and press **F5** (`.vscode/launch.json`) for an Extension Development Host with the theme.
 
-BuildInfo follows `shx.build-info`: `X.Y.Z-SNAPSHOT+<sha>[.dirty]` for snapshots (`+src-<hash>` without git), `X.Y.Z` for releases, no sha in the file name; the packaged manifest gets plain `X.Y.Z`.
+BuildInfo follows `shx.build-info` (`SOURCE_HASH` covers every input of the VSIX: `package.json`, `package-lock.json`, `README.md`, `CHANGELOG.md`, the repository `LICENSE`, `scripts/`, `src/`, `assets/`): `X.Y.Z-SNAPSHOT+<sha>[.dirty]` for snapshots (`+src-<hash>` without git), `X.Y.Z` for releases, no sha in the file name.
+
+### Versions and upgrades
+
+The packaged manifest gets a semver version VS Code can order: releases `X.Y.Z`, release candidates `X.Y.Z-rc.K`, snapshots `X.Y.Z-dev.<commit count>`, so for one `X.Y.Z` the order is `dev` < `rc` < release and `dev.N` grows with every commit.
+
+- **Install from VSIX** always replaces the installed version, in any order and also for the same number (VS Code: "Installing a VSIX extension shall replace the existing extension always").
+- `code --install-extension` refuses an older version without `--force`, e.g. a `dev` build made after an RC of the same `X.Y.Z`.
+- The Marketplace accepts only `X.Y.Z`: publish releases only; RC and snapshot VSIX files are for sideloading and GitHub Releases.

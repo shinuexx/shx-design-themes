@@ -7,6 +7,8 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ### Added
 
+- Manifest versions `X.Y.Z`, `X.Y.Z-rc.K` and `X.Y.Z-dev.<commit count>` for snapshots, ordered dev < rc < release
+  by semver; `SOURCE_HASH` covers every packaged input (lockfile, README, CHANGELOG, licence).
 - Part of the [shx-design-themes](https://github.com/shinuexx/shx-design-themes) monorepo: the VSIX is named
   `ShX-Theme-VSCode-<version>.vsix` and includes the MIT licence; `.vscode/launch.json` for F5.
 - GitHub Actions: `vscode.yml` tests and builds on every change; `themes.yml` builds all themes and publishes

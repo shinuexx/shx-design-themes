@@ -3,9 +3,9 @@
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import test from 'node:test';
-import { ROOT, UNKNOWN, create, fullVersion, manifestVersion, sourceHash, summaryOf } from '../scripts/build-info.mjs';
+import { ROOT, UNKNOWN, create, fullVersion, manifestVersion, sourceFiles, sourceHash, summaryOf } from '../scripts/build-info.mjs';
 import { Color, SHX } from '../src/palette.mjs';
 import { buildTheme, syntaxOf } from '../src/theme.mjs';
 
@@ -54,7 +54,39 @@ test('versions follow shx.build-info', () => {
   assert.equal(fullVersion('1.0.0-SNAPSHOT', info('f0112bf')), '1.0.0-SNAPSHOT+f0112bf');
   assert.equal(fullVersion('1.0.0-SNAPSHOT', info('f0112bf', true)), '1.0.0-SNAPSHOT+f0112bf.dirty');
   assert.equal(fullVersion('1.0.0-SNAPSHOT', info(UNKNOWN)), '1.0.0-SNAPSHOT+src-0123456789ab');
-  assert.equal(manifestVersion('1.2.3-SNAPSHOT'), '1.2.3');
+  assert.equal(manifestVersion('1.2.3-SNAPSHOT', 45), '1.2.3-dev.45');
+  assert.equal(manifestVersion('1.2.3-rc.2', 45), '1.2.3-rc.2');
+  assert.equal(manifestVersion('1.2.3', 45), '1.2.3');
+  for (const bad of ['1.2', '1.2.3-beta', '1.2.3-rc.0', '1.2.3-SNAPSHOT+x']) {
+    assert.throws(() => manifestVersion(bad, 1), /Version must be/, bad);
+  }
+});
+
+test('manifest versions of a release cycle follow semver precedence: dev < rc < release', () => {
+  // Same comparison VS Code applies (semver): numeric identifiers numerically, others in ASCII order.
+  const parse = (v) => {
+    const [core, pre] = v.split('-');
+    return { core: core.split('.').map(Number), pre: pre ? pre.split('.') : null };
+  };
+  const compare = (a, b) => {
+    const x = parse(a), y = parse(b);
+    for (let i = 0; i < 3; i++) if (x.core[i] !== y.core[i]) return x.core[i] - y.core[i];
+    if (!x.pre || !y.pre) return (x.pre ? -1 : 0) - (y.pre ? -1 : 0);
+    for (let i = 0; i < Math.max(x.pre.length, y.pre.length); i++) {
+      const [p, q] = [x.pre[i], y.pre[i]];
+      if (p === undefined || q === undefined) return p === undefined ? -1 : 1;
+      if (p === q) continue;
+      const [np, nq] = [/^\d+$/.test(p), /^\d+$/.test(q)];
+      if (np && nq) return Number(p) - Number(q);
+      if (np !== nq) return np ? -1 : 1;
+      return p < q ? -1 : 1;
+    }
+    return 0;
+  };
+  const cycle = [['1.0.0-SNAPSHOT', 40], ['1.0.0-SNAPSHOT', 41], ['1.0.0-rc.1', 41], ['1.0.0-rc.2', 43],
+    ['1.0.0', 43], ['1.0.1-SNAPSHOT', 44]].map(([base, n]) => manifestVersion(base, n));
+  assert.deepEqual([...cycle].sort(compare), cycle);
+  assert.equal(new Set(cycle).size, cycle.length);
 });
 
 test('summary matches the generated module format', () => {
@@ -62,6 +94,15 @@ test('summary matches the generated module format', () => {
   const b = create(pkg, { channel: 'local', gitSha: UNKNOWN, gitShaShort: UNKNOWN, gitDirty: false, gitRef: UNKNOWN,
     commitTime: null, sourceHash: 'src-0123456789ab' });
   assert.equal(summaryOf(b), 'ShX Theme 1.0.0-SNAPSHOT+src-0123456789ab (local, unknown, src-0123456789ab)');
+});
+
+test('source hash covers every packaged input', () => {
+  const files = sourceFiles().map((f) => relative(ROOT, f).split(sep).join('/'));
+  for (const f of ['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md', 'scripts/build.mjs', 'src/theme.mjs',
+    'assets/icon.png']) {
+    assert.ok(files.includes(f), f);
+  }
+  assert.ok(files.some((f) => f === 'LICENSE' || f === '../LICENSE'), 'LICENSE');
 });
 
 test('source hash ignores line endings', () => {

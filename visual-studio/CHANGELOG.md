@@ -7,6 +7,8 @@ All notable changes to the ShX theme. Format: [Keep a Changelog](https://keepach
 
 ### Added
 
+- VSIX version `X.Y.Z.R` with `R = commit count × 10 + channel` (snapshot 0, `rc.K`, release 9), so every later
+  build installs over the previous one; `SOURCE_HASH` covers every packaged input, including the licence.
 - Part of the [shx-design-themes](https://github.com/shinuexx/shx-design-themes) monorepo: the VSIX is named
   `ShX-Theme-VisualStudio-<version>.vsix` and includes the MIT licence.
 - GitHub Actions: `visual-studio.yml` tests and builds on every change; `themes.yml` builds all themes and publishes

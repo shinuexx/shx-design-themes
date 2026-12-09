@@ -18,12 +18,17 @@ import { buildTheme } from '../src/theme.mjs';
 
 const THEME_FILE = 'themes/ShX-color-theme.json';
 
-// Text/background pairs that must stay readable, with the minimum WCAG contrast ratio.
+// Contrast thresholds. Text and syntax colours meet WCAG AA for normal-size text (4.5:1). Comments and line
+// numbers are a deliberate stylistic exception: they are de-emphasised and only need 3:1, below WCAG AA.
+const TEXT_MIN_CONTRAST = 4.5;
+const DEEMPHASISED_MIN_CONTRAST = 3;
+
+// Text/background pairs that must stay readable, with their minimum contrast ratio.
 const CONTRAST_RULES = [
   ['editor text', 'editor.foreground', 'editor.background', 7],
   ['side bar text', 'sideBar.foreground', 'sideBar.background', 7],
   ['inactive tab', 'tab.inactiveForeground', 'tab.inactiveBackground', 4.5],
-  ['line numbers', 'editorLineNumber.foreground', 'editor.background', 3],
+  ['line numbers', 'editorLineNumber.foreground', 'editor.background', DEEMPHASISED_MIN_CONTRAST],
   ['button', 'button.foreground', 'button.background', 4.5],
   ['status bar', 'statusBar.foreground', 'statusBar.background', 4.5],
   ['status bar debugging', 'statusBar.debuggingForeground', 'statusBar.debuggingBackground', 4.5],
@@ -55,18 +60,20 @@ function check(theme) {
   }
   for (const scope of SYNTAX_SCOPES) {
     const ratio = Color.hex(roleColor(theme, ['scope', scope])).contrast(editorBg);
-    if (ratio < 4.5) failures.push(`code ${scope}: ${ratio.toFixed(2)} < 4.5`);
+    if (ratio < TEXT_MIN_CONTRAST) failures.push(`code ${scope}: ${ratio.toFixed(2)} < ${TEXT_MIN_CONTRAST}`);
   }
   const comment = Color.hex(roleColor(theme, ['scope', 'comment'])).contrast(editorBg);
-  if (comment < 3) failures.push(`code comment: ${comment.toFixed(2)} < 3`);
+  if (comment < DEEMPHASISED_MIN_CONTRAST) {
+    failures.push(`code comment: ${comment.toFixed(2)} < ${DEEMPHASISED_MIN_CONTRAST} (deliberate exception, below WCAG AA)`);
+  }
   for (const [key, value] of Object.entries(theme.semanticTokenColors)) {
-    if (typeof value === 'string' && Color.hex(value).contrast(editorBg) < 4.5 && key !== 'comment') {
-      failures.push(`semantic ${key}: ${Color.hex(value).contrast(editorBg).toFixed(2)} < 4.5`);
+    if (typeof value === 'string' && Color.hex(value).contrast(editorBg) < TEXT_MIN_CONTRAST && key !== 'comment') {
+      failures.push(`semantic ${key}: ${Color.hex(value).contrast(editorBg).toFixed(2)} < ${TEXT_MIN_CONTRAST}`);
     }
   }
   if (failures.length) throw new Error(`Contrast check failed:\n  ${failures.join('\n  ')}`);
   console.log(`Checks passed: ${Object.keys(theme.colors).length} workbench colours (all known to VS Code), `
-    + `${theme.tokenColors.length} token rules, ${Object.keys(theme.semanticTokenColors).length} semantic colours, contrast OK`);
+    + `${theme.tokenColors.length} token rules, ${Object.keys(theme.semanticTokenColors).length} semantic colours, contrast OK (text and syntax >= ${TEXT_MIN_CONTRAST}:1, WCAG AA; comments and line numbers >= ${DEEMPHASISED_MIN_CONTRAST}:1 by design, below AA)`);
 }
 
 async function packageVsix(pkg, info, themeJson) {

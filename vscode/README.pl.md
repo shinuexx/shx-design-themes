@@ -33,7 +33,7 @@ npm test
 Wymaga Node 20+. `npm run build`:
 
 1. hook `prebuild` (`scripts/build-info.mjs`) generuje `build/generated/build-info.mjs` (+ `.json`), a build loguje `summary()` na starcie,
-2. buduje motyw z `src/theme.mjs` i sprawdza go: każdy klucz koloru musi istnieć w VS Code (`src/color-keys.json`: lista wyciągnięta ze źródeł microsoft/vscode), kontrast WCAG tekstu i składni,
+2. buduje motyw z `src/theme.mjs` i sprawdza go: każdy klucz koloru musi istnieć w VS Code (`src/color-keys.json`: lista wyciągnięta ze źródeł microsoft/vscode), kontrast: tekst i składnia co najmniej 4,5:1 (WCAG AA), komentarze i numery linii celowo tylko 3:1, czyli poniżej AA,
 3. zapisuje `themes/ShX-color-theme.json` i `build/preview.html` (makieta VS Code pomalowana wartościami z motywu),
 4. składa rozszerzenie w `build/extension` i pakuje je oficjalnym `@vscode/vsce`.
 
@@ -45,7 +45,25 @@ Otwórz folder `vscode/` w VS Code i naciśnij **F5** (konfiguracja jest w `.vsc
 
 ### BuildInfo
 
-Jak `shx.build-info` z pluginów MC i build motywu dla VS: `NAME`, `VERSION`, `BASE_VERSION`, `MANIFEST_VERSION`, `CHANNEL`, `GIT_SHA`, `GIT_SHA_SHORT`, `GIT_DIRTY`, `GIT_REF`, `COMMIT_TIME`, `SOURCE_HASH`, `VSCODE_TARGET`, `REPO_URL` i `summary()`. Snapshoty: `X.Y.Z-SNAPSHOT+<sha>[.dirty]` (bez gita `+src-<hash>`, ten sam algorytm co w buildzie dla VS), wydania `X.Y.Z`; nazwa pliku VSIX nie zawiera sha. `build-info.json` jest w środku VSIX, a `summary()` w opisie rozszerzenia. Manifest dostaje samo `X.Y.Z`, bo Marketplace nie przyjmuje sufiksów; ten sam numer można zainstalować ponownie przez **Install from VSIX** albo `--force`.
+Jak `shx.build-info` z pluginów MC i build motywu dla VS: `NAME`, `VERSION`, `BASE_VERSION`, `MANIFEST_VERSION`, `CHANNEL`, `GIT_SHA`, `GIT_SHA_SHORT`, `GIT_DIRTY`, `GIT_REF`, `COMMIT_TIME`, `SOURCE_HASH`, `VSCODE_TARGET`, `REPO_URL` i `summary()`. Snapshoty: `X.Y.Z-SNAPSHOT+<sha>[.dirty]` (bez gita `+src-<hash>`, ten sam algorytm co w buildzie dla VS), wydania `X.Y.Z`; nazwa pliku VSIX nie zawiera sha. `SOURCE_HASH` obejmuje wszystkie wejścia paczki: `package.json`, `package-lock.json`, `README.md`, `CHANGELOG.md`, `LICENSE` (z repo), `scripts/`, `src/` i `assets/`. `build-info.json` jest w środku VSIX, a `summary()` w opisie rozszerzenia. 
+
+### Wersje i aktualizacja
+
+Manifest dostaje wersję semver, którą VS Code umie porównać:
+
+| Build | `VERSION` (BuildInfo) | Manifest |
+|---|---|---|
+| snapshot | `1.1.0-SNAPSHOT+<sha>` | `1.1.0-dev.<liczba commitów>` |
+| release candidate | `1.1.0-rc.2` | `1.1.0-rc.2` |
+| wydanie | `1.1.0` | `1.1.0` |
+
+Według semver dla tego samego `X.Y.Z` obowiązuje kolejność `dev` < `rc` < wydanie, a `dev.N` rośnie z każdym commitem.
+
+- **Install from VSIX** w VS Code zawsze zastępuje zainstalowaną wersję, niezależnie od kolejności (tak działa VS Code: „Installing a VSIX extension shall replace the existing extension always”), także przy tym samym numerze.
+- `code --install-extension` odmawia instalacji starszej wersji bez `--force`, np. builda `dev` zrobionego po RC tego samego `X.Y.Z`.
+- Marketplace przyjmuje tylko `X.Y.Z`, więc publikować można wyłącznie wydania. Pliki RC i snapshotów są do instalacji ręcznej i do GitHub Releases.
+
+Test „manifest versions of a release cycle follow semver precedence” pilnuje tej kolejności.
 
 ## Zmiana kolorów
 

@@ -31,8 +31,18 @@ python build.py --release-version 1.0.0  # release
 python -m unittest discover -s tests
 ```
 
-Python 3.10+ standard library only; no Windows, no Visual Studio SDK. The build generates `build/generated/build_info.py` and logs its `summary()`, writes `build/ShX.vstheme`, compiles it to `build/ShX.pkgdef` (a port of the colour compiler in [microsoft/theme-converter](https://github.com/microsoft/theme-converter)), decodes the pkgdef back and checks it against the model, the 122 Fluent tokens of the [token reference](https://learn.microsoft.com/visualstudio/extensibility/ux-guidelines/theme-color-token-reference) and WCAG contrast, writes `build/preview.html`, and packages `dist/ShX-Theme-VisualStudio-<version>.vsix`.
+Python 3.10+ standard library only; no Windows, no Visual Studio SDK. The build generates `build/generated/build_info.py` and logs its `summary()`, writes `build/ShX.vstheme`, compiles it to `build/ShX.pkgdef` (a port of the colour compiler in [microsoft/theme-converter](https://github.com/microsoft/theme-converter)), decodes the pkgdef back and checks it against the model, the 122 Fluent tokens of the [token reference](https://learn.microsoft.com/visualstudio/extensibility/ux-guidelines/theme-color-token-reference) and the contrast: text and syntax at least 4.5:1 (WCAG AA), comments deliberately only 3:1, below AA, writes `build/preview.html`, and packages `dist/ShX-Theme-VisualStudio-<version>.vsix`.
 
-BuildInfo follows `shx.build-info` from the ShX Minecraft plugins: `X.Y.Z-SNAPSHOT+<sha>[.dirty]` for snapshots (`+src-<hash>` without git), `X.Y.Z` for releases, no sha in the file name. `buildinfo.json` ships inside the VSIX and `summary()` is in the extension description. The VSIX manifest needs a numeric version, so it gets `X.Y.Z.<commit count>`.
+BuildInfo follows `shx.build-info` from the ShX Minecraft plugins (`SOURCE_HASH` covers every input of the VSIX: `build.py`, `project.properties`, the repository `LICENSE`, `src/`, `assets/`): `X.Y.Z-SNAPSHOT+<sha>[.dirty]` for snapshots (`+src-<hash>` without git), `X.Y.Z` for releases, no sha in the file name. `buildinfo.json` ships inside the VSIX and `summary()` is in the extension description. 
+
+### Versions and upgrades
+
+Visual Studio needs a numeric VSIX version and installs a newer version over an older one, so the manifest gets `X.Y.Z.R` with `R = commit count × 10 + channel`: snapshot 0, `rc.K` K (`rc.9`+ count as 8), release 9. With 45 commits: `1.1.0-SNAPSHOT` → `1.1.0.450`, `1.1.0-rc.2` → `1.1.0.452`, `1.1.0` → `1.1.0.459`.
+
+- A build from a later commit always installs over an earlier one; on the same commit a release outranks its RCs, which outrank snapshots.
+- Two builds of the same commit and channel (a rebuild, a dirty tree) share the version and VSIXInstaller will not replace one with the other: uninstall first.
+- Without git the commit count is 0; above 6552 commits the build stops with an error.
+
+`test_upgrade_order` checks this order for a snapshot → RC → release cycle.
 
 Colours: palette in `src/shx_theme/palette.py`, mapping in `src/shx_theme/theme.py`. Tokens the theme does not set fall back to the built-in Dark theme.

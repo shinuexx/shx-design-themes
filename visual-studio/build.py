@@ -48,8 +48,12 @@ def read_properties(path: Path) -> dict[str, str]:
 
 
 def source_files() -> list[Path]:
-    """Files hashed into SOURCE_HASH: the theme sources, assets and build scripts."""
+    """Files hashed into SOURCE_HASH: every input of the VSIX build, i.e. the build script and
+    project properties, the theme sources and assets, and the licence packaged as LICENSE.txt.
+    The README and CHANGELOG are not packaged, so they are not inputs."""
     files = [ROOT / "build.py", ROOT / "project.properties"]
+    if LICENSE:
+        files.append(LICENSE)
     for folder in ("src", "assets"):
         files += [p for p in (ROOT / folder).rglob("*")
                   if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"]
@@ -70,7 +74,12 @@ def write_build_info(info: buildinfo.BuildInfo) -> object:
     return module
 
 
-# Text/background pairs that must stay readable, with the minimum WCAG contrast ratio.
+# Contrast thresholds. Text and syntax colours meet WCAG AA for normal-size text (4.5:1). Comments are a
+# deliberate stylistic exception: they are de-emphasised and only need 3:1, which is below WCAG AA.
+TEXT_MIN_CONTRAST = 4.5
+COMMENT_MIN_CONTRAST = 3.0
+
+# Text/background pairs that must stay readable, with their minimum contrast ratio.
 CONTRAST_RULES = [
     ("text on page", (SHELL, "TextFillPrimary"), (SHELL_INTERNAL, "EnvironmentBackground"), 7.0),
     ("text on panel", (SHELL, "TextFillPrimary"), (SHELL, "SurfaceBackgroundFillDefault"), 7.0),
@@ -144,15 +153,16 @@ def self_check(theme: Theme, pkgdef: str) -> None:
     for key in CODE_FOREGROUNDS:
         ratio = index[key].foreground.contrast(code_bg)
         log.debug("contrast %-26s %5.2f", key[1], ratio)
-        if ratio < 4.5:
-            failures.append(f"code {key[1]}: {ratio:.2f} < 4.5")
+        if ratio < TEXT_MIN_CONTRAST:
+            failures.append(f"code {key[1]}: {ratio:.2f} < {TEXT_MIN_CONTRAST}")
     comment = index[(LANGUAGE_SERVICE, "Comment")].foreground.contrast(code_bg)
-    if comment < 3.0:
-        failures.append(f"code Comment: {comment:.2f} < 3.0")
+    if comment < COMMENT_MIN_CONTRAST:
+        failures.append(f"code Comment: {comment:.2f} < {COMMENT_MIN_CONTRAST} (deliberate exception, below WCAG AA)")
     if failures:
         raise SystemExit("Contrast check failed:\n  " + "\n  ".join(failures))
-    log.info("Self-check passed: %d categories, %d colours, all 122 Fluent tokens, contrast OK",
-             len(theme.categories), decoded_total)
+    log.info("Self-check passed: %d categories, %d colours, all 122 Fluent tokens, contrast OK "
+             "(text and syntax >= %.1f:1, WCAG AA; comments >= %.0f:1 by design, below AA)",
+             len(theme.categories), decoded_total, TEXT_MIN_CONTRAST, COMMENT_MIN_CONTRAST)
 
 
 def main() -> int:

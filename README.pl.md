@@ -34,7 +34,7 @@ cd visual-studio && python build.py   # Python 3.10+, bez Visual Studio SDK
 cd vscode && npm ci && npm run build  # Node 20+
 ```
 
-Każdy build generuje BuildInfo (jak `shx.build-info` w pluginach MC), sprawdza wynik (znane klucze kolorów, kontrast WCAG) i zapisuje podgląd `build/preview.html`.
+Każdy build generuje BuildInfo (jak `shx.build-info` w pluginach MC), sprawdza wynik (znane klucze kolorów; kontrast: tekst i składnia co najmniej 4,5:1 (WCAG AA), komentarze i numery linii celowo tylko 3:1, czyli poniżej AA) i zapisuje podgląd `build/preview.html`.
 
 ## CI i wydania
 

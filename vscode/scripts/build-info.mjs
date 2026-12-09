@@ -10,7 +10,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -36,9 +36,18 @@ function walk(dir) {
   return out;
 }
 
-/** Files hashed into SOURCE_HASH: the theme sources, assets and build scripts. */
+/**
+ * Files hashed into SOURCE_HASH: every input of the VSIX build, i.e. the manifest and lockfile, the
+ * build scripts, the theme sources and assets, the packaged README and CHANGELOG, and the licence
+ * (this folder's, or the monorepo's one level up). Generated files are not inputs.
+ */
 export function sourceFiles(root = ROOT) {
-  return [join(root, 'package.json'), ...['scripts', 'src', 'assets'].flatMap((d) => walk(join(root, d)))];
+  const licence = [join(root, 'LICENSE'), join(root, '..', 'LICENSE')].find((f) => existsSync(f));
+  return [
+    ...['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md'].map((f) => join(root, f)),
+    ...(licence ? [licence] : []),
+    ...['scripts', 'src', 'assets'].flatMap((d) => walk(join(root, d))),
+  ];
 }
 
 /**
@@ -71,6 +80,7 @@ export function collect(root = ROOT, env = process.env) {
   const dirty = Boolean(sha) && Boolean(git('status', '--porcelain'));
   let ref = (inCi && env.GITHUB_REF_NAME) || git('rev-parse', '--abbrev-ref', 'HEAD');
   if (ref === 'HEAD') ref = null;
+  const count = sha ? git('rev-list', '--count', 'HEAD') : null;
 
   let channel = 'local';
   if (inCi) {
@@ -84,6 +94,7 @@ export function collect(root = ROOT, env = process.env) {
     gitDirty: dirty,
     gitRef: ref || UNKNOWN,
     commitTime,
+    commitCount: count && /^\d+$/.test(count) ? Number(count) : 0,
     sourceHash: sourceHash(root, sourceFiles(root)),
   };
 }
@@ -95,11 +106,22 @@ export function fullVersion(base, info) {
   return `${base}+${id}${info.gitDirty ? '.dirty' : ''}`;
 }
 
-/** The version written to the packaged manifest: plain X.Y.Z (the Marketplace rejects suffixes). */
-export function manifestVersion(base) {
-  const match = /^(\d+)\.(\d+)\.(\d+)/.exec(base);
-  if (!match) throw new Error(`Version must start with X.Y.Z, got ${base}`);
-  return match.slice(1, 4).join('.');
+const VERSION_PATTERN = /^(\d+\.\d+\.\d+)(?:-SNAPSHOT|-rc\.([1-9]\d*))?$/;
+
+/**
+ * The version written to the packaged manifest (semver, so VS Code can order builds):
+ *   release  X.Y.Z         the only form the Marketplace accepts
+ *   rc       X.Y.Z-rc.K
+ *   snapshot X.Y.Z-dev.N   N = commit count; "dev" sorts below "rc", so dev < rc < release
+ * "Install from VSIX" always replaces the installed build, whatever the order; the CLI
+ * (code --install-extension) refuses an older version without --force, e.g. a dev build made
+ * after an rc of the same X.Y.Z.
+ */
+export function manifestVersion(base, commitCount = 0) {
+  const match = VERSION_PATTERN.exec(base);
+  if (!match) throw new Error(`Version must be X.Y.Z, X.Y.Z-SNAPSHOT or X.Y.Z-rc.N, got ${base}`);
+  if (base.endsWith('-SNAPSHOT')) return `${match[1]}-dev.${commitCount}`;
+  return base;
 }
 
 export function summaryOf(b) {
@@ -114,7 +136,7 @@ export function create(pkg, info, releaseVersion) {
     NAME: pkg.displayName,
     VERSION: fullVersion(base, info),
     BASE_VERSION: base,
-    MANIFEST_VERSION: manifestVersion(base),
+    MANIFEST_VERSION: manifestVersion(base, info.commitCount),
     CHANNEL: info.channel,
     GIT_SHA: info.gitSha,
     GIT_SHA_SHORT: info.gitShaShort,
@@ -131,7 +153,7 @@ const DOCS = {
   NAME: 'Project name.',
   VERSION: 'Full version: X.Y.Z for releases, X.Y.Z-SNAPSHOT+sha for snapshots.',
   BASE_VERSION: 'Project version without build metadata (names the VSIX file).',
-  MANIFEST_VERSION: 'Version written to the packaged extension manifest.',
+  MANIFEST_VERSION: 'Manifest version: X.Y.Z, X.Y.Z-rc.K or X.Y.Z-dev.<commit count> for snapshots.',
   CHANNEL: 'release, prerelease, snapshot (CI without a tag) or local.',
   GIT_SHA: 'Full git commit SHA, or "unknown" without git.',
   GIT_SHA_SHORT: 'Short git commit SHA, or "unknown" without git.',
