@@ -1,0 +1,53 @@
+# ShX Design Themes
+
+[English](README.md) | **Polski**
+
+Motywy edytorów w stylu ShX Design System v1.0 („dev + dark + neon”): granatowa powłoka `#0B1020`, panele `#111827`, kod na terminalowej czerni `#070D18` i neonowe akcenty. Każdy motyw jest generowany z tokenów DS przez własny build, z tym samym przypisaniem kolorów do składni.
+
+| Motyw | Folder | Cel | Plik |
+|---|---|---|---|
+| ShX dla Visual Studio | [`visual-studio/`](visual-studio) | Visual Studio 2026 (18.x) | `ShX-Theme-VisualStudio-<wersja>.vsix` |
+| ShX dla VS Code | [`vscode/`](vscode) | VS Code 1.90+ | `ShX-Theme-VSCode-<wersja>.vsix` |
+| ShX dla JetBrains | planowany | IntelliJ IDEA, CLion, Rider… | |
+
+## Kolory
+
+| Rola | Kolor |
+|---|---|
+| akcent, typy, numer bieżącej linii | primary `#38BDF8` |
+| słowa kluczowe | secondary `#A78BFA` |
+| funkcje i metody | success `#34D399` |
+| stringi | warning `#FACC15` |
+| liczby, błędy | danger `#FB7185` |
+| preprocesor, makra, escape, debugowanie | highlight `#F472B6` |
+| operatory, `::`, `.`, `->` | teal `#50BFC2` (środek primary i success) |
+| zmienne lokalne / globalne | `#EDCAAC` / `#FA9F4D` (środek warning i danger) |
+| parametry / pola / wartości enum | jasne odmiany primary / secondary / highlight |
+| przestrzenie nazw / komentarze | `#9CA3AF` / `#6C737F` |
+
+## Budowanie
+
+Szczegóły w README każdego motywu.
+
+```bash
+cd visual-studio && python build.py   # Python 3.10+, bez Visual Studio SDK
+cd vscode && npm ci && npm run build  # Node 20+
+```
+
+Każdy build generuje BuildInfo (jak `shx.build-info` w pluginach MC), sprawdza wynik (znane klucze kolorów, kontrast WCAG) i zapisuje podgląd `build/preview.html`.
+
+## CI i wydania
+
+| Workflow | Kiedy | Co robi |
+|---|---|---|
+| **Visual Studio theme** (`visual-studio.yml`) | push/PR zmieniający `visual-studio/**` | testy, build, artefakt `shx-theme-visual-studio` |
+| **VS Code theme** (`vscode.yml`) | push/PR zmieniający `vscode/**` | testy, build, artefakt `shx-theme-vscode` |
+| **Themes** (`themes.yml`) | ręcznie (Actions → Themes → Run workflow) | buduje wszystkie motywy albo wybrany, opcjonalnie jako wydanie `X.Y.Z` |
+| **Themes** (`themes.yml`) | tag `vX.Y.Z` | buduje wszystkie motywy i publikuje GitHub Release z plikami VSIX i `SHA256SUMS` |
+| **Themes** (`themes.yml`) | tag `visual-studio-vX.Y.Z` / `vscode-vX.Y.Z` | wydanie tylko jednego motywu |
+
+Tagi `-rc.N` (np. `v1.1.0-rc.1`) tworzą pre-release. Notatki do wydania pochodzą z sekcji `## [X.Y.Z]` w `CHANGELOG.md` danego motywu, więc przed tagiem przenieś tam wpisy z `[Unreleased]`.
+
+## Licencja
+
+[MIT](LICENSE)

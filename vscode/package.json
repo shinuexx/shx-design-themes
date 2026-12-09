@@ -1,0 +1,55 @@
+{
+  "name": "shx-theme",
+  "displayName": "ShX Theme",
+  "description": "ShX Design System for VS Code: navy chrome, terminal-black editor, neon accents.",
+  "version": "1.0.0-SNAPSHOT",
+  "publisher": "shinuexx",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shinuexx/shx-design-themes",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "neon",
+    "ShX"
+  ],
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0B1020",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "ShX",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ShX-color-theme.json"
+      }
+    ]
+  },
+  "shx": {
+    "artifactName": "ShX-Theme-VSCode"
+  },
+  "scripts": {
+    "prebuild": "node scripts/build-info.mjs",
+    "build": "node scripts/build.mjs",
+    "pretheme": "node scripts/build-info.mjs",
+    "theme": "node scripts/build.mjs --no-package",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
+}

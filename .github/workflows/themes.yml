@@ -1,0 +1,138 @@
+name: Themes
+
+# Builds every ShX theme, or one of them, and publishes GitHub Releases.
+#   Actions → Themes → Run workflow: "all" or one theme, optionally as release X.Y.Z (artifacts only, no release).
+#   Tag vX.Y.Z:                      all themes, GitHub Release "ShX Themes X.Y.Z".
+#   Tag visual-studio-vX.Y.Z:        only the Visual Studio theme.
+#   Tag vscode-vX.Y.Z:               only the VS Code theme.
+# A version with -rc.N makes a pre-release. The VSIX files are attached with SHA256SUMS; the release notes come
+# from the "## [X.Y.Z]" section of each theme's CHANGELOG.md.
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: 'Theme to build'
+        type: choice
+        options: [ all, visual-studio, vscode ]
+        default: all
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        type: string
+        required: false
+  push:
+    tags: [ 'v[0-9]*', 'visual-studio-v[0-9]*', 'vscode-v[0-9]*' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: themes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      visual-studio: ${{ steps.plan.outputs.visual-studio }}
+      vscode: ${{ steps.plan.outputs.vscode }}
+      version: ${{ steps.plan.outputs.version }}
+      release: ${{ steps.plan.outputs.release }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+      title: ${{ steps.plan.outputs.title }}
+    steps:
+      - name: Plan
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          THEME: ${{ inputs.theme }}
+          INPUT_VERSION: ${{ inputs.release-version }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = push ]; then
+            case "$REF_NAME" in
+              visual-studio-v*) theme=visual-studio; version=${REF_NAME#visual-studio-v} ;;
+              vscode-v*)        theme=vscode;        version=${REF_NAME#vscode-v} ;;
+              *)                theme=all;           version=${REF_NAME#v} ;;
+            esac
+            release=true
+          else
+            theme=${THEME:-all}
+            version=${INPUT_VERSION}
+            release=false
+          fi
+          if [ -n "$version" ] && ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]; then
+            echo "::error::Version must be X.Y.Z or X.Y.Z-rc.N, got '$version'"
+            exit 1
+          fi
+          case "$theme" in
+            all)           vs=true;  code=true;  title="ShX Themes $version" ;;
+            visual-studio) vs=true;  code=false; title="ShX for Visual Studio $version" ;;
+            vscode)        vs=false; code=true;  title="ShX for VS Code $version" ;;
+          esac
+          if [[ "$version" == *-rc.* ]]; then prerelease=true; else prerelease=false; fi
+          {
+            echo "visual-studio=$vs"
+            echo "vscode=$code"
+            echo "version=$version"
+            echo "release=$release"
+            echo "prerelease=$prerelease"
+            echo "title=$title"
+          } >> "$GITHUB_OUTPUT"
+          echo "Theme: $theme, version: ${version:-snapshot}, release: $release" >> "$GITHUB_STEP_SUMMARY"
+
+  visual-studio:
+    needs: plan
+    if: needs.plan.outputs.visual-studio == 'true'
+    uses: ./.github/workflows/visual-studio.yml
+    with:
+      release-version: ${{ needs.plan.outputs.version }}
+
+  vscode:
+    needs: plan
+    if: needs.plan.outputs.vscode == 'true'
+    uses: ./.github/workflows/vscode.yml
+    with:
+      release-version: ${{ needs.plan.outputs.version }}
+
+  publish:
+    needs: [ plan, visual-studio, vscode ]
+    if: ${{ !cancelled() && needs.plan.outputs.release == 'true' && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shx-theme-*
+          path: artifacts
+
+      - name: Collect files and release notes
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          VS: ${{ needs.plan.outputs.visual-studio }}
+          CODE: ${{ needs.plan.outputs.vscode }}
+        run: |
+          set -euo pipefail
+          mkdir release
+          find artifacts -name '*.vsix' -exec cp {} release/ \;
+          (cd release && sha256sum -- *.vsix > SHA256SUMS && cat SHA256SUMS)
+          sections=()
+          if [ "$VS" = true ]; then sections+=("ShX for Visual Studio 2026=visual-studio/CHANGELOG.md"); fi
+          if [ "$CODE" = true ]; then sections+=("ShX for VS Code=vscode/CHANGELOG.md"); fi
+          .github/scripts/release-notes.sh "$VERSION" "${sections[@]}" > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          TITLE: ${{ needs.plan.outputs.title }}
+          PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          gh release create "$TAG" release/* --verify-tag --title "$TITLE" --notes-file notes.md "${flags[@]}"

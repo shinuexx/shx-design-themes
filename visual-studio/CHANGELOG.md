@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to the ShX theme. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions:
+[SemVer](https://semver.org/). Before a release, move the `Unreleased` entries under `## [X.Y.Z] - YYYY-MM-DD`.
+
+## [Unreleased]
+
+### Added
+
+- Part of the [shx-design-themes](https://github.com/shinuexx/shx-design-themes) monorepo: the VSIX is named
+  `ShX-Theme-VisualStudio-<version>.vsix` and includes the MIT licence.
+- GitHub Actions: `visual-studio.yml` tests and builds on every change; `themes.yml` builds all themes and publishes
+  releases for `vX.Y.Z` and `visual-studio-vX.Y.Z` tags.
+- Operators and scope resolution (`::`) in teal, local variables in peach and global variables in orange,
+  both derived from the DS accents.
+
+- **ShX** colour theme for Visual Studio 2026 (18.x), dark, falling back to the built-in Dark theme.
+- All 122 Fluent shell tokens (`Shell`, `ShellInternal`) mapped to the ShX Design System v1.0 palette: navy shell,
+  `#111827` panels, primary-cyan accent with page-colour text, neon status bar while loading, building and debugging.
+- Editor colours for C++ (IntelliSense semantic tokens), C#/VB (Roslyn), XML, XAML, HTML, CSS, SQL, JSON and regex,
+  rainbow brace pairs, and terminal-black Output, Find Results, Immediate and Command windows.
+- Python build without the Visual Studio SDK: BuildInfo, `.vstheme`, pkgdef compiler, self-check, HTML preview, VSIX.

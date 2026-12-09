@@ -1,0 +1,89 @@
+name: VS Code theme
+
+# Builds the ShX theme for VS Code: tests, themes/ShX-color-theme.json, the VSIX and the HTML preview.
+# Runs on its own for changes under vscode/, and is called by themes.yml to build all themes or a release.
+on:
+  push:
+    branches: [ main, develop ]
+    paths: [ 'vscode/**', 'LICENSE', '.github/workflows/vscode.yml' ]
+  pull_request:
+    paths: [ 'vscode/**', 'LICENSE', '.github/workflows/vscode.yml' ]
+  workflow_dispatch:
+    inputs:
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        required: false
+        type: string
+        default: ''
+    outputs:
+      version:
+        description: 'Full BuildInfo version'
+        value: ${{ jobs.build.outputs.version }}
+      artifact:
+        description: 'Name of the uploaded artifact'
+        value: ${{ jobs.build.outputs.artifact }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vscode
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      artifact: shx-theme-vscode
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vscode/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        env:
+          # Read by the prebuild hook (scripts/build-info.mjs); empty means a snapshot.
+          RELEASE_VERSION: ${{ inputs.release-version }}
+        run: npm run build
+
+      - name: Build info
+        id: info
+        run: |
+          version=$(node -p 'require("./build/generated/build-info.json").VERSION')
+          summary=$(node -p 'require("./build/generated/build-info.json").summary')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ShX for VS Code"
+            echo
+            echo "\`$summary\`"
+            echo
+            find dist -name '*.vsix' -printf '%f\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shx-theme-vscode
+          path: |
+            vscode/dist/*.vsix
+            vscode/themes/ShX-color-theme.json
+            vscode/build/preview.html
+            vscode/build/generated/build-info.json
+          if-no-files-found: error
