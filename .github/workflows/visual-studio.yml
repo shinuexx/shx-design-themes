@@ -1,0 +1,85 @@
+name: Visual Studio theme
+
+# Builds the ShX theme for Visual Studio 2026: tests, build/ShX.vstheme, the VSIX and the HTML preview.
+# Runs on its own for changes under visual-studio/, and is called by themes.yml to build all themes or a release.
+on:
+  push:
+    branches: [ main, develop ]
+    paths: [ 'visual-studio/**', 'LICENSE', '.github/workflows/visual-studio.yml' ]
+  pull_request:
+    paths: [ 'visual-studio/**', 'LICENSE', '.github/workflows/visual-studio.yml' ]
+  workflow_dispatch:
+    inputs:
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        required: false
+        type: string
+        default: ''
+    outputs:
+      version:
+        description: 'Full BuildInfo version'
+        value: ${{ jobs.build.outputs.version }}
+      artifact:
+        description: 'Name of the uploaded artifact'
+        value: ${{ jobs.build.outputs.artifact }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: visual-studio
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      artifact: shx-theme-visual-studio
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history: the VSIX manifest version ends with the commit count.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          # The lowest supported version, so the build keeps working on it.
+          python-version: '3.10'
+
+      - name: Test
+        run: python -m unittest discover -s tests -v
+
+      - name: Build
+        env:
+          RELEASE_VERSION: ${{ inputs.release-version }}
+        run: python build.py ${RELEASE_VERSION:+--release-version "$RELEASE_VERSION"}
+
+      - name: Build info
+        id: info
+        run: |
+          version=$(python -c 'import json; print(json.load(open("build/generated/build_info.json"))["version"])')
+          summary=$(python -c 'import json; print(json.load(open("build/generated/build_info.json"))["summary"])')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ShX for Visual Studio"
+            echo
+            echo "\`$summary\`"
+            echo
+            find dist -name '*.vsix' -printf '%f\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shx-theme-visual-studio
+          path: |
+            visual-studio/dist/*.vsix
+            visual-studio/build/ShX.vstheme
+            visual-studio/build/preview.html
+            visual-studio/build/generated/build_info.json
+          if-no-files-found: error
