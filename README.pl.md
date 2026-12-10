@@ -9,6 +9,7 @@ Motywy edytorów w stylu ShX Design System v1.0 („dev + dark + neon”): grana
 | ShX dla Visual Studio | [`visual-studio/`](visual-studio) | Visual Studio 2026 (18.x) | `ShX-Theme-VisualStudio-<wersja>.vsix` |
 | ShX dla VS Code | [`vscode/`](vscode) | VS Code 1.90+ | `ShX-Theme-VSCode-<wersja>.vsix` |
 | ShX dla IDE JetBrains | [`jetbrains/`](jetbrains) | IntelliJ IDEA, CLion, PyCharm, Rider… 2025.3+ (Islands) | `ShX-Theme-JetBrains-<wersja>.zip` |
+| ShX dla kolejnych edytorów | [`editors/`](editors) | Windows Terminal, Zed, Sublime Text 4, Vim 8.2+ / Neovim 0.9+, Emacs 27.1+, Notepad++, Eclipse, Qt Creator 14+ | `ShX-Theme-<Edytor>-<wersja>.zip` |
 
 ## Kolory
 
@@ -33,6 +34,7 @@ Szczegóły w README każdego motywu.
 cd visual-studio && python build.py   # Python 3.10+, bez Visual Studio SDK
 cd vscode && npm ci && npm run build  # Node 20+
 cd jetbrains && ./gradlew build       # Java 21, wrapper Gradle
+cd editors && python build.py        # Python 3.10+: osiem edytorów z editors/
 python3 palette/resolve.py            # po zmianie palette/shx.json
 ```
 
@@ -45,9 +47,10 @@ Każdy build liczy wspólną paletę własnym kodem i przerywa się, jeśli wyni
 | **Visual Studio theme** (`visual-studio.yml`) | push/PR zmieniający `visual-studio/**` albo `palette/**` | testy, build, artefakt `shx-theme-visual-studio` |
 | **VS Code theme** (`vscode.yml`) | push/PR zmieniający `vscode/**` albo `palette/**` | testy, build, artefakt `shx-theme-vscode` |
 | **JetBrains theme** (`jetbrains.yml`) | push/PR zmieniający `jetbrains/**` albo `palette/**` | testy generatora, build, Plugin Verifier, artefakt `shx-theme-jetbrains` |
+| **Editor themes** (`editors.yml`) | push/PR zmieniający `editors/**` albo `palette/**` | testy (z ładowaniem motywów w Vimie, Neovimie i Emacsie), build, artefakt `shx-theme-editors` |
 | **Themes** (`themes.yml`) | ręcznie (Actions → Themes → Run workflow) | buduje wszystkie motywy albo wybrany, opcjonalnie jako wydanie `X.Y.Z` |
 | **Themes** (`themes.yml`) | tag `vX.Y.Z` | buduje wszystkie motywy i publikuje GitHub Release z plikami VSIX i ZIP oraz `SHA256SUMS` |
-| **Themes** (`themes.yml`) | tag `visual-studio-vX.Y.Z` / `vscode-vX.Y.Z` / `jetbrains-vX.Y.Z` | wydanie tylko jednego motywu |
+| **Themes** (`themes.yml`) | tag `visual-studio-vX.Y.Z` / `vscode-vX.Y.Z` / `jetbrains-vX.Y.Z` / `editors-vX.Y.Z` | wydanie tylko jednego motywu (`editors-v`: osiem paczek edytorów) |
 
 Tagi `-rc.N` (np. `v1.1.0-rc.1`) tworzą pre-release. Notatki do wydania pochodzą z sekcji `## [X.Y.Z]` w `CHANGELOG.md` danego motywu, więc przed tagiem przenieś tam wpisy z `[Unreleased]`.
 

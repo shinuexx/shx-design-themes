@@ -1,11 +1,11 @@
 # ShX palette
 
-`shx.json` is the one source of colours for every theme in this repository: Visual Studio 2026, VS Code and JetBrains IDEs. Each build reads it with its own code (Python, Node, Kotlin), so a colour is changed here once and every theme follows.
+`shx.json` is the one source of colours for every theme in this repository: Visual Studio 2026, VS Code, JetBrains IDEs and the eight editors in `editors/`. Each build reads it with its own code (Python, Node, Kotlin; the editors' build uses the same Python evaluator as the Visual Studio build), so a colour is changed here once and every theme follows.
 
 | File | What it is |
 |---|---|
 | `shx.json` | ShX Design System v1.0 tokens, derived colours, syntax roles, terminal (ANSI) colours and contrast thresholds |
-| `shx.resolved.json` | Every colour of `shx.json` evaluated to hex, plus the contrast thresholds: the expected result for all three builds |
+| `shx.resolved.json` | Every colour of `shx.json` evaluated to hex, plus the contrast thresholds: the expected result for every build |
 | `resolve.py` | Writes `shx.resolved.json` (`--check` only compares) |
 
 After changing `shx.json`, run:
