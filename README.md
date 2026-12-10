@@ -23,7 +23,7 @@ Editor themes in the style of the ShX Design System v1.0 ("dev + dark + neon"): 
 | operators, `::`, `.`, `->` | teal `#50BFC2` (between primary and success) |
 | local / global variables | `#EDCAAC` / `#FA9F4D` (between warning and danger) |
 | parameters / fields / enum members | pale primary / secondary / highlight |
-| namespaces / comments | `#9CA3AF` / `#6C737F` |
+| namespaces / comments | `#9CA3AF` / `#6C737E` |
 
 ## Build
 

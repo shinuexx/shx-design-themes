@@ -1,0 +1,48 @@
+# ShX palette
+
+`shx.json` is the one source of colours for every theme in this repository: Visual Studio 2026, VS Code and JetBrains IDEs. Each build reads it with its own code (Python, Node, Kotlin), so a colour is changed here once and every theme follows.
+
+| File | What it is |
+|---|---|
+| `shx.json` | ShX Design System v1.0 tokens, derived colours, syntax roles and contrast thresholds |
+| `shx.resolved.json` | Every colour of `shx.json` evaluated to hex: the expected result for all three builds |
+| `resolve.py` | Writes `shx.resolved.json` (`--check` only compares) |
+
+After changing `shx.json`, run:
+
+```bash
+python3 palette/resolve.py
+```
+
+and commit both files. Every build compares its own evaluation of `shx.json` with `shx.resolved.json` and fails on any difference, so the three implementations cannot drift apart, and the diff of `shx.resolved.json` shows the real colour change in a review.
+
+## Format
+
+```json
+{
+  "tokens":   { "bg": "#0B1020", "muted": "#9CA3AF", ... },
+  "derived":  { "border": { "alpha": ["muted", 0.24] }, ... },
+  "syntax":   { "comment": "faint", "brace": ["primary", "secondary", "highlight"], ... },
+  "contrast": { "text": 4.5, "deemphasised": 3.0 }
+}
+```
+
+- `tokens`: the DS colours, `#RRGGBB` literals only.
+- `derived`: colours computed from tokens (and earlier derived colours).
+- `syntax`: code colours by role, shared by every theme. A list is a sequence (bracket pair colours).
+- `contrast`: minimum WCAG contrast ratios against the editor background. `text` (4.5:1, WCAG AA) applies to text and syntax colours; `deemphasised` (3:1) to comments and line numbers, a deliberate exception below AA.
+
+A colour expression is one of:
+
+| Expression | Result |
+|---|---|
+| `"#RRGGBB"`, `"#RRGGBBAA"` | a literal, alpha last |
+| `"name"` | a token or an earlier derived colour |
+| `{ "alpha": [c, a] }` | `c` with opacity `a` (0..1) |
+| `{ "over": [c, base] }` | `c` composited over `base`; opaque |
+| `{ "opaque": [c] }` | `c` without its alpha |
+| `{ "mix": [c, d, w] }` | `w` of `c` and `1 - w` of `d`, i.e. `c` at opacity `w` over opaque `d` |
+| `{ "soft": [c, w] }` | `mix(c, text, w)`, `w` defaults to 0.5: a pale variant of an accent |
+| `{ "tint": [c, s, base] }` | `mix(c, base, s)`, `s` defaults to 0.12 and `base` to `bg`: a status tint |
+
+Channels are 8-bit. Opacity becomes `round(a * 255)`, and compositing rounds each channel; rounding is half up (`floor(x + 0.5)`) in all three implementations.

@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Motyw kolorów VS Code w stylu ShX Design System v1.0, bliźniak [ShX Theme dla Visual Studio 2026](https://github.com/shinuexx/shx-design-themes/tree/main/visual-studio): granatowy pasek tytułu i activity bar (`#0B1020`), side bar, zakładki i widżety w `#111827`, edytor, panel i terminal w terminalowej czerni (`#070D18`), neonowe akcenty. Kolory pochodzą z tokenów DS w `src/palette.mjs`; `themes/ShX-color-theme.json`, podgląd i VSIX są z nich generowane.
+Motyw kolorów VS Code w stylu ShX Design System v1.0, bliźniak [ShX Theme dla Visual Studio 2026](https://github.com/shinuexx/shx-design-themes/tree/main/visual-studio): granatowy pasek tytułu i activity bar (`#0B1020`), side bar, zakładki i widżety w `#111827`, edytor, panel i terminal w terminalowej czerni (`#070D18`), neonowe akcenty. Kolory pochodzą ze wspólnej palety [`palette/shx.json`](../palette), tej samej, z której korzystają motywy Visual Studio i JetBrains; `themes/ShX-color-theme.json`, podgląd i VSIX są z niej generowane.
 
 | Rola | Kolor |
 |---|---|
@@ -33,7 +33,7 @@ npm test
 Wymaga Node 20+. `npm run build`:
 
 1. hook `prebuild` (`scripts/build-info.mjs`) generuje `build/generated/build-info.mjs` (+ `.json`), a build loguje `summary()` na starcie,
-2. buduje motyw z `src/theme.mjs` i sprawdza go: każdy klucz koloru musi istnieć w VS Code (`src/color-keys.json`: lista wyciągnięta ze źródeł microsoft/vscode), kontrast: tekst i składnia co najmniej 4,5:1 (WCAG AA), komentarze i numery linii celowo tylko 3:1, czyli poniżej AA,
+2. buduje motyw z `src/theme.mjs` i wspólnej palety (jej wynik musi być równy `../palette/shx.resolved.json`) i sprawdza go: każdy klucz koloru musi istnieć w VS Code (`src/color-keys.json`: lista wyciągnięta ze źródeł microsoft/vscode), kontrast: tekst i składnia co najmniej 4,5:1 (WCAG AA), komentarze i numery linii celowo tylko 3:1, czyli poniżej AA,
 3. zapisuje `themes/ShX-color-theme.json` i `build/preview.html` (makieta VS Code pomalowana wartościami z motywu),
 4. składa rozszerzenie w `build/extension` i pakuje je oficjalnym `@vscode/vsce`.
 
@@ -67,4 +67,4 @@ Test „manifest versions of a release cycle follow semver precedence” pilnuje
 
 ## Zmiana kolorów
 
-Paleta: `src/palette.mjs` (te same tokeny i wzory pochodne co `visual-studio/src/shx_theme/palette.py`). Przypisanie do kolorów VS Code i składni: `src/theme.mjs`.
+Paleta: wspólny plik `../palette/shx.json`, liczony przez `src/palette.mjs` i porównywany z `../palette/shx.resolved.json`. Przypisanie do kolorów VS Code i składni: `src/theme.mjs`.

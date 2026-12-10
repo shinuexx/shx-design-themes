@@ -1,13 +1,13 @@
 name: VS Code theme
 
 # Builds the ShX theme for VS Code: tests, themes/ShX-color-theme.json, the VSIX and the HTML preview.
-# Runs on its own for changes under vscode/, and is called by themes.yml to build all themes or a release.
+# Runs on its own for changes under vscode/ or palette/, and is called by themes.yml to build all themes or a release.
 on:
   push:
     branches: [ main, develop ]
-    paths: [ 'vscode/**', 'LICENSE', '.github/workflows/vscode.yml' ]
+    paths: [ 'vscode/**', 'palette/**', 'LICENSE', '.github/workflows/vscode.yml' ]
   pull_request:
-    paths: [ 'vscode/**', 'LICENSE', '.github/workflows/vscode.yml' ]
+    paths: [ 'vscode/**', 'palette/**', 'LICENSE', '.github/workflows/vscode.yml' ]
   workflow_dispatch:
     inputs:
       release-version:

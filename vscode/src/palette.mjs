@@ -1,6 +1,13 @@
-// ShX Design System v1.0 colour tokens and the colour maths the theme needs.
-// Single source of truth for colours: the theme JSON and the HTML preview are generated from it.
-// Kept in step with src/shx_theme/palette.py of the Visual Studio theme (shx-vs-theme).
+// ShX Design System v1.0 colours, read from the shared palette (../palette/shx.json), and the colour
+// maths the theme needs. The palette file is the single source of truth for every theme in the
+// repository; it is evaluated here with the same maths as the Visual Studio and JetBrains builds,
+// and the result is checked against ../palette/shx.resolved.json.
+
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+export const PALETTE_FILE = fileURLToPath(new URL('../../palette/shx.json', import.meta.url));
+export const GOLDEN_FILE = fileURLToPath(new URL('../../palette/shx.resolved.json', import.meta.url));
 
 export class Color {
   /** @param {number} r @param {number} g @param {number} b @param {number} [a] 0..255, 255 = opaque */
@@ -67,41 +74,104 @@ const clamp = (v) => Math.max(0, Math.min(255, v));
 export const WHITE = new Color(255, 255, 255);
 export const BLACK = new Color(0, 0, 0);
 
-/** ShX Design System v1.0: "dev + dark + neon", dark only. */
-export const SHX = Object.freeze({
-  // Surfaces
-  bg: Color.hex('#0B1020'),
-  surface: Color.hex('#111827'),
-  surface2: Color.hex('#1F2937'),
-  surface3: Color.hex('#243244'),
-  terminal: Color.hex('#070D18'), // terminal / <pre> background: every code surface
-  sidebar: Color.hex('#09101D'), //  rgba(9,16,29,.88)
-  // Text
-  text: Color.hex('#E5E7EB'),
-  muted: Color.hex('#9CA3AF'),
-  // Accents
-  primary: Color.hex('#38BDF8'),
-  secondary: Color.hex('#A78BFA'),
-  success: Color.hex('#34D399'),
-  warning: Color.hex('#FACC15'),
-  danger: Color.hex('#FB7185'),
-  highlight: Color.hex('#F472B6'),
-});
+// ---------------------------------------------------------------------------------------------
+// The palette file (format: ../palette/README.md)
+// ---------------------------------------------------------------------------------------------
 
-// --- Derived tokens (one definition each, same formulas as the Visual Studio theme) ---
+/**
+ * Evaluates a palette document.
+ * @returns {{tokens: Record<string, Color>, derived: Record<string, Color>,
+ *   syntax: Record<string, Color | Color[]>, contrast: Record<string, number>}}
+ */
+export function resolve(doc) {
+  const scope = new Map();
+  const one = (v, where) => {
+    if (Array.isArray(v)) throw new Error(`${where}: expected one colour, got a list`);
+    return v;
+  };
+  const ev = (expr, where) => {
+    if (Array.isArray(expr)) return expr.map((e) => one(ev(e, where), where));
+    if (typeof expr === 'string') {
+      if (expr.startsWith('#')) return Color.hex(expr);
+      if (!scope.has(expr)) throw new Error(`${where}: unknown colour "${expr}"`);
+      return scope.get(expr);
+    }
+    if (expr && typeof expr === 'object' && Object.keys(expr).length === 1) {
+      const [[op, args]] = Object.entries(expr);
+      if (!Array.isArray(args)) throw new Error(`${where}: arguments of "${op}" must be a list`);
+      const c = (i) => {
+        if (i >= args.length) throw new Error(`${where}: "${op}" needs argument ${i + 1}`);
+        return one(ev(args[i], where), where);
+      };
+      const num = (i, fallback) => {
+        if (i >= args.length) {
+          if (fallback === undefined) throw new Error(`${where}: "${op}" needs argument ${i + 1}`);
+          return fallback;
+        }
+        if (typeof args[i] !== 'number') throw new Error(`${where}: argument ${i + 1} of "${op}" must be a number`);
+        return args[i];
+      };
+      switch (op) {
+        case 'alpha': return c(0).alpha(num(1));
+        case 'over': return c(0).over(c(1));
+        case 'opaque': return c(0).opaque();
+        case 'mix': return c(0).mix(c(1), num(2));
+        case 'soft': return c(0).mix(ev('text', where), num(1, 0.5));
+        case 'tint': return c(0).mix(args.length > 2 ? c(2) : ev('bg', where), num(1, 0.12));
+        default: throw new Error(`${where}: unknown operation "${op}"`);
+      }
+    }
+    throw new Error(`${where}: cannot evaluate ${JSON.stringify(expr)}`);
+  };
+
+  const out = {};
+  for (const section of ['tokens', 'derived', 'syntax']) {
+    out[section] = {};
+    for (const [name, expr] of Object.entries(doc[section])) {
+      if (section === 'tokens' && !(typeof expr === 'string' && expr.startsWith('#'))) {
+        throw new Error(`tokens.${name}: base tokens must be #RRGGBB literals`);
+      }
+      const value = ev(expr, `${section}.${name}`);
+      out[section][name] = value;
+      if (section !== 'syntax') scope.set(name, one(value, `${section}.${name}`));
+    }
+  }
+  out.contrast = { ...doc.contrast };
+  return out;
+}
+
+/** The shape of ../palette/shx.resolved.json. */
+export function resolvedJson(resolved) {
+  const hex = (v) => (Array.isArray(v) ? v.map((c) => c.hex) : v.hex);
+  const section = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, hex(v)]));
+  return { tokens: section(resolved.tokens), derived: section(resolved.derived), syntax: section(resolved.syntax) };
+}
+
+export const RESOLVED = resolve(JSON.parse(readFileSync(PALETTE_FILE, 'utf8')));
+
+/** ShX Design System v1.0: "dev + dark + neon", dark only. Base tokens and derived colours. */
+export const SHX = Object.freeze({ ...RESOLVED.tokens, ...RESOLVED.derived });
+
+/** Code colours by role ("syntax" in the palette file). */
+export const SYNTAX = Object.freeze({ ...RESOLVED.syntax });
+
+/** Contrast thresholds ("contrast" in the palette file). */
+export const CONTRAST = Object.freeze({ ...RESOLVED.contrast });
+
+// --- Derived tokens (formulas in the palette file) ---
 
 /** rgba(156,163,175,.24): the DS hairline border. */
-export const border = (p = SHX) => p.muted.alpha(0.24);
+export const border = (p = SHX) => p.border;
 /** The hairline border flattened onto the page background. */
-export const borderSolid = (p = SHX) => border(p).over(p.bg);
+export const borderSolid = (p = SHX) => p.borderSolid;
 /** Comments, tertiary text: muted pushed towards the code background. */
-export const faint = (p = SHX) => p.muted.mix(p.terminal, 0.68);
+export const faint = (p = SHX) => p.faint;
 /** Line numbers and other dimmed glyphs. */
-export const dim = (p = SHX) => p.muted.mix(p.terminal, 0.58);
+export const dim = (p = SHX) => p.dim;
 /** Midpoint of primary and success: operators, terminal cyan. */
-export const teal = (p = SHX) => p.primary.mix(p.success, 0.5);
+export const teal = (p = SHX) => p.teal;
 /** Midpoint of warning and danger: variables. */
-export const orange = (p = SHX) => p.warning.mix(p.danger, 0.5);
+export const orange = (p = SHX) => p.orange;
 /** A pale variant of an accent (by default blended half-way with the text colour). */
 export const soft = (accent, weight = 0.5, p = SHX) => accent.mix(p.text, weight);
 /** An opaque status tint (DS: accent at .08-.12 over the background). */

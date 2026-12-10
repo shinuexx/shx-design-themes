@@ -5,6 +5,11 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+### Changed
+
+- Colours come from the shared palette `palette/shx.json`, also used by the Visual Studio and JetBrains themes
+  (no visual change).
+
 ### Added
 
 - Manifest versions `X.Y.Z`, `X.Y.Z-rc.K` and `X.Y.Z-dev.<commit count>` for snapshots, ordered dev < rc < release

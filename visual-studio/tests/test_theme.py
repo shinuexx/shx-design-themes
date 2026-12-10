@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from shx_theme import buildinfo, colorcompiler  # noqa: E402
-from shx_theme.palette import SHX, Color  # noqa: E402
+import json  # noqa: E402
+
+from shx_theme.palette import GOLDEN_FILE, RESOLVED, SHX, Color, resolve  # noqa: E402
 from shx_theme.theme import SHELL, SHELL_INTERNAL, build_theme  # noqa: E402
 from shx_theme.tokens import SHELL_INTERNAL_TOKENS, SHELL_TOKENS  # noqa: E402
 from shx_theme.vstheme import to_xml  # noqa: E402
@@ -81,6 +83,31 @@ class ThemeTest(unittest.TestCase):
         self.assertEqual(shell["TextOnAccentFillPrimary"].background, Color.hex("#0B1020"))
 
 
+class PaletteTest(unittest.TestCase):
+    def test_matches_the_shared_golden_file(self) -> None:
+        """palette/shx.json must evaluate here exactly as in the VS Code and JetBrains builds."""
+        self.assertEqual(RESOLVED.as_json(), json.loads(GOLDEN_FILE.read_text(encoding="utf-8")))
+
+    def test_rounds_half_up_like_javascript_and_kotlin(self) -> None:
+        self.assertEqual(Color.hex("#000000").alpha(0.3).a, 77)      # 76.5 -> 77, not banker's 76
+        self.assertEqual(Color.hex("#A78BFA").mix(Color.hex("#E5E7EB"), 0.7), Color.hex("#B9A6F6"))
+
+    def test_expressions(self) -> None:
+        doc = {"tokens": {"bg": "#000000", "text": "#FFFFFF", "a": "#FF0000"},
+               "derived": {"half": {"alpha": ["a", 0.5]}, "flat": {"over": ["half", "bg"]},
+                           "soft": {"soft": ["a"]}, "tint": {"tint": ["a", 0.25]}},
+               "syntax": {"list": ["a", "#00FF00"]}, "contrast": {"text": 4.5}}
+        r = resolve(doc)
+        self.assertEqual(r.derived["half"], Color(255, 0, 0, 128))
+        self.assertEqual(r.derived["flat"], Color(128, 0, 0))
+        self.assertEqual(r.derived["soft"], Color(255, 127, 127))  # alpha 128/255 of red over white
+        self.assertEqual(r.derived["tint"], Color(64, 0, 0))
+        self.assertEqual(r.syntax["list"], (Color(255, 0, 0), Color(0, 255, 0)))
+        for bad in ({"mix": ["a"]}, {"nope": ["a"]}, "missing", {"alpha": ["a", "x"]}):
+            with self.assertRaises(ValueError, msg=str(bad)):
+                resolve({**doc, "derived": {"x": bad}})
+
+
 class BuildInfoTest(unittest.TestCase):
     def info(self, sha: str = buildinfo.UNKNOWN, dirty: bool = False) -> buildinfo.SourceInfo:
         return buildinfo.SourceInfo("local", sha, sha[:7] if sha != buildinfo.UNKNOWN else sha, dirty,
@@ -118,7 +145,8 @@ class BuildInfoTest(unittest.TestCase):
         build = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(build)
         files = {Path(os.path.relpath(f, ROOT)).as_posix() for f in build.source_files()}
-        for name in ("build.py", "project.properties", "src/shx_theme/theme.py", "assets/icon.png"):
+        for name in ("build.py", "project.properties", "../palette/shx.json", "src/shx_theme/theme.py",
+                     "assets/icon.png"):
             self.assertIn(name, files)
         self.assertTrue({"LICENSE", "../LICENSE"} & files, "LICENSE")
 

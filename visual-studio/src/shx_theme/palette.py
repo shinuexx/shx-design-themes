@@ -1,13 +1,23 @@
-"""ShX Design System v1.0 colour tokens and the small colour maths the theme needs.
+"""ShX Design System v1.0 colours, read from the shared palette (palette/shx.json).
 
-This module is the single source of truth for colours. Everything else (the .vstheme, the
-compiled .pkgdef and the HTML preview) is generated from it, so a colour change is made here
-and nowhere else.
+The palette file is the single source of truth for every theme in the repository; this module
+evaluates it with the same colour maths as the VS Code and JetBrains builds (their results are
+checked against palette/shx.resolved.json). Everything else (the .vstheme, the compiled .pkgdef
+and the HTML preview) is generated from the evaluated palette.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import json
+import keyword
+import math
+import re
+from dataclasses import dataclass, fields
+from pathlib import Path
+from typing import Any, Mapping
+
+PALETTE_FILE = Path(__file__).resolve().parents[3] / "palette" / "shx.json"
+GOLDEN_FILE = PALETTE_FILE.with_name("shx.resolved.json")
 
 
 @dataclass(frozen=True)
@@ -31,15 +41,15 @@ class Color:
 
     def alpha(self, opacity: float) -> Color:
         """The same colour with the given opacity (0..1)."""
-        return Color(self.r, self.g, self.b, _clamp(round(opacity * 255)))
+        return Color(self.r, self.g, self.b, _clamp(_round(opacity * 255)))
 
     def over(self, base: Color) -> Color:
         """Composites this colour over an opaque base, giving an opaque colour."""
         t = self.a / 255
         return Color(
-            _clamp(round(self.r * t + base.r * (1 - t))),
-            _clamp(round(self.g * t + base.g * (1 - t))),
-            _clamp(round(self.b * t + base.b * (1 - t))),
+            _clamp(_round(self.r * t + base.r * (1 - t))),
+            _clamp(_round(self.g * t + base.g * (1 - t))),
+            _clamp(_round(self.b * t + base.b * (1 - t))),
         )
 
     def mix(self, other: Color, weight: float) -> Color:
@@ -53,6 +63,12 @@ class Color:
     def argb(self) -> str:
         """AARRGGBB, the order used by .vstheme files."""
         return f"{self.a:02X}{self.r:02X}{self.g:02X}{self.b:02X}"
+
+    @property
+    def hex_str(self) -> str:
+        """#RRGGBB when opaque, #RRGGBBAA otherwise (the palette file's notation)."""
+        alpha = "" if self.a == 255 else f"{self.a:02X}"
+        return f"#{self.r:02X}{self.g:02X}{self.b:02X}{alpha}"
 
     @property
     def css(self) -> str:
@@ -77,65 +93,46 @@ def _clamp(v: int) -> int:
     return max(0, min(255, v))
 
 
+def _round(x: float) -> int:
+    """Round half up, as JavaScript's Math.round and Kotlin's Math.round do (not banker's rounding)."""
+    return math.floor(x + 0.5)
+
+
 WHITE = Color(255, 255, 255)
 BLACK = Color(0, 0, 0)
 
 
 @dataclass(frozen=True)
 class Palette:
-    """ShX Design System v1.0: "dev + dark + neon", dark only."""
+    """ShX Design System v1.0: "dev + dark + neon", dark only. Built from palette/shx.json."""
 
     # Surfaces
-    bg: Color = Color.hex("#0B1020")
-    surface: Color = Color.hex("#111827")
-    surface_2: Color = Color.hex("#1F2937")
-    surface_3: Color = Color.hex("#243244")
-    terminal: Color = Color.hex("#070D18")  # terminal / <pre> background: used for every code surface
-    sidebar: Color = Color.hex("#09101D")   # rgba(9,16,29,.88)
+    bg: Color
+    surface: Color
+    surface2: Color
+    surface3: Color
+    terminal: Color  # terminal / <pre> background: used for every code surface
+    sidebar: Color   # rgba(9,16,29,.88)
 
     # Text
-    text: Color = Color.hex("#E5E7EB")
-    muted: Color = Color.hex("#9CA3AF")
+    text: Color
+    muted: Color
 
     # Accents
-    primary: Color = Color.hex("#38BDF8")
-    secondary: Color = Color.hex("#A78BFA")
-    success: Color = Color.hex("#34D399")
-    warning: Color = Color.hex("#FACC15")
-    danger: Color = Color.hex("#FB7185")
-    highlight: Color = Color.hex("#F472B6")
+    primary: Color
+    secondary: Color
+    success: Color
+    warning: Color
+    danger: Color
+    highlight: Color
 
-    # --- Derived tokens (kept here so every derived value has one definition) ---
-
-    @property
-    def border(self) -> Color:
-        """rgba(156,163,175,.24): the DS hairline border."""
-        return self.muted.alpha(0.24)
-
-    @property
-    def border_solid(self) -> Color:
-        """The hairline border flattened onto the page background."""
-        return self.border.over(self.bg)
-
-    @property
-    def faint(self) -> Color:
-        """Comments, tertiary text: muted pushed towards the code background."""
-        return self.muted.mix(self.terminal, 0.68)
-
-    @property
-    def dim(self) -> Color:
-        """Line numbers and disabled-looking glyphs."""
-        return self.muted.mix(self.terminal, 0.58)
-
-    @property
-    def teal(self) -> Color:
-        """Midpoint of primary and success: operators, terminal cyan."""
-        return self.primary.mix(self.success, 0.5)
-
-    @property
-    def orange(self) -> Color:
-        """Midpoint of warning and danger: variables."""
-        return self.warning.mix(self.danger, 0.5)
+    # Derived (formulas in palette/shx.json, "derived")
+    border: Color        # rgba(156,163,175,.24): the DS hairline border
+    border_solid: Color  # the hairline border flattened onto the page background
+    faint: Color         # comments, tertiary text: muted pushed towards the code background
+    dim: Color           # line numbers and disabled-looking glyphs
+    teal: Color          # midpoint of primary and success: operators, terminal cyan
+    orange: Color        # midpoint of warning and danger: variables
 
     def soft(self, accent: Color, weight: float = 0.5) -> Color:
         """A pale variant of an accent (by default blended half-way with the text colour)."""
@@ -146,4 +143,117 @@ class Palette:
         return accent.mix(base or self.bg, strength)
 
 
-SHX = Palette()
+# --------------------------------------------------------------------------------------------
+# The palette file
+# --------------------------------------------------------------------------------------------
+
+Value = Color | tuple[Color, ...]
+
+
+@dataclass(frozen=True)
+class Resolved:
+    """palette/shx.json with every expression evaluated, section by section."""
+
+    tokens: dict[str, Color]
+    derived: dict[str, Color]
+    syntax: dict[str, Value]
+    contrast: dict[str, float]
+
+    def as_json(self) -> dict[str, Any]:
+        """The shape of palette/shx.resolved.json."""
+        def out(v: Value) -> Any:
+            return [c.hex_str for c in v] if isinstance(v, tuple) else v.hex_str
+
+        return {
+            "tokens": {k: out(v) for k, v in self.tokens.items()},
+            "derived": {k: out(v) for k, v in self.derived.items()},
+            "syntax": {k: out(v) for k, v in self.syntax.items()},
+        }
+
+
+def resolve(doc: Mapping[str, Any]) -> Resolved:
+    """Evaluates the palette document. See palette/README.md for the expression format."""
+    scope: dict[str, Color] = {}
+
+    def ev(expr: Any, where: str) -> Value:
+        if isinstance(expr, list):
+            return tuple(_one(ev(e, where), where) for e in expr)
+        if isinstance(expr, str):
+            if expr.startswith("#"):
+                return Color.hex(expr)
+            if expr not in scope:
+                raise ValueError(f"{where}: unknown colour {expr!r}")
+            return scope[expr]
+        if isinstance(expr, dict) and len(expr) == 1:
+            (op, args), = expr.items()
+            if not isinstance(args, list):
+                raise ValueError(f"{where}: arguments of {op!r} must be a list")
+
+            def c(i: int) -> Color:
+                if i >= len(args):
+                    raise ValueError(f"{where}: {op!r} needs argument {i + 1}")
+                return _one(ev(args[i], where), where)
+
+            def num(i: int, default: float | None = None) -> float:
+                if i >= len(args):
+                    if default is None:
+                        raise ValueError(f"{where}: {op!r} needs argument {i + 1}")
+                    return default
+                if not isinstance(args[i], (int, float)) or isinstance(args[i], bool):
+                    raise ValueError(f"{where}: argument {i + 1} of {op!r} must be a number")
+                return float(args[i])
+
+            if op == "alpha":
+                return c(0).alpha(num(1))
+            if op == "over":
+                return c(0).over(c(1))
+            if op == "opaque":
+                return c(0).opaque()
+            if op == "mix":
+                return c(0).mix(c(1), num(2))
+            if op == "soft":
+                return c(0).mix(ev("text", where), num(1, 0.5))  # type: ignore[arg-type]
+            if op == "tint":
+                base = c(2) if len(args) > 2 else ev("bg", where)
+                return c(0).mix(base, num(1, 0.12))
+            raise ValueError(f"{where}: unknown operation {op!r}")
+        raise ValueError(f"{where}: cannot evaluate {expr!r}")
+
+    sections: dict[str, dict[str, Value]] = {}
+    for section in ("tokens", "derived", "syntax"):
+        values: dict[str, Value] = {}
+        for name, expr in doc[section].items():
+            if section == "tokens" and not (isinstance(expr, str) and expr.startswith("#")):
+                raise ValueError(f"tokens.{name}: base tokens must be #RRGGBB literals")
+            values[name] = ev(expr, f"{section}.{name}")
+            if section != "syntax":
+                scope[name] = _one(values[name], f"{section}.{name}")
+        sections[section] = values
+    contrast = {k: float(v) for k, v in doc["contrast"].items()}
+    return Resolved(sections["tokens"], sections["derived"], sections["syntax"], contrast)  # type: ignore[arg-type]
+
+
+def _one(v: Value, where: str) -> Color:
+    if isinstance(v, tuple):
+        raise ValueError(f"{where}: expected one colour, got a list")
+    return v
+
+
+def snake_name(name: str) -> str:
+    """camelCase palette names to Python attribute names (global -> global_)."""
+    s = re.sub(r"([A-Z])", r"_\1", name).lower()
+    return s + "_" if keyword.iskeyword(s) else s
+
+
+def load(path: Path = PALETTE_FILE) -> Resolved:
+    return resolve(json.loads(path.read_text(encoding="utf-8")))
+
+
+def palette_of(resolved: Resolved) -> Palette:
+    colors = {snake_name(k): v for k, v in {**resolved.tokens, **resolved.derived}.items()}
+    return Palette(**{f.name: colors[f.name] for f in fields(Palette)})  # type: ignore[arg-type]
+
+
+RESOLVED = load()
+SHX = palette_of(RESOLVED)
+CONTRAST = RESOLVED.contrast

@@ -1,0 +1,58 @@
+{
+  "$comment": "ShX Design System v1.0: the one source of colours for every theme in this repository. See README.md for the expression format; shx.resolved.json holds the expected results.",
+  "name": "ShX Design System",
+  "version": "1.0",
+  "tokens": {
+    "bg": "#0B1020",
+    "surface": "#111827",
+    "surface2": "#1F2937",
+    "surface3": "#243244",
+    "terminal": "#070D18",
+    "sidebar": "#09101D",
+    "text": "#E5E7EB",
+    "muted": "#9CA3AF",
+    "primary": "#38BDF8",
+    "secondary": "#A78BFA",
+    "success": "#34D399",
+    "warning": "#FACC15",
+    "danger": "#FB7185",
+    "highlight": "#F472B6"
+  },
+  "derived": {
+    "border": { "alpha": ["muted", 0.24] },
+    "borderSolid": { "over": ["border", "bg"] },
+    "faint": { "mix": ["muted", "terminal", 0.68] },
+    "dim": { "mix": ["muted", "terminal", 0.58] },
+    "teal": { "mix": ["primary", "success", 0.5] },
+    "orange": { "mix": ["warning", "danger", 0.5] }
+  },
+  "syntax": {
+    "text": "text",
+    "operator": { "mix": ["teal", "muted", 0.75] },
+    "local": { "soft": ["orange", 0.4] },
+    "global": "orange",
+    "comment": "faint",
+    "docTag": "muted",
+    "keyword": "secondary",
+    "control": "secondary",
+    "preprocessor": "highlight",
+    "macro": "highlight",
+    "type": "primary",
+    "function": "success",
+    "parameter": { "soft": ["primary"] },
+    "field": { "soft": ["secondary", 0.7] },
+    "enumMember": { "soft": ["highlight"] },
+    "namespace": "muted",
+    "string": "warning",
+    "escape": "highlight",
+    "number": "danger",
+    "label": "highlight",
+    "excluded": "dim",
+    "brace": ["primary", "secondary", "highlight"],
+    "error": "danger"
+  },
+  "contrast": {
+    "text": 4.5,
+    "deemphasised": 3.0
+  }
+}

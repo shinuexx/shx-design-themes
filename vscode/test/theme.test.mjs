@@ -6,11 +6,33 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import test from 'node:test';
 import { ROOT, UNKNOWN, create, fullVersion, manifestVersion, sourceFiles, sourceHash, summaryOf } from '../scripts/build-info.mjs';
-import { Color, SHX } from '../src/palette.mjs';
+import { Color, GOLDEN_FILE, RESOLVED, SHX, resolve, resolvedJson } from '../src/palette.mjs';
 import { buildTheme, syntaxOf } from '../src/theme.mjs';
 
 const theme = buildTheme();
 const known = new Set(JSON.parse(readFileSync(join(ROOT, 'src', 'color-keys.json'), 'utf8')).keys);
+
+test('the shared palette evaluates exactly as in the Visual Studio and JetBrains builds', () => {
+  assert.deepEqual(resolvedJson(RESOLVED), JSON.parse(readFileSync(GOLDEN_FILE, 'utf8')));
+});
+
+test('palette expressions', () => {
+  const doc = {
+    tokens: { bg: '#000000', text: '#FFFFFF', a: '#FF0000' },
+    derived: { half: { alpha: ['a', 0.5] }, flat: { over: ['half', 'bg'] }, soft: { soft: ['a'] }, tint: { tint: ['a', 0.25] } },
+    syntax: { list: ['a', '#00FF00'] },
+    contrast: { text: 4.5 },
+  };
+  const r = resolve(doc);
+  assert.equal(r.derived.half.hex, '#FF000080');
+  assert.equal(r.derived.flat.hex, '#800000');
+  assert.equal(r.derived.soft.hex, '#FF7F7F');
+  assert.equal(r.derived.tint.hex, '#400000');
+  assert.deepEqual(r.syntax.list.map((c) => c.hex), ['#FF0000', '#00FF00']);
+  for (const bad of [{ mix: ['a'] }, { nope: ['a'] }, 'missing', { alpha: ['a', 'x'] }]) {
+    assert.throws(() => resolve({ ...doc, derived: { x: bad } }), Error, JSON.stringify(bad));
+  }
+});
 
 test('every workbench colour id is one VS Code registers', () => {
   assert.deepEqual(Object.keys(theme.colors).filter((k) => !known.has(k)), []);
@@ -43,7 +65,8 @@ test('operators and variables get their own colours', () => {
 
 test('syntax colours are readable on the editor background', () => {
   const bg = Color.hex(theme.colors['editor.background']);
-  const { comment, brace, ...roles } = syntaxOf(SHX);
+  // excluded (inactive preprocessor branches) is dimmed on purpose and not used by the VS Code theme.
+  const { comment, brace, excluded, ...roles } = syntaxOf(SHX);
   for (const [role, color] of Object.entries(roles)) assert.ok(color.contrast(bg) >= 4.5, role);
   assert.ok(comment.contrast(bg) >= 3, 'comment');
 });
@@ -98,7 +121,7 @@ test('summary matches the generated module format', () => {
 
 test('source hash covers every packaged input', () => {
   const files = sourceFiles().map((f) => relative(ROOT, f).split(sep).join('/'));
-  for (const f of ['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md', 'scripts/build.mjs', 'src/theme.mjs',
+  for (const f of ['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md', '../palette/shx.json', 'scripts/build.mjs', 'src/theme.mjs',
     'assets/icon.png']) {
     assert.ok(files.includes(f), f);
   }

@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Motyw kolorów Visual Studio 2026 w stylu ShX Design System v1.0: granatowa powłoka (`#0B1020`), panele w `#111827`, edytor i okna tekstowe w terminalowej czerni (`#070D18`), neonowe akcenty. Wszystkie kolory pochodzą z tokenów DS w `src/shx_theme/palette.py`; `.vstheme`, `.pkgdef`, podgląd i VSIX są z nich generowane.
+Motyw kolorów Visual Studio 2026 w stylu ShX Design System v1.0: granatowa powłoka (`#0B1020`), panele w `#111827`, edytor i okna tekstowe w terminalowej czerni (`#070D18`), neonowe akcenty. Wszystkie kolory pochodzą ze wspólnej palety [`palette/shx.json`](../palette) (tego samego pliku czytają motywy VS Code i JetBrains); `.vstheme`, `.pkgdef`, podgląd i VSIX są z niej generowane.
 
 | Rola | Kolor |
 |---|---|
@@ -65,7 +65,7 @@ Test `test_upgrade_order` pilnuje tej kolejności dla typowego cyklu snapshot �
 
 ## Zmiana kolorów
 
-- paleta DS: `src/shx_theme/palette.py`,
+- paleta DS: wspólny plik `../palette/shx.json` (liczony przez `src/shx_theme/palette.py` i porównywany z `../palette/shx.resolved.json`),
 - przypisanie do tokenów VS i składni: `src/shx_theme/theme.py`.
 
 Do szybkich prób w samym VS (18.7+) służy **Tools → Options → Environment → Visual Experience → Theme colors**: zmiany widać od razu, potem przenieś wartości do `theme.py`.

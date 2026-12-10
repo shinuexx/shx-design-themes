@@ -5,6 +5,12 @@ All notable changes to the ShX theme. Format: [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+### Changed
+
+- Colours come from the shared palette `palette/shx.json`, also used by the VS Code and JetBrains themes. Colour
+  maths now rounds half up like the other builds, which moves a few values by 1/255 (e.g. 70% opacity is `B3`
+  instead of `B2`, the field colour `#B9A6F6` instead of `#BAA7F5`); the three themes now produce identical colours.
+
 ### Added
 
 - VSIX version `X.Y.Z.R` with `R = commit count × 10 + channel` (snapshot 0, `rc.K`, release 9), so every later

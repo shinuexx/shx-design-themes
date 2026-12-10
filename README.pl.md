@@ -23,7 +23,7 @@ Motywy edytorów w stylu ShX Design System v1.0 („dev + dark + neon”): grana
 | operatory, `::`, `.`, `->` | teal `#50BFC2` (środek primary i success) |
 | zmienne lokalne / globalne | `#EDCAAC` / `#FA9F4D` (środek warning i danger) |
 | parametry / pola / wartości enum | jasne odmiany primary / secondary / highlight |
-| przestrzenie nazw / komentarze | `#9CA3AF` / `#6C737F` |
+| przestrzenie nazw / komentarze | `#9CA3AF` / `#6C737E` |
 
 ## Budowanie
 

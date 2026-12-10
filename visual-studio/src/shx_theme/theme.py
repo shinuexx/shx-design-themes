@@ -13,9 +13,9 @@ Anything not set here falls back to the built-in Dark theme (FallbackId).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 
-from .palette import BLACK, WHITE, Color, Palette
+from .palette import BLACK, RESOLVED, SHX, WHITE, Color, Palette, snake_name
 from .vstheme import AUTO, DARK_THEME, Category, Theme
 
 # Category GUIDs (fixed by Visual Studio)
@@ -65,32 +65,12 @@ class Syntax:
     error: Color
 
 
-def syntax_of(p: Palette) -> Syntax:
-    return Syntax(
-        text=p.text,
-        operator=p.teal.mix(p.muted, 0.75),
-        local=p.soft(p.orange, 0.4),
-        global_=p.orange,
-        comment=p.faint,
-        doc_tag=p.muted,
-        keyword=p.secondary,
-        control=p.secondary,
-        preprocessor=p.highlight,
-        macro=p.highlight,
-        type=p.primary,
-        function=p.success,
-        parameter=p.soft(p.primary),
-        field=p.soft(p.secondary, 0.7),
-        enum_member=p.soft(p.highlight),
-        namespace=p.muted,
-        string=p.warning,
-        escape=p.highlight,
-        number=p.danger,
-        label=p.highlight,
-        excluded=p.dim,
-        brace=(p.primary, p.secondary, p.highlight),
-        error=p.danger,
-    )
+def syntax_of(p: Palette = SHX) -> Syntax:
+    """Code colours by role, from the "syntax" section of palette/shx.json (shared by every theme)."""
+    if p is not SHX:
+        raise ValueError("syntax colours come from palette/shx.json; build other palettes from a palette file")
+    values = {snake_name(k): v for k, v in RESOLVED.syntax.items()}
+    return Syntax(**{f.name: values[f.name] for f in fields(Syntax)})
 
 
 @dataclass(frozen=True)
@@ -105,7 +85,7 @@ class Surfaces:
 
 
 def surfaces_of(p: Palette) -> Surfaces:
-    return Surfaces(environment=p.bg, panel=p.surface, raised=p.surface_2, pressed=p.surface_3, code=p.terminal)
+    return Surfaces(environment=p.bg, panel=p.surface, raised=p.surface2, pressed=p.surface3, code=p.terminal)
 
 
 def build_theme(p: Palette, name: str, guid: str) -> Theme:
@@ -142,8 +122,8 @@ def _shell(c: Category, p: Palette, s: Surfaces) -> None:
 
     # Cards: DS panels are rgba(17,24,39,.68-.72) with a 1px border.
     c.bg("CardBackgroundFillDefault", p.surface.alpha(0.72))
-    c.bg("CardBackgroundFillSecondary", p.surface_2.alpha(0.72))
-    c.bg("CardBackgroundFillTertiary", p.surface_3.alpha(0.72))
+    c.bg("CardBackgroundFillSecondary", p.surface2.alpha(0.72))
+    c.bg("CardBackgroundFillTertiary", p.surface3.alpha(0.72))
     c.bg("CardStrokeDefault", p.border)
     c.bg("CardStrokeDefaultSolid", p.border_solid)
     c.bg("CardStrokeDefaultSolidAlt", p.terminal)
@@ -163,7 +143,7 @@ def _shell(c: Category, p: Palette, s: Surfaces) -> None:
     c.bg("ControlAltFillDisabled", ink.alpha(0))
     c.bg("ControlSolidFillDefault", p.muted.mix(p.surface, 0.30))
     c.bg("ControlOnImageFillDefault", p.surface.alpha(0.70))
-    c.bg("ControlOnImageFillSecondary", p.surface_2)
+    c.bg("ControlOnImageFillSecondary", p.surface2)
     c.bg("ControlOnImageFillTertiary", p.bg)
     c.bg("ControlOnImageFillDisabled", p.surface.alpha(0))
     c.bg("ControlStrokeDefault", p.border)
@@ -191,15 +171,15 @@ def _shell(c: Category, p: Palette, s: Surfaces) -> None:
     c.bg("HyperlinkFillDisabled", ink.alpha(0.36))
 
     # Layers and surfaces: navy page, gray-900 cards, terminal-black alt base.
-    c.bg("LayerFillDefault", p.surface_2.alpha(0.30))
+    c.bg("LayerFillDefault", p.surface2.alpha(0.30))
     c.bg("LayerFillAlt", ink.alpha(0.05))
     c.bg("SolidBackgroundFillBase", s.environment)
     c.bg("SolidBackgroundFillBaseAlt", s.code)
     c.bg("SolidBackgroundFillSecondary", p.sidebar)
     c.bg("SolidBackgroundFillTertiary", s.panel)
-    c.bg("SolidBackgroundFillQuaternary", p.surface_2.mix(p.surface, 0.5))
-    c.bg("SolidBackgroundFillQuinary", p.surface_2)
-    c.bg("SolidBackgroundFillSenary", p.surface_3)
+    c.bg("SolidBackgroundFillQuaternary", p.surface2.mix(p.surface, 0.5))
+    c.bg("SolidBackgroundFillQuinary", p.surface2)
+    c.bg("SolidBackgroundFillSenary", p.surface3)
     c.bg("SurfaceBackgroundFillDefault", s.panel)
     c.bg("SurfaceStrokeDefault", p.border)
     c.bg("SurfaceStrokeFlyout", p.border)
@@ -226,7 +206,7 @@ def _shell(c: Category, p: Palette, s: Surfaces) -> None:
     c.bg("SystemFillNeutral", p.muted.alpha(0.60))
     c.bg("SystemFillNeutralBackground", p.muted.alpha(0.06))
     c.bg("SystemFillSolidNeutral", p.muted)
-    c.bg("SystemFillSolidNeutralBackground", p.surface_2)
+    c.bg("SystemFillSolidNeutralBackground", p.surface2)
 
     c.bg("TextFillPrimary", p.text)
     c.bg("TextFillSecondary", p.muted)
@@ -249,7 +229,7 @@ def _shell_internal(c: Category, p: Palette, s: Surfaces) -> None:
     c.bg("EnvironmentTab", s.panel)
     c.bg("EnvironmentTabInactive", s.panel)
     c.bg("EnvironmentIndicator", p.primary.alpha(0.40))
-    c.bg("EnvironmentLayeredBackground", p.surface_2.alpha(0.30))
+    c.bg("EnvironmentLayeredBackground", p.surface2.alpha(0.30))
     c.bg("EnvironmentLayeredBorder", p.border)
     c.bg("EnvironmentLogo", p.primary)
     c.bg("EnvironmentBadge", p.primary.alpha(0.12))
@@ -261,7 +241,7 @@ def _shell_internal(c: Category, p: Palette, s: Surfaces) -> None:
     c.bg("CaptionControlCloseTextFillSecondary", p.bg.alpha(0.80))
 
     # Status bar: the DS terminal bar at rest, neon when VS is busy.
-    c.bg("StatusBarBackgroundFillRest", p.surface_2.alpha(0.52))
+    c.bg("StatusBarBackgroundFillRest", p.surface2.alpha(0.52))
     c.bg("StatusBarTextFillRest", p.muted)
     c.bg("StatusBarTextFillDisabled", p.text.alpha(0.36))
     c.bg("StatusBarControlFillSecondary", p.text.alpha(0.12))
@@ -285,7 +265,7 @@ def _legacy_shell(theme: Theme, p: Palette, s: Surfaces) -> None:
     env.bg("ScrollBarBackground", s.panel)
 
     theme.category("TreeView", TREE_VIEW).set("Background", background=s.panel, foreground=p.text)
-    theme.category("Header", HEADER).set("Default", background=p.surface_2.alpha(0.50), foreground=p.text)
+    theme.category("Header", HEADER).set("Default", background=p.surface2.alpha(0.50), foreground=p.text)
 
 
 # --------------------------------------------------------------------------------------------
@@ -303,11 +283,11 @@ def _editor(theme: Theme, p: Palette, s: Surfaces, x: Syntax) -> None:
     tm = theme.category("Text Editor Text Manager Items", TEXT_MANAGER)
     tm.set("Plain Text", background=code, foreground=x.text)
     tm.set("Selected Text", background=p.primary.alpha(0.30), foreground=AUTO)
-    tm.set("Inactive Selected Text", background=p.surface_2, foreground=AUTO)
+    tm.set("Inactive Selected Text", background=p.surface2, foreground=AUTO)
     tm.set("Indicator Margin", background=code, foreground=AUTO)
     tm.fg("Line Number", p.dim)
     tm.fg("Selected Line Number", p.primary)
-    tm.fg("Visible Whitespace", p.surface_3)
+    tm.fg("Visible Whitespace", p.surface3)
 
     ls = theme.category("Text Editor Language Service Items", LANGUAGE_SERVICE)
     mef = theme.category("Text Editor MEF Items", MEF)
@@ -430,9 +410,9 @@ def _editor(theme: Theme, p: Palette, s: Surfaces, x: Syntax) -> None:
     # Editor chrome.
     mef.fg("Line Number", p.dim)
     mef.fg("Selected Line Number", p.primary)
-    mef.set("CurrentLineActiveFormat", background=p.surface.mix(code, 0.55), foreground=p.surface_2)
+    mef.set("CurrentLineActiveFormat", background=p.surface.mix(code, 0.55), foreground=p.surface2)
     mef.set("CurrentLineInactiveFormat", background=code, foreground=p.surface)
-    mef.fg("Block Structure Adornments", p.surface_3)
+    mef.fg("Block Structure Adornments", p.surface3)
     mef.fg("urlformat", p.primary)
     mef.set("MarkerFormatDefinition/HighlightedReference", background=p.primary.mix(code, 0.22), foreground=AUTO)
     mef.set("MarkerFormatDefinition/HighlightedWrittenReference", background=p.secondary.mix(code, 0.24),
