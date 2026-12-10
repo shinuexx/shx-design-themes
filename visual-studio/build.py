@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import logging
 import sys
 from pathlib import Path
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from shx_theme import buildinfo, colorcompiler, preview  # noqa: E402
-from shx_theme.palette import SHX, Color  # noqa: E402
+from shx_theme.palette import CONTRAST, GOLDEN_FILE, PALETTE_FILE, RESOLVED, SHX, Color  # noqa: E402
 from shx_theme.theme import (LANGUAGE_SERVICE, MEF, SHELL, SHELL_INTERNAL, TEXT_MANAGER,  # noqa: E402
                              build_theme)
 from shx_theme.tokens import SHELL_INTERNAL_TOKENS, SHELL_TOKENS  # noqa: E402
@@ -49,9 +50,9 @@ def read_properties(path: Path) -> dict[str, str]:
 
 def source_files() -> list[Path]:
     """Files hashed into SOURCE_HASH: every input of the VSIX build, i.e. the build script and
-    project properties, the theme sources and assets, and the licence packaged as LICENSE.txt.
-    The README and CHANGELOG are not packaged, so they are not inputs."""
-    files = [ROOT / "build.py", ROOT / "project.properties"]
+    project properties, the shared palette, the theme sources and assets, and the licence packaged
+    as LICENSE.txt. The README and CHANGELOG are not packaged, so they are not inputs."""
+    files = [ROOT / "build.py", ROOT / "project.properties", PALETTE_FILE]
     if LICENSE:
         files.append(LICENSE)
     for folder in ("src", "assets"):
@@ -74,10 +75,11 @@ def write_build_info(info: buildinfo.BuildInfo) -> object:
     return module
 
 
-# Contrast thresholds. Text and syntax colours meet WCAG AA for normal-size text (4.5:1). Comments are a
-# deliberate stylistic exception: they are de-emphasised and only need 3:1, which is below WCAG AA.
-TEXT_MIN_CONTRAST = 4.5
-COMMENT_MIN_CONTRAST = 3.0
+# Contrast thresholds (palette/shx.json, "contrast"). Text and syntax colours meet WCAG AA for normal-size
+# text (4.5:1). Comments are a deliberate stylistic exception: they are de-emphasised and only need 3:1,
+# which is below WCAG AA.
+TEXT_MIN_CONTRAST = CONTRAST["text"]
+COMMENT_MIN_CONTRAST = CONTRAST["deemphasised"]
 
 # Text/background pairs that must stay readable, with their minimum contrast ratio.
 CONTRAST_RULES = [
@@ -104,6 +106,10 @@ CODE_FOREGROUNDS = [
 
 def self_check(theme: Theme, pkgdef: str) -> None:
     """Reads the compiled pkgdef back and compares it with the model; checks coverage and contrast."""
+    golden = json.loads(GOLDEN_FILE.read_text(encoding="utf-8"))
+    assert RESOLVED.as_json() == golden, (
+        f"{PALETTE_FILE.name} evaluates differently from {GOLDEN_FILE.name}: "
+        "run python3 palette/resolve.py after changing the palette")
     sections = colorcompiler.decode_pkgdef(pkgdef)
     root = f"$RootKey$\\Themes\\{normalize_guid(theme.guid)}"
     registration = sections.get(root, {})

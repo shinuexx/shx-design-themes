@@ -2,7 +2,7 @@
 // semantic token colours. Surfaces and syntax roles match the Visual Studio 2026 ShX theme:
 // navy chrome, #111827 side bar and widgets, terminal-black editor, panel and terminal.
 
-import { BLACK, SHX, WHITE, border, borderSolid, dim, faint, orange, soft, teal, tint } from './palette.mjs';
+import { BLACK, SHX, SYNTAX, WHITE, border, borderSolid, dim, faint, orange, soft, teal, tint } from './palette.mjs';
 
 /**
  * Code colours by role. The brand signature sets the tone:
@@ -10,30 +10,8 @@ import { BLACK, SHX, WHITE, border, borderSolid, dim, faint, orange, soft, teal,
  * function green, string yellow, punctuation in text colour.
  */
 export function syntaxOf(p = SHX) {
-  return {
-    text: p.text,
-    operator: teal(p).mix(p.muted, 0.75),
-    local: soft(orange(p), 0.4),
-    global: orange(p),
-    comment: faint(p),
-    docTag: p.muted,
-    keyword: p.secondary,
-    control: p.secondary,
-    preprocessor: p.highlight,
-    macro: p.highlight,
-    type: p.primary,
-    function: p.success,
-    parameter: soft(p.primary),
-    field: soft(p.secondary, 0.7),
-    enumMember: soft(p.highlight),
-    namespace: p.muted,
-    string: p.warning,
-    escape: p.highlight,
-    number: p.danger,
-    label: p.highlight,
-    brace: [p.primary, p.secondary, p.highlight],
-    error: p.danger,
-  };
+  if (p !== SHX) throw new Error('syntax colours come from palette/shx.json');
+  return SYNTAX;
 }
 
 /** Where each DS surface lands in the workbench. */

@@ -1,0 +1,120 @@
+name: JetBrains theme
+
+# Builds the ShX theme for JetBrains IDEs: generator tests, the plugin ZIP, the HTML preview and the JetBrains
+# Plugin Verifier on IntelliJ IDEA 2025.3 and 2026.3. Runs on its own for changes under jetbrains/ or palette/,
+# and is called by themes.yml to build all themes or a release.
+on:
+  push:
+    branches: [ main, develop ]
+    paths: [ 'jetbrains/**', 'palette/**', 'LICENSE', '.github/workflows/jetbrains.yml' ]
+  pull_request:
+    paths: [ 'jetbrains/**', 'palette/**', 'LICENSE', '.github/workflows/jetbrains.yml' ]
+  workflow_dispatch:
+    inputs:
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      release-version:
+        description: 'Build as release X.Y.Z (empty: snapshot)'
+        required: false
+        type: string
+        default: ''
+    outputs:
+      version:
+        description: 'Full BuildInfo version'
+        value: ${{ jobs.build.outputs.version }}
+      artifact:
+        description: 'Name of the uploaded artifact'
+        value: ${{ jobs.build.outputs.artifact }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jetbrains
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      artifact: shx-theme-jetbrains
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The IDEs for compiling and for the Plugin Verifier take about 10 GB unpacked, more than the runner has free.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+          df -h /
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          # Open-source actions/cache backend, as in v4; the default 'enhanced' one is a commercial preview for private repos.
+          cache-provider: basic
+          # Checks gradle-wrapper.jar against the official checksums (the default, set explicitly).
+          validate-wrappers: true
+
+      - name: Test the theme generator
+        run: ./gradlew -p buildSrc test --no-daemon
+
+      - name: Build
+        env:
+          RELEASE_VERSION: ${{ inputs.release-version }}
+        run: |
+          args=()
+          if [ -n "$RELEASE_VERSION" ]; then args+=("-PreleaseVersion=$RELEASE_VERSION"); fi
+          ./gradlew build "${args[@]}" --no-daemon
+
+      - name: Verify plugin
+        env:
+          RELEASE_VERSION: ${{ inputs.release-version }}
+        run: |
+          args=()
+          if [ -n "$RELEASE_VERSION" ]; then args+=("-PreleaseVersion=$RELEASE_VERSION"); fi
+          ./gradlew verifyPlugin "${args[@]}" --no-daemon
+
+      - name: Build info
+        id: info
+        run: |
+          version=$(jq -r .VERSION build/generated/build-info.json)
+          summary=$(jq -r .summary build/generated/build-info.json)
+          plugin_version=$(jq -r .PLUGIN_VERSION build/generated/build-info.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ShX for JetBrains IDEs"
+            echo
+            echo "\`$summary\`"
+            echo
+            echo "plugin.xml version: \`$plugin_version\`"
+            echo
+            find build/distributions -name '*.zip' -printf '%f\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shx-theme-jetbrains
+          path: |
+            jetbrains/build/distributions/*.zip
+            jetbrains/build/generated/theme/themes/*
+            jetbrains/build/preview.html
+            jetbrains/build/generated/build-info.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: plugin-verifier-report-jetbrains
+          path: jetbrains/build/reports/pluginVerifier
+          if-no-files-found: ignore

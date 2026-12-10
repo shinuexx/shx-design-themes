@@ -12,16 +12,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { GENERATED, ROOT } from './build-info.mjs';
-import { Color } from '../src/palette.mjs';
+import { CONTRAST, Color, GOLDEN_FILE, RESOLVED, resolvedJson } from '../src/palette.mjs';
 import { renderPreview, roleColor } from '../src/preview.mjs';
 import { buildTheme } from '../src/theme.mjs';
 
 const THEME_FILE = 'themes/ShX-color-theme.json';
 
-// Contrast thresholds. Text and syntax colours meet WCAG AA for normal-size text (4.5:1). Comments and line
-// numbers are a deliberate stylistic exception: they are de-emphasised and only need 3:1, below WCAG AA.
-const TEXT_MIN_CONTRAST = 4.5;
-const DEEMPHASISED_MIN_CONTRAST = 3;
+// Contrast thresholds (palette/shx.json, "contrast"). Text and syntax colours meet WCAG AA for normal-size
+// text (4.5:1). Comments and line numbers are a deliberate stylistic exception: they are de-emphasised and
+// only need 3:1, below WCAG AA.
+const TEXT_MIN_CONTRAST = CONTRAST.text;
+const DEEMPHASISED_MIN_CONTRAST = CONTRAST.deemphasised;
 
 // Text/background pairs that must stay readable, with their minimum contrast ratio.
 const CONTRAST_RULES = [
@@ -43,6 +44,11 @@ const SYNTAX_SCOPES = ['keyword', 'keyword.control', 'meta.preprocessor', 'strin
   'variable.other.property', 'entity.name.namespace'];
 
 function check(theme) {
+  const golden = JSON.parse(readFileSync(GOLDEN_FILE, 'utf8'));
+  if (JSON.stringify(resolvedJson(RESOLVED)) !== JSON.stringify(golden)) {
+    throw new Error('palette/shx.json evaluates differently from palette/shx.resolved.json: '
+      + 'run python3 palette/resolve.py after changing the palette');
+  }
   const known = new Set(JSON.parse(readFileSync(join(ROOT, 'src', 'color-keys.json'), 'utf8')).keys);
   const unknown = Object.keys(theme.colors).filter((k) => !known.has(k));
   if (unknown.length) throw new Error(`Unknown VS Code colour ids (typo?): ${unknown.join(', ')}`);

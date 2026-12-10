@@ -38,13 +38,15 @@ function walk(dir) {
 
 /**
  * Files hashed into SOURCE_HASH: every input of the VSIX build, i.e. the manifest and lockfile, the
- * build scripts, the theme sources and assets, the packaged README and CHANGELOG, and the licence
- * (this folder's, or the monorepo's one level up). Generated files are not inputs.
+ * shared palette (../palette/shx.json), the build scripts, the theme sources and assets, the packaged
+ * README and CHANGELOG, and the licence (this folder's, or the monorepo's one level up). Generated files
+ * are not inputs.
  */
 export function sourceFiles(root = ROOT) {
   const licence = [join(root, 'LICENSE'), join(root, '..', 'LICENSE')].find((f) => existsSync(f));
   return [
     ...['package.json', 'package-lock.json', 'README.md', 'CHANGELOG.md'].map((f) => join(root, f)),
+    join(root, '..', 'palette', 'shx.json'),
     ...(licence ? [licence] : []),
     ...['scripts', 'src', 'assets'].flatMap((d) => walk(join(root, d))),
   ];

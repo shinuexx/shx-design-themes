@@ -2,7 +2,7 @@
 
 **English** | [Polski](README.pl.md)
 
-A Visual Studio 2026 colour theme in the style of the ShX Design System v1.0: navy shell (`#0B1020`), `#111827` panels, terminal-black editor and text windows (`#070D18`), neon accents. Every colour comes from the DS tokens in `src/shx_theme/palette.py`; the `.vstheme`, `.pkgdef`, preview and VSIX are generated from them.
+A Visual Studio 2026 colour theme in the style of the ShX Design System v1.0: navy shell (`#0B1020`), `#111827` panels, terminal-black editor and text windows (`#070D18`), neon accents. Every colour comes from the shared palette [`palette/shx.json`](../palette) (the same file the VS Code and JetBrains themes read); the `.vstheme`, `.pkgdef`, preview and VSIX are generated from it.
 
 | Role | Colour |
 |---|---|
@@ -45,4 +45,4 @@ Visual Studio needs a numeric VSIX version and installs a newer version over an 
 
 `test_upgrade_order` checks this order for a snapshot → RC → release cycle.
 
-Colours: palette in `src/shx_theme/palette.py`, mapping in `src/shx_theme/theme.py`. Tokens the theme does not set fall back to the built-in Dark theme.
+Colours: shared palette in `../palette/shx.json` (evaluated by `src/shx_theme/palette.py`, checked against `../palette/shx.resolved.json`), mapping in `src/shx_theme/theme.py`. Tokens the theme does not set fall back to the built-in Dark theme.

@@ -1,13 +1,13 @@
 name: Visual Studio theme
 
 # Builds the ShX theme for Visual Studio 2026: tests, build/ShX.vstheme, the VSIX and the HTML preview.
-# Runs on its own for changes under visual-studio/, and is called by themes.yml to build all themes or a release.
+# Runs on its own for changes under visual-studio/ or palette/, and is called by themes.yml to build all themes or a release.
 on:
   push:
     branches: [ main, develop ]
-    paths: [ 'visual-studio/**', 'LICENSE', '.github/workflows/visual-studio.yml' ]
+    paths: [ 'visual-studio/**', 'palette/**', 'LICENSE', '.github/workflows/visual-studio.yml' ]
   pull_request:
-    paths: [ 'visual-studio/**', 'LICENSE', '.github/workflows/visual-studio.yml' ]
+    paths: [ 'visual-studio/**', 'palette/**', 'LICENSE', '.github/workflows/visual-studio.yml' ]
   workflow_dispatch:
     inputs:
       release-version:
