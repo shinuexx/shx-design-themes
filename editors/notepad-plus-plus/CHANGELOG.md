@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **ShX** theme for Notepad++ (`themes/ShX.xml`), generated from the shared palette `palette/shx.json` with the

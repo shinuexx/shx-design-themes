@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **ShX** theme for Qt Creator (`themes/shx.creatortheme`) and **ShX** text editor colour scheme (`styles/shx.xml`),

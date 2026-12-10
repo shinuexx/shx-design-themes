@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **ShX** editor colours for Eclipse as `ShX.epf`, to import on top of the Dark theme, generated from the shared
