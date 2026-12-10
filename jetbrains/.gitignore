@@ -1,0 +1,12 @@
+# Gradle
+.gradle/
+build/
+.intellijPlatform/
+
+# Kotlin compiler data (buildSrc)
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+out/

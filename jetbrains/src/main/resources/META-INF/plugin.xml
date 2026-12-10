@@ -1,0 +1,17 @@
+<!-- version, idea-version, description and change-notes are filled in by the build (build.gradle.kts). -->
+<idea-plugin>
+    <id>pl.shinuexx.shx-theme</id>
+    <name>ShX Theme</name>
+    <vendor url="https://github.com/shinuexx/shx-design-themes">ShInUeXx</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Never change this id: the IDE remembers the chosen theme by it. -->
+        <themeProvider id="6ba000de-dc57-48f3-85e3-084496eaa401" path="/themes/ShX.theme.json"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="pl.shinuexx.themes.jetbrains.StartupLog" topic="com.intellij.ide.AppLifecycleListener"/>
+    </applicationListeners>
+</idea-plugin>
