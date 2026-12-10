@@ -58,7 +58,7 @@ Java 21 (plugin foojay pobierze ją, jeśli jej brak). Resztę robią wrapper Gr
 
 Zapisuje `themes/ShX.theme.json` i `themes/ShX.xml` do pluginu oraz `build/preview.html`, makietę IDE pomalowaną wygenerowanymi wartościami (ten sam przykład C++ co w pozostałych podglądach).
 
-BuildInfo według `shx.build-info`: build generuje `pl.shinuexx.themes.jetbrains.BuildInfo` i na początku loguje jego `summary()`; plugin zapisuje `summary()` do `idea.log` przy starcie IDE. `SOURCE_HASH` obejmuje wszystkie wejścia: `src/main`, skrypty builda i `buildSrc/`, wspólną paletę, `data/known-keys.json`, `README.md`, `CHANGELOG.md` (opis i change notes) i `LICENSE` repozytorium. `BuildInfo.VERSION` to `X.Y.Z-SNAPSHOT+<sha>[.dirty]` dla snapshotów (`+src-<hash>` bez gita), `X.Y.Z` dla wydań; nazwy plików są bez sha.
+BuildInfo według `shx.build-info`: build generuje `pl.shinuexx.themes.jetbrains.BuildInfo` i na początku loguje jego `summary()`; plugin zapisuje `summary()` do `idea.log` przy starcie IDE. `SOURCE_HASH` obejmuje wszystkie wejścia: `src/main`, skrypty builda i `buildSrc/`, wrapper Gradle (skrypty, properties, JAR), wspólną paletę, `data/known-keys.json`, `README.md`, `CHANGELOG.md` (opis i change notes) i `LICENSE` repozytorium. Wrapper sprawdza pobraną dystrybucję Gradle z jej oficjalnym SHA-256 (`distributionSha256Sum`), a CI waliduje JAR wrappera (`setup-gradle`). `BuildInfo.VERSION` to `X.Y.Z-SNAPSHOT+<sha>[.dirty]` dla snapshotów (`+src-<hash>` bez gita), `X.Y.Z` dla wydań; nazwy plików są bez sha.
 
 ### Wersje i aktualizacje
 
@@ -70,3 +70,11 @@ IDE porządkuje wersje pluginów własnym komparatorem, w którym `SNAPSHOT` jes
 czyli dla jednego `X.Y.Z`: `SNAPSHOT.N` < `rc` < wydanie, a każdy kolejny commit instaluje się na poprzedni snapshot. **Install Plugin from Disk** zastępuje zainstalowaną wersję w dowolnej kolejności. `PluginMetaTest` sprawdza tę kolejność na porcie komparatora z IDE.
 
 `<description>` pluginu to fragment angielskiego README między znacznikami `Plugin description`; `<change-notes>` to sekcja `[Unreleased]` z `CHANGELOG.md` dla snapshotów i RC, a sekcja `[X.Y.Z]` dla wydań.
+
+### Przed wydaniem
+
+Lista kluczy i Plugin Verifier dowodzą, że IDE przyjmuje plugin i zna każdy klucz, a nie tego, jak motyw wygląda; Verifier działa też tylko na IntelliJ IDEA. Przed otagowaniem wydania zainstaluj ręcznie ZIP z artefaktu CI:
+
+1. IntelliJ IDEA 2025.3 i najnowsze wydanie: wybierz **ShX**, sprawdź okno główne, okna narzędziowe, popupy, Search Everywhere, powiadomienia, diff oraz okna Run i Terminal.
+2. CLion (najnowsze wydanie): plik C++ na klasycznym silniku i na CLion Nova, konsolę i debugger.
+3. Jeśli się da, inne IDE wymienione w opisie (PyCharm, WebStorm, Rider…) z plikiem w jego głównym języku.

@@ -60,7 +60,7 @@ Java 21 (the foojay plugin downloads it if missing). The Gradle wrapper (9.8.1),
 
 It writes `themes/ShX.theme.json` and `themes/ShX.xml` into the plugin and `build/preview.html`, a mock-up of the IDE painted with the generated values (the same C++ sample as the other previews).
 
-BuildInfo follows `shx.build-info`: the build generates `pl.shinuexx.themes.jetbrains.BuildInfo` and logs its `summary()` first; the plugin writes `summary()` to `idea.log` when the IDE starts. `SOURCE_HASH` covers every input: `src/main`, the build scripts and `buildSrc/`, the shared palette, `data/known-keys.json`, `README.md`, `CHANGELOG.md` (description and change notes) and the repository `LICENSE`. `BuildInfo.VERSION` is `X.Y.Z-SNAPSHOT+<sha>[.dirty]` for snapshots (`+src-<hash>` without git), `X.Y.Z` for releases; file names carry no sha.
+BuildInfo follows `shx.build-info`: the build generates `pl.shinuexx.themes.jetbrains.BuildInfo` and logs its `summary()` first; the plugin writes `summary()` to `idea.log` when the IDE starts. `SOURCE_HASH` covers every input: `src/main`, the build scripts and `buildSrc/`, the Gradle wrapper (scripts, properties, JAR), the shared palette, `data/known-keys.json`, `README.md`, `CHANGELOG.md` (description and change notes) and the repository `LICENSE`. The wrapper checks the downloaded Gradle distribution against its official SHA-256 (`distributionSha256Sum`), and CI validates the wrapper JAR (`setup-gradle`). `BuildInfo.VERSION` is `X.Y.Z-SNAPSHOT+<sha>[.dirty]` for snapshots (`+src-<hash>` without git), `X.Y.Z` for releases; file names carry no sha.
 
 ### Versions and upgrades
 
@@ -72,3 +72,11 @@ The IDE orders plugin versions with its own comparator, where `SNAPSHOT` ranks b
 i.e. `SNAPSHOT.N` < `rc` < release for one `X.Y.Z`, and every later commit installs over the previous snapshot. **Install Plugin from Disk** replaces the installed version in any order. `PluginMetaTest` checks the order against a port of the IDE's comparator.
 
 The plugin `<description>` is the part of this README between the `Plugin description` markers; `<change-notes>` is the `[Unreleased]` section of `CHANGELOG.md` for snapshots and RCs, the `[X.Y.Z]` section for releases.
+
+### Before a release
+
+The key list and the Plugin Verifier prove that the IDE accepts the plugin and knows every key, not how the theme looks; the Verifier also runs on IntelliJ IDEA only. Before tagging a release, install the ZIP from the CI artifact by hand:
+
+1. IntelliJ IDEA 2025.3 and the newest release: pick **ShX**, check the main window, tool windows, popups, Search Everywhere, notifications, a diff and the Run and Terminal tool windows.
+2. CLion (newest release): a C++ file with the classic engine and with CLion Nova, the console and the debugger.
+3. If you can, another IDE the description names (PyCharm, WebStorm, Rider…) with a file in its main language.

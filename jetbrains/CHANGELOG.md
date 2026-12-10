@@ -18,3 +18,5 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
   IDE; BuildInfo from `shx.build-info`, whose `summary()` the plugin logs at startup.
 - GitHub Actions: `jetbrains.yml` tests, builds and verifies the plugin on IntelliJ IDEA 2025.3 and 2026.3;
   `themes.yml` builds all themes and publishes releases for `vX.Y.Z` and `jetbrains-vX.Y.Z` tags.
+- Gradle wrapper pinned to the official SHA-256 of Gradle 9.8.1 and part of `SOURCE_HASH`; a manual check list
+  for releases in the README.

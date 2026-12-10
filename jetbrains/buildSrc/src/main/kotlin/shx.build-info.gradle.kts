@@ -1,7 +1,8 @@
 // Generates <packageName>.BuildInfo with the version, git commit and source hash (see the release standard).
 // Copied from the plugin repositories (shinuexx/shx-mc-arcanum buildSrc). Additions here, all optional and
 // backwards compatible: targetPlatform (TARGET_PLATFORM) for non-Paper plugins, paperApi made optional,
-// commitCount in the source info, and buildInfo.sourceInfo / buildInfo.summary for other build logic.
+// commitCount in the source info, buildInfo.sourceInfo / buildInfo.summary for other build logic, and the Gradle
+// wrapper (scripts, properties, JAR) among the default sources, since it decides which Gradle runs the build.
 import pl.shinuexx.gradle.buildinfo.BuildInfoExtension
 import pl.shinuexx.gradle.buildinfo.GenerateBuildInfo
 import pl.shinuexx.gradle.buildinfo.SourceInfo
@@ -17,6 +18,7 @@ buildInfo.sources.from(
     fileTree("src/main"),
     fileTree("buildSrc") { include("build.gradle.kts", "settings.gradle.kts", "src/**") },
     files("build.gradle.kts", "settings.gradle.kts", "gradle.properties", "gradle/libs.versions.toml"),
+    files("gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.properties", "gradle/wrapper/gradle-wrapper.jar"),
 )
 
 val sourceValues = providers.of(SourceInfo::class) {

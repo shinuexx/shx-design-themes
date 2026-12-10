@@ -63,6 +63,8 @@ jobs:
         with:
           # Open-source actions/cache backend, as in v4; the default 'enhanced' one is a commercial preview for private repos.
           cache-provider: basic
+          # Checks gradle-wrapper.jar against the official checksums (the default, set explicitly).
+          validate-wrappers: true
 
       - name: Test the theme generator
         run: ./gradlew -p buildSrc test --no-daemon
