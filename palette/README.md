@@ -5,7 +5,7 @@
 | File | What it is |
 |---|---|
 | `shx.json` | ShX Design System v1.0 tokens, derived colours, syntax roles and contrast thresholds |
-| `shx.resolved.json` | Every colour of `shx.json` evaluated to hex: the expected result for all three builds |
+| `shx.resolved.json` | Every colour of `shx.json` evaluated to hex, plus the contrast thresholds: the expected result for all three builds |
 | `resolve.py` | Writes `shx.resolved.json` (`--check` only compares) |
 
 After changing `shx.json`, run:
@@ -30,7 +30,7 @@ and commit both files. Every build compares its own evaluation of `shx.json` wit
 - `tokens`: the DS colours, `#RRGGBB` literals only.
 - `derived`: colours computed from tokens (and earlier derived colours).
 - `syntax`: code colours by role, shared by every theme. A list is a sequence (bracket pair colours).
-- `contrast`: minimum WCAG contrast ratios against the editor background. `text` (4.5:1, WCAG AA) applies to text and syntax colours; `deemphasised` (3:1) to comments and line numbers, a deliberate exception below AA.
+- `contrast`: minimum WCAG contrast ratios the builds check. `text` (4.5:1, WCAG AA) applies to text and syntax colours; `deemphasised` (3:1) to comments and line numbers, a deliberate exception below AA. Both are required and must be numbers between their floor (4.5 and 3) and 21, with `deemphasised` not above `text`: the palette can raise the bar, never lower or drop it. The thresholds are part of `shx.resolved.json` too.
 
 A colour expression is one of:
 

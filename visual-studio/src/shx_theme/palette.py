@@ -168,7 +168,34 @@ class Resolved:
             "tokens": {k: out(v) for k, v in self.tokens.items()},
             "derived": {k: out(v) for k, v in self.derived.items()},
             "syntax": {k: out(v) for k, v in self.syntax.items()},
+            "contrast": dict(self.contrast),
         }
+
+
+# Lowest values the palette may set: WCAG AA for text and syntax, and the documented 3:1 exception for
+# comments, line numbers and other de-emphasised text. 21:1 is the highest contrast ratio there is.
+CONTRAST_FLOORS = {"text": 4.5, "deemphasised": 3.0}
+MAX_CONTRAST = 21.0
+
+
+def _contrast(raw: Any) -> dict[str, float]:
+    """Validates the "contrast" section: both thresholds, finite numbers within floor..21, de-emphasised <= text."""
+    if not isinstance(raw, Mapping):
+        raise ValueError('contrast: must be an object with "text" and "deemphasised"')
+    unknown = sorted(set(raw) - set(CONTRAST_FLOORS))
+    if unknown:
+        raise ValueError(f"contrast: unknown threshold(s) {', '.join(unknown)}")
+    out: dict[str, float] = {}
+    for name, floor in CONTRAST_FLOORS.items():
+        v = raw.get(name)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            raise ValueError(f"contrast.{name}: must be a number, got {v!r}")
+        if not floor <= v <= MAX_CONTRAST:
+            raise ValueError(f"contrast.{name}: {v} is outside {floor:g}..{MAX_CONTRAST:g}")
+        out[name] = float(v)
+    if out["deemphasised"] > out["text"]:
+        raise ValueError("contrast.deemphasised must not be higher than contrast.text")
+    return out
 
 
 def resolve(doc: Mapping[str, Any]) -> Resolved:
@@ -229,7 +256,7 @@ def resolve(doc: Mapping[str, Any]) -> Resolved:
             if section != "syntax":
                 scope[name] = _one(values[name], f"{section}.{name}")
         sections[section] = values
-    contrast = {k: float(v) for k, v in doc["contrast"].items()}
+    contrast = _contrast(doc.get("contrast"))
     return Resolved(sections["tokens"], sections["derived"], sections["syntax"], contrast)  # type: ignore[arg-type]
 
 

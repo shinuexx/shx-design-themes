@@ -51,5 +51,9 @@
       "#F472B6"
     ],
     "error": "#FB7185"
+  },
+  "contrast": {
+    "text": 4.5,
+    "deemphasised": 3.0
   }
 }

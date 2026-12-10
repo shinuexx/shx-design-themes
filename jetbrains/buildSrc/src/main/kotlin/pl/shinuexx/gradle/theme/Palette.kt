@@ -128,6 +128,7 @@ class Palette(
             "tokens" to tokens.mapValues { out(it.value) },
             "derived" to derived.mapValues { out(it.value) },
             "syntax" to syntax.mapValues { out(it.value) },
+            "contrast" to contrast,
         )
     }
 
@@ -136,6 +137,31 @@ class Palette(
             @Suppress("UNCHECKED_CAST")
             val doc = Json.parse(file.readText(Charsets.UTF_8)) as? Map<String, Any?> ?: error("$file: not a JSON object")
             return resolve(doc)
+        }
+
+        /**
+         * Lowest values the palette may set: WCAG AA for text and syntax, and the documented 3:1 exception for
+         * comments, line numbers and other de-emphasised text. 21:1 is the highest contrast ratio there is.
+         */
+        val CONTRAST_FLOORS = linkedMapOf("text" to 4.5, "deemphasised" to 3.0)
+        const val MAX_CONTRAST = 21.0
+
+        /** Validates the "contrast" section: both thresholds, finite numbers within floor..21, de-emphasised <= text. */
+        private fun contrast(raw: Any?): Map<String, Double> {
+            val map = raw as? Map<*, *> ?: throw IllegalArgumentException("contrast: must be an object with \"text\" and \"deemphasised\"")
+            val unknown = map.keys.map { it.toString() }.filter { it !in CONTRAST_FLOORS }.sorted()
+            if (unknown.isNotEmpty()) throw IllegalArgumentException("contrast: unknown threshold(s) ${unknown.joinToString()}")
+            val out = linkedMapOf<String, Double>()
+            for ((name, floor) in CONTRAST_FLOORS) {
+                val v = (map[name] as? Number)?.toDouble()?.takeIf { it.isFinite() }
+                    ?: throw IllegalArgumentException("contrast.$name: must be a number, got ${map[name]}")
+                if (v < floor || v > MAX_CONTRAST) throw IllegalArgumentException("contrast.$name: $v is outside $floor..$MAX_CONTRAST")
+                out[name] = v
+            }
+            if (out.getValue("deemphasised") > out.getValue("text")) {
+                throw IllegalArgumentException("contrast.deemphasised must not be higher than contrast.text")
+            }
+            return out
         }
 
         /** Evaluates a palette document; see palette/README.md for the expressions. */
@@ -188,10 +214,7 @@ class Palette(
                 }
                 sections[section] = values
             }
-            @Suppress("UNCHECKED_CAST")
-            val contrast = (doc["contrast"] as? Map<String, Any?> ?: emptyMap()).mapValues { (k, v) ->
-                (v as? Number ?: throw IllegalArgumentException("contrast.$k must be a number")).toDouble()
-            }
+            val contrast = contrast(doc["contrast"])
             @Suppress("UNCHECKED_CAST")
             return Palette(
                 sections.getValue("tokens") as Map<String, Color>,

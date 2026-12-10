@@ -9,6 +9,8 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 - Colours come from the shared palette `palette/shx.json`, also used by the Visual Studio and JetBrains themes
   (no visual change).
+- The palette's contrast thresholds are validated: both are required, numbers between 4.5 (text) or 3 (de-emphasised)
+  and 21, so a missing or lowered threshold fails the build instead of weakening the contrast check.
 
 ### Added
 

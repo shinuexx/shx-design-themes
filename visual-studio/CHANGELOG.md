@@ -10,6 +10,8 @@ All notable changes to the ShX theme. Format: [Keep a Changelog](https://keepach
 - Colours come from the shared palette `palette/shx.json`, also used by the VS Code and JetBrains themes. Colour
   maths now rounds half up like the other builds, which moves a few values by 1/255 (e.g. 70% opacity is `B3`
   instead of `B2`, the field colour `#B9A6F6` instead of `#BAA7F5`); the three themes now produce identical colours.
+- The palette's contrast thresholds are validated: both are required, numbers between 4.5 (text) or 3 (de-emphasised)
+  and 21, so a missing or lowered threshold fails the build instead of weakening the contrast check.
 
 ### Added
 

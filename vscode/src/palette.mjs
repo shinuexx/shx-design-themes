@@ -136,7 +136,32 @@ export function resolve(doc) {
       if (section !== 'syntax') scope.set(name, one(value, `${section}.${name}`));
     }
   }
-  out.contrast = { ...doc.contrast };
+  out.contrast = validateContrast(doc.contrast);
+  return out;
+}
+
+/**
+ * Lowest values the palette may set: WCAG AA for text and syntax, and the documented 3:1 exception for
+ * comments, line numbers and other de-emphasised text. 21:1 is the highest contrast ratio there is.
+ */
+export const CONTRAST_FLOORS = Object.freeze({ text: 4.5, deemphasised: 3 });
+const MAX_CONTRAST = 21;
+
+/** Validates the "contrast" section: both thresholds, finite numbers within floor..21, de-emphasised <= text. */
+function validateContrast(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('contrast: must be an object with "text" and "deemphasised"');
+  }
+  const unknown = Object.keys(raw).filter((k) => !(k in CONTRAST_FLOORS)).sort();
+  if (unknown.length) throw new Error(`contrast: unknown threshold(s) ${unknown.join(', ')}`);
+  const out = {};
+  for (const [name, floor] of Object.entries(CONTRAST_FLOORS)) {
+    const v = raw[name];
+    if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`contrast.${name}: must be a number, got ${JSON.stringify(v)}`);
+    if (v < floor || v > MAX_CONTRAST) throw new Error(`contrast.${name}: ${v} is outside ${floor}..${MAX_CONTRAST}`);
+    out[name] = v;
+  }
+  if (out.deemphasised > out.text) throw new Error('contrast.deemphasised must not be higher than contrast.text');
   return out;
 }
 
@@ -144,7 +169,12 @@ export function resolve(doc) {
 export function resolvedJson(resolved) {
   const hex = (v) => (Array.isArray(v) ? v.map((c) => c.hex) : v.hex);
   const section = (s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, hex(v)]));
-  return { tokens: section(resolved.tokens), derived: section(resolved.derived), syntax: section(resolved.syntax) };
+  return {
+    tokens: section(resolved.tokens),
+    derived: section(resolved.derived),
+    syntax: section(resolved.syntax),
+    contrast: { ...resolved.contrast },
+  };
 }
 
 export const RESOLVED = resolve(JSON.parse(readFileSync(PALETTE_FILE, 'utf8')));

@@ -96,7 +96,7 @@ class PaletteTest(unittest.TestCase):
         doc = {"tokens": {"bg": "#000000", "text": "#FFFFFF", "a": "#FF0000"},
                "derived": {"half": {"alpha": ["a", 0.5]}, "flat": {"over": ["half", "bg"]},
                            "soft": {"soft": ["a"]}, "tint": {"tint": ["a", 0.25]}},
-               "syntax": {"list": ["a", "#00FF00"]}, "contrast": {"text": 4.5}}
+               "syntax": {"list": ["a", "#00FF00"]}, "contrast": {"text": 4.5, "deemphasised": 3.0}}
         r = resolve(doc)
         self.assertEqual(r.derived["half"], Color(255, 0, 0, 128))
         self.assertEqual(r.derived["flat"], Color(128, 0, 0))
@@ -106,6 +106,24 @@ class PaletteTest(unittest.TestCase):
         for bad in ({"mix": ["a"]}, {"nope": ["a"]}, "missing", {"alpha": ["a", "x"]}):
             with self.assertRaises(ValueError, msg=str(bad)):
                 resolve({**doc, "derived": {"x": bad}})
+
+
+    def test_contrast_thresholds_are_validated(self) -> None:
+        """A missing or lowered threshold must fail, not silently weaken the contrast checks."""
+        doc = {"tokens": {"bg": "#000000", "text": "#FFFFFF"}, "derived": {}, "syntax": {}}
+        self.assertEqual(resolve({**doc, "contrast": {"text": 7, "deemphasised": 4.5}}).contrast,
+                         {"text": 7.0, "deemphasised": 4.5})
+        bad = [None, [], {}, {"text": 4.5}, {"deemphasised": 3.0}, {"text": "4.5", "deemphasised": 3.0},
+               {"text": True, "deemphasised": 3.0}, {"text": float("nan"), "deemphasised": 3.0},
+               {"text": float("inf"), "deemphasised": 3.0}, {"text": 4.4, "deemphasised": 3.0},
+               {"text": 4.5, "deemphasised": 2.9}, {"text": 22, "deemphasised": 3.0},
+               {"text": 4.5, "deemphasised": 5.0}, {"text": 4.5, "deemphasised": 3.0, "deemphasized": 3.0}]
+        for contrast in bad:
+            with self.assertRaises(ValueError, msg=repr(contrast)):
+                resolve({**doc, "contrast": contrast})
+        without = dict(doc)
+        with self.assertRaises(ValueError):
+            resolve(without)
 
 
 class BuildInfoTest(unittest.TestCase):

@@ -36,7 +36,7 @@ class ThemeTest {
                 "tint" to mapOf("tint" to listOf("a", 0.25)),
             ),
             "syntax" to mapOf("list" to listOf("a", "#00FF00")),
-            "contrast" to mapOf("text" to 4.5),
+            "contrast" to mapOf("text" to 4.5, "deemphasised" to 3.0),
         )
         val p = Palette.resolve(doc)
         assertEquals("#FF000080", p["half"].hex)
@@ -47,6 +47,25 @@ class ThemeTest {
         for (bad in listOf(mapOf("mix" to listOf("a")), mapOf("nope" to listOf("a")), "missing", mapOf("alpha" to listOf("a", "x")))) {
             assertThrows<IllegalArgumentException>(bad.toString()) { Palette.resolve(doc + ("derived" to mapOf("x" to bad))) }
         }
+    }
+
+    @Test
+    fun `contrast thresholds are validated`() {
+        // A missing or lowered threshold must fail, not silently weaken the contrast checks.
+        val doc = mapOf("tokens" to mapOf("bg" to "#000000", "text" to "#FFFFFF"), "derived" to emptyMap<String, Any>(),
+            "syntax" to emptyMap<String, Any>())
+        assertEquals(mapOf("text" to 7.0, "deemphasised" to 4.5),
+            Palette.resolve(doc + ("contrast" to mapOf("text" to 7L, "deemphasised" to 4.5))).contrast)
+        val bad = listOf(null, listOf<Any>(), emptyMap<String, Any>(), mapOf("text" to 4.5), mapOf("deemphasised" to 3.0),
+            mapOf("text" to "4.5", "deemphasised" to 3.0), mapOf("text" to true, "deemphasised" to 3.0),
+            mapOf("text" to Double.NaN, "deemphasised" to 3.0), mapOf("text" to Double.POSITIVE_INFINITY, "deemphasised" to 3.0),
+            mapOf("text" to 4.4, "deemphasised" to 3.0), mapOf("text" to 4.5, "deemphasised" to 2.9),
+            mapOf("text" to 22.0, "deemphasised" to 3.0), mapOf("text" to 4.5, "deemphasised" to 5.0),
+            mapOf("text" to 4.5, "deemphasised" to 3.0, "deemphasized" to 3.0))
+        for (contrast in bad) {
+            assertThrows<IllegalArgumentException>(contrast.toString()) { Palette.resolve(doc + ("contrast" to contrast)) }
+        }
+        assertThrows<IllegalArgumentException> { Palette.resolve(doc) }
     }
 
     @Test

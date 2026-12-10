@@ -21,7 +21,7 @@ test('palette expressions', () => {
     tokens: { bg: '#000000', text: '#FFFFFF', a: '#FF0000' },
     derived: { half: { alpha: ['a', 0.5] }, flat: { over: ['half', 'bg'] }, soft: { soft: ['a'] }, tint: { tint: ['a', 0.25] } },
     syntax: { list: ['a', '#00FF00'] },
-    contrast: { text: 4.5 },
+    contrast: { text: 4.5, deemphasised: 3 },
   };
   const r = resolve(doc);
   assert.equal(r.derived.half.hex, '#FF000080');
@@ -31,6 +31,19 @@ test('palette expressions', () => {
   assert.deepEqual(r.syntax.list.map((c) => c.hex), ['#FF0000', '#00FF00']);
   for (const bad of [{ mix: ['a'] }, { nope: ['a'] }, 'missing', { alpha: ['a', 'x'] }]) {
     assert.throws(() => resolve({ ...doc, derived: { x: bad } }), Error, JSON.stringify(bad));
+  }
+});
+
+test('contrast thresholds are validated', () => {
+  // A missing or lowered threshold must fail, not silently weaken the contrast checks.
+  const doc = { tokens: { bg: '#000000', text: '#FFFFFF' }, derived: {}, syntax: {} };
+  assert.deepEqual(resolve({ ...doc, contrast: { text: 7, deemphasised: 4.5 } }).contrast, { text: 7, deemphasised: 4.5 });
+  const bad = [undefined, null, [], {}, { text: 4.5 }, { deemphasised: 3 }, { text: '4.5', deemphasised: 3 },
+    { text: true, deemphasised: 3 }, { text: NaN, deemphasised: 3 }, { text: Infinity, deemphasised: 3 },
+    { text: 4.4, deemphasised: 3 }, { text: 4.5, deemphasised: 2.9 }, { text: 22, deemphasised: 3 },
+    { text: 4.5, deemphasised: 5 }, { text: 4.5, deemphasised: 3, deemphasized: 3 }];
+  for (const contrast of bad) {
+    assert.throws(() => resolve({ ...doc, contrast }), Error, JSON.stringify(contrast));
   }
 });
 
