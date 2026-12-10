@@ -124,21 +124,37 @@ export function resolve(doc) {
     throw new Error(`${where}: cannot evaluate ${JSON.stringify(expr)}`);
   };
 
+  // "ansi" may be left out (no terminal colours), but when it is there it must list all 16 colours.
+  const hasAnsi = Object.hasOwn(doc, 'ansi');
   const out = {};
-  for (const section of ['tokens', 'derived', 'syntax']) {
+  for (const section of ['tokens', 'derived', 'syntax', 'ansi']) {
     out[section] = {};
-    for (const [name, expr] of Object.entries(doc[section])) {
+    const entries = section === 'ansi' && !hasAnsi ? {} : doc[section];
+    if (entries === null || typeof entries !== 'object' || Array.isArray(entries)) {
+      throw new Error(section === 'ansi' ? 'ansi: must be an object with the 16 terminal colours'
+        : `missing section "${section}"`);
+    }
+    for (const [name, expr] of Object.entries(entries)) {
       if (section === 'tokens' && !(typeof expr === 'string' && expr.startsWith('#'))) {
         throw new Error(`tokens.${name}: base tokens must be #RRGGBB literals`);
       }
       const value = ev(expr, `${section}.${name}`);
-      out[section][name] = value;
-      if (section !== 'syntax') scope.set(name, one(value, `${section}.${name}`));
+      // Everything but syntax roles must be one colour; only tokens and derived colours enter the scope.
+      out[section][name] = section === 'syntax' ? value : one(value, `${section}.${name}`);
+      if (section === 'tokens' || section === 'derived') scope.set(name, out[section][name]);
     }
+  }
+  const ansiNames = Object.keys(out.ansi);
+  if (hasAnsi && (ansiNames.length !== ANSI_NAMES.length || ansiNames.some((name, i) => name !== ANSI_NAMES[i]))) {
+    throw new Error(`ansi: expected the 16 colours ${ANSI_NAMES.join(', ')} in this order`);
   }
   out.contrast = validateContrast(doc.contrast);
   return out;
 }
+
+/** The 16 terminal colours of the "ansi" section, in ANSI order (0-15). */
+export const ANSI_NAMES = Object.freeze(['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
+  'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite']);
 
 /**
  * Lowest values the palette may set: WCAG AA for text and syntax, and the documented 3:1 exception for
@@ -173,6 +189,7 @@ export function resolvedJson(resolved) {
     tokens: section(resolved.tokens),
     derived: section(resolved.derived),
     syntax: section(resolved.syntax),
+    ansi: section(resolved.ansi),
     contrast: { ...resolved.contrast },
   };
 }
@@ -184,6 +201,9 @@ export const SHX = Object.freeze({ ...RESOLVED.tokens, ...RESOLVED.derived });
 
 /** Code colours by role ("syntax" in the palette file). */
 export const SYNTAX = Object.freeze({ ...RESOLVED.syntax });
+
+/** Terminal colours ("ansi" in the palette file): black ... white, brightBlack ... brightWhite. */
+export const ANSI = Object.freeze({ ...RESOLVED.ansi });
 
 /** Contrast thresholds ("contrast" in the palette file). */
 export const CONTRAST = Object.freeze({ ...RESOLVED.contrast });

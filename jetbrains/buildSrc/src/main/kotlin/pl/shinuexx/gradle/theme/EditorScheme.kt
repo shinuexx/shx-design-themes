@@ -320,24 +320,31 @@ fun buildEditorScheme(p: Palette, name: String): EditorScheme {
         attr("CONSOLE_ERROR_OUTPUT", fg(p.danger))
         attr("CONSOLE_USER_INPUT", fg(p.success, Attr.ITALIC))
         attr("CONSOLE_RANGE_TO_EXECUTE", Attr(effectColor = p.success))
-        fun ansi(key: String, c: Color) = attr(key, Attr(foreground = c, background = c))
-        val bright = { c: Color -> p.soft(c, 0.65) }
-        ansi("CONSOLE_BLACK_OUTPUT", p.surface2)
-        ansi("CONSOLE_RED_OUTPUT", p.danger)
-        ansi("CONSOLE_GREEN_OUTPUT", p.success)
-        ansi("CONSOLE_YELLOW_OUTPUT", p.warning)
-        ansi("CONSOLE_BLUE_OUTPUT", p.primary)
-        ansi("CONSOLE_MAGENTA_OUTPUT", p.highlight)
-        ansi("CONSOLE_CYAN_OUTPUT", p.teal)
-        ansi("CONSOLE_GRAY_OUTPUT", p.text) // ANSI white
-        ansi("CONSOLE_DARKGRAY_OUTPUT", p.faint) // ANSI bright black
-        ansi("CONSOLE_RED_BRIGHT_OUTPUT", bright(p.danger))
-        ansi("CONSOLE_GREEN_BRIGHT_OUTPUT", bright(p.success))
-        ansi("CONSOLE_YELLOW_BRIGHT_OUTPUT", bright(p.warning))
-        ansi("CONSOLE_BLUE_BRIGHT_OUTPUT", bright(p.primary))
-        ansi("CONSOLE_MAGENTA_BRIGHT_OUTPUT", bright(p.highlight))
-        ansi("CONSOLE_CYAN_BRIGHT_OUTPUT", bright(p.teal))
-        ansi("CONSOLE_WHITE_OUTPUT", Color.WHITE) // ANSI bright white
+        // The palette's "ansi" section (optional in the palette file, needed here); JetBrains names ANSI white
+        // "gray" and bright black "dark gray".
+        require(p.ansi.keys.toList() == Palette.ANSI_NAMES) {
+            "palette/shx.json needs the \"ansi\" section with the 16 terminal colours for the console"
+        }
+        fun ansi(key: String, name: String) {
+            val c = p.ansi.getValue(name)
+            attr(key, Attr(foreground = c, background = c))
+        }
+        ansi("CONSOLE_BLACK_OUTPUT", "black")
+        ansi("CONSOLE_RED_OUTPUT", "red")
+        ansi("CONSOLE_GREEN_OUTPUT", "green")
+        ansi("CONSOLE_YELLOW_OUTPUT", "yellow")
+        ansi("CONSOLE_BLUE_OUTPUT", "blue")
+        ansi("CONSOLE_MAGENTA_OUTPUT", "magenta")
+        ansi("CONSOLE_CYAN_OUTPUT", "cyan")
+        ansi("CONSOLE_GRAY_OUTPUT", "white")
+        ansi("CONSOLE_DARKGRAY_OUTPUT", "brightBlack")
+        ansi("CONSOLE_RED_BRIGHT_OUTPUT", "brightRed")
+        ansi("CONSOLE_GREEN_BRIGHT_OUTPUT", "brightGreen")
+        ansi("CONSOLE_YELLOW_BRIGHT_OUTPUT", "brightYellow")
+        ansi("CONSOLE_BLUE_BRIGHT_OUTPUT", "brightBlue")
+        ansi("CONSOLE_MAGENTA_BRIGHT_OUTPUT", "brightMagenta")
+        ansi("CONSOLE_CYAN_BRIGHT_OUTPUT", "brightCyan")
+        ansi("CONSOLE_WHITE_OUTPUT", "brightWhite")
         attr("LOG_ERROR_OUTPUT", fg(p.danger))
         attr("LOG_WARNING_OUTPUT", fg(p.warning))
         attr("LOG_INFO_OUTPUT", fg(p.success))

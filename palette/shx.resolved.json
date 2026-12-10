@@ -52,6 +52,24 @@
     ],
     "error": "#FB7185"
   },
+  "ansi": {
+    "black": "#1F2937",
+    "red": "#FB7185",
+    "green": "#34D399",
+    "yellow": "#FACC15",
+    "blue": "#38BDF8",
+    "magenta": "#F472B6",
+    "cyan": "#36C8C9",
+    "white": "#E5E7EB",
+    "brightBlack": "#6C737E",
+    "brightRed": "#F39AA9",
+    "brightGreen": "#72DAB6",
+    "brightYellow": "#F3D560",
+    "brightBlue": "#74CCF3",
+    "brightMagenta": "#EF9BC8",
+    "brightCyan": "#73D3D5",
+    "brightWhite": "#FFFFFF"
+  },
   "contrast": {
     "text": 4.5,
     "deemphasised": 3.0

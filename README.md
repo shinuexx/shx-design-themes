@@ -9,6 +9,7 @@ Editor themes in the style of the ShX Design System v1.0 ("dev + dark + neon"): 
 | ShX for Visual Studio | [`visual-studio/`](visual-studio) | Visual Studio 2026 (18.x) | `ShX-Theme-VisualStudio-<version>.vsix` |
 | ShX for VS Code | [`vscode/`](vscode) | VS Code 1.90+ | `ShX-Theme-VSCode-<version>.vsix` |
 | ShX for JetBrains IDEs | [`jetbrains/`](jetbrains) | IntelliJ IDEA, CLion, PyCharm, Rider… 2025.3+ (Islands) | `ShX-Theme-JetBrains-<version>.zip` |
+| ShX for more editors | [`editors/`](editors) | Windows Terminal, Zed, Sublime Text 4, Vim 8.2+ / Neovim 0.9+, Emacs 27.1+, Notepad++, Eclipse, Qt Creator 14+ | `ShX-Theme-<Editor>-<version>.zip` |
 
 ## Colours
 
@@ -31,6 +32,7 @@ Editor themes in the style of the ShX Design System v1.0 ("dev + dark + neon"): 
 cd visual-studio && python build.py   # Python 3.10+, no Visual Studio SDK
 cd vscode && npm ci && npm run build  # Node 20+
 cd jetbrains && ./gradlew build       # Java 21, Gradle wrapper
+cd editors && python build.py        # Python 3.10+: the eight editors in editors/
 python3 palette/resolve.py            # after changing palette/shx.json
 ```
 
@@ -43,9 +45,10 @@ Every build evaluates the shared palette with its own code and fails unless the 
 | **Visual Studio theme** (`visual-studio.yml`) | push/PR touching `visual-studio/**` or `palette/**` | tests, build, artifact `shx-theme-visual-studio` |
 | **VS Code theme** (`vscode.yml`) | push/PR touching `vscode/**` or `palette/**` | tests, build, artifact `shx-theme-vscode` |
 | **JetBrains theme** (`jetbrains.yml`) | push/PR touching `jetbrains/**` or `palette/**` | generator tests, build, Plugin Verifier, artifact `shx-theme-jetbrains` |
+| **Editor themes** (`editors.yml`) | push/PR touching `editors/**` or `palette/**` | tests (loading the themes in Vim, Neovim and Emacs), build, artifact `shx-theme-editors` |
 | **Themes** (`themes.yml`) | manual (Actions → Themes → Run workflow) | builds all themes or one, optionally as release `X.Y.Z` |
 | **Themes** (`themes.yml`) | tag `vX.Y.Z` | builds all themes and publishes a GitHub Release with the VSIX and ZIP files and `SHA256SUMS` |
-| **Themes** (`themes.yml`) | tag `visual-studio-vX.Y.Z` / `vscode-vX.Y.Z` / `jetbrains-vX.Y.Z` | releases a single theme |
+| **Themes** (`themes.yml`) | tag `visual-studio-vX.Y.Z` / `vscode-vX.Y.Z` / `jetbrains-vX.Y.Z` / `editors-vX.Y.Z` | releases a single theme (`editors-v`: the eight editor packages) |
 
 `-rc.N` tags (e.g. `v1.1.0-rc.1`) create pre-releases. Release notes come from the `## [X.Y.Z]` section of each theme's `CHANGELOG.md`.
 

@@ -157,6 +157,7 @@ class Resolved:
     tokens: dict[str, Color]
     derived: dict[str, Color]
     syntax: dict[str, Value]
+    ansi: dict[str, Color]
     contrast: dict[str, float]
 
     def as_json(self) -> dict[str, Any]:
@@ -168,9 +169,15 @@ class Resolved:
             "tokens": {k: out(v) for k, v in self.tokens.items()},
             "derived": {k: out(v) for k, v in self.derived.items()},
             "syntax": {k: out(v) for k, v in self.syntax.items()},
+            "ansi": {k: out(v) for k, v in self.ansi.items()},
             "contrast": dict(self.contrast),
         }
 
+
+# The 16 terminal colours of the "ansi" section, in ANSI order (0-15).
+ANSI_NAMES = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white",
+              "brightBlack", "brightRed", "brightGreen", "brightYellow", "brightBlue", "brightMagenta", "brightCyan",
+              "brightWhite")
 
 # Lowest values the palette may set: WCAG AA for text and syntax, and the documented 3:1 exception for
 # comments, line numbers and other de-emphasised text. 21:1 is the highest contrast ratio there is.
@@ -246,18 +253,30 @@ def resolve(doc: Mapping[str, Any]) -> Resolved:
             raise ValueError(f"{where}: unknown operation {op!r}")
         raise ValueError(f"{where}: cannot evaluate {expr!r}")
 
+    # "ansi" may be left out (no terminal colours), but when it is there it must list all 16 colours.
+    has_ansi = "ansi" in doc
     sections: dict[str, dict[str, Value]] = {}
-    for section in ("tokens", "derived", "syntax"):
+    for section in ("tokens", "derived", "syntax", "ansi"):
         values: dict[str, Value] = {}
-        for name, expr in doc[section].items():
+        entries = (doc["ansi"] if has_ansi else {}) if section == "ansi" else doc.get(section)
+        if not isinstance(entries, dict):
+            if section == "ansi":
+                raise ValueError("ansi: must be an object with the 16 terminal colours")
+            raise ValueError(f"missing section {section!r}")
+        for name, expr in entries.items():
             if section == "tokens" and not (isinstance(expr, str) and expr.startswith("#")):
                 raise ValueError(f"tokens.{name}: base tokens must be #RRGGBB literals")
-            values[name] = ev(expr, f"{section}.{name}")
-            if section != "syntax":
-                scope[name] = _one(values[name], f"{section}.{name}")
+            value = ev(expr, f"{section}.{name}")
+            # Everything but syntax roles must be one colour; only tokens and derived colours enter the scope.
+            values[name] = value if section == "syntax" else _one(value, f"{section}.{name}")
+            if section in ("tokens", "derived"):
+                scope[name] = values[name]  # type: ignore[assignment]
         sections[section] = values
+    if has_ansi and list(sections["ansi"]) != list(ANSI_NAMES):
+        raise ValueError(f"ansi: expected the 16 colours {', '.join(ANSI_NAMES)} in this order")
     contrast = _contrast(doc.get("contrast"))
-    return Resolved(sections["tokens"], sections["derived"], sections["syntax"], contrast)  # type: ignore[arg-type]
+    return Resolved(sections["tokens"], sections["derived"], sections["syntax"], sections["ansi"],  # type: ignore[arg-type]
+                    contrast)
 
 
 def _one(v: Value, where: str) -> Color:
