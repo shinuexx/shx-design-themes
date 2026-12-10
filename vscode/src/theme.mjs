@@ -2,7 +2,7 @@
 // semantic token colours. Surfaces and syntax roles match the Visual Studio 2026 ShX theme:
 // navy chrome, #111827 side bar and widgets, terminal-black editor, panel and terminal.
 
-import { BLACK, SHX, SYNTAX, WHITE, border, borderSolid, dim, faint, orange, soft, teal, tint } from './palette.mjs';
+import { ANSI, BLACK, SHX, SYNTAX, border, borderSolid, dim, faint, orange, soft, teal, tint } from './palette.mjs';
 
 /**
  * Code colours by role. The brand signature sets the tone:
@@ -362,7 +362,7 @@ function workbench(p) {
     'terminalCommandDecoration.defaultBackground': p.muted,
     'terminalCommandDecoration.successBackground': p.success,
     'terminalCommandDecoration.errorBackground': p.danger,
-    ...ansi(p),
+    ...ansi(),
 
     // Status bar: the DS terminal bar at rest, neon when something is going on
     'statusBar.background': s.statusBar,
@@ -551,17 +551,11 @@ function workbench(p) {
 }
 
 /** ANSI colours: the DS accents, with cyan as the midpoint of primary and success (teal). */
-function ansi(p) {
-  const cyan = teal(p);
-  const bright = (c) => soft(c, 0.65);
-  const base = {
-    Black: p.surface2, Red: p.danger, Green: p.success, Yellow: p.warning,
-    Blue: p.primary, Magenta: p.highlight, Cyan: cyan, White: p.text,
-  };
+/** Terminal colours from the palette's "ansi" section (shared with every theme). */
+function ansi() {
   const out = {};
-  for (const [name, color] of Object.entries(base)) out[`terminal.ansi${name}`] = color;
-  for (const [name, color] of Object.entries(base)) {
-    out[`terminal.ansiBright${name}`] = name === 'Black' ? faint(p) : name === 'White' ? WHITE : bright(color);
+  for (const [name, color] of Object.entries(ANSI)) {
+    out[`terminal.ansi${name[0].toUpperCase()}${name.slice(1)}`] = color;
   }
   return out;
 }

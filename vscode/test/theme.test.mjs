@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import test from 'node:test';
 import { ROOT, UNKNOWN, create, fullVersion, manifestVersion, sourceFiles, sourceHash, summaryOf } from '../scripts/build-info.mjs';
-import { Color, GOLDEN_FILE, RESOLVED, SHX, resolve, resolvedJson } from '../src/palette.mjs';
+import { ANSI, ANSI_NAMES, Color, GOLDEN_FILE, RESOLVED, SHX, resolve, resolvedJson } from '../src/palette.mjs';
 import { buildTheme, syntaxOf } from '../src/theme.mjs';
 
 const theme = buildTheme();
@@ -45,6 +45,23 @@ test('contrast thresholds are validated', () => {
   for (const contrast of bad) {
     assert.throws(() => resolve({ ...doc, contrast }), Error, JSON.stringify(contrast));
   }
+});
+
+test('ansi colours are optional, complete and in ANSI order', () => {
+  const doc = { tokens: { bg: '#000000', text: '#FFFFFF' }, derived: {}, syntax: {}, contrast: { text: 4.5, deemphasised: 3 } };
+  assert.deepEqual(resolve(doc).ansi, {});
+  const full = Object.fromEntries(ANSI_NAMES.map((n) => [n, 'text']));
+  assert.deepEqual(Object.keys(resolve({ ...doc, ansi: full }).ansi), [...ANSI_NAMES]);
+  const { brightWhite, ...missing } = full;
+  const bad = [missing, { ...full, extra: 'bg' }, Object.fromEntries([...ANSI_NAMES].reverse().map((n) => [n, 'text'])),
+    { ...full, red: ['bg', 'text'] }, 'nope', null, []];
+  for (const ansi of bad) {
+    assert.throws(() => resolve({ ...doc, ansi }), Error, JSON.stringify(ansi));
+  }
+  // The integrated terminal uses the palette's ANSI colours
+  assert.equal(Object.keys(ANSI).length, 16);
+  assert.equal(theme.colors['terminal.ansiRed'], ANSI.red.hex);
+  assert.equal(theme.colors['terminal.ansiBrightWhite'], ANSI.brightWhite.hex);
 });
 
 test('every workbench colour id is one VS Code registers', () => {

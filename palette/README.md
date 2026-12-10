@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `shx.json` | ShX Design System v1.0 tokens, derived colours, syntax roles and contrast thresholds |
+| `shx.json` | ShX Design System v1.0 tokens, derived colours, syntax roles, terminal (ANSI) colours and contrast thresholds |
 | `shx.resolved.json` | Every colour of `shx.json` evaluated to hex, plus the contrast thresholds: the expected result for all three builds |
 | `resolve.py` | Writes `shx.resolved.json` (`--check` only compares) |
 
@@ -23,6 +23,7 @@ and commit both files. Every build compares its own evaluation of `shx.json` wit
   "tokens":   { "bg": "#0B1020", "muted": "#9CA3AF", ... },
   "derived":  { "border": { "alpha": ["muted", 0.24] }, ... },
   "syntax":   { "comment": "faint", "brace": ["primary", "secondary", "highlight"], ... },
+  "ansi":     { "black": "surface2", "red": "danger", ..., "brightWhite": "#FFFFFF" },
   "contrast": { "text": 4.5, "deemphasised": 3.0 }
 }
 ```
@@ -30,6 +31,7 @@ and commit both files. Every build compares its own evaluation of `shx.json` wit
 - `tokens`: the DS colours, `#RRGGBB` literals only.
 - `derived`: colours computed from tokens (and earlier derived colours).
 - `syntax`: code colours by role, shared by every theme. A list is a sequence (bracket pair colours).
+- `ansi`: the 16 terminal colours, used by every theme that colours a terminal or console. It must list exactly `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, then the same eight with a `bright` prefix (`brightBlack` ... `brightWhite`), in this order, which is ANSI order 0-15. Each is one colour.
 - `contrast`: minimum WCAG contrast ratios the builds check. `text` (4.5:1, WCAG AA) applies to text and syntax colours; `deemphasised` (3:1) to comments and line numbers, a deliberate exception below AA. Both are required and must be numbers between their floor (4.5 and 3) and 21, with `deemphasised` not above `text`: the palette can raise the bar, never lower or drop it. The thresholds are part of `shx.resolved.json` too.
 
 A colour expression is one of:

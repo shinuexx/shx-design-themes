@@ -81,6 +81,7 @@ class Palette(
     val tokens: Map<String, Color>,
     val derived: Map<String, Color>,
     val syntax: Map<String, Any>,
+    val ansi: Map<String, Color>,
     val contrast: Map<String, Double>,
 ) {
     private val colors = tokens + derived
@@ -128,6 +129,7 @@ class Palette(
             "tokens" to tokens.mapValues { out(it.value) },
             "derived" to derived.mapValues { out(it.value) },
             "syntax" to syntax.mapValues { out(it.value) },
+            "ansi" to ansi.mapValues { out(it.value) },
             "contrast" to contrast,
         )
     }
@@ -138,6 +140,10 @@ class Palette(
             val doc = Json.parse(file.readText(Charsets.UTF_8)) as? Map<String, Any?> ?: error("$file: not a JSON object")
             return resolve(doc)
         }
+
+        /** The 16 terminal colours of the "ansi" section, in ANSI order (0-15). */
+        val ANSI_NAMES = listOf("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white", "brightBlack", "brightRed",
+            "brightGreen", "brightYellow", "brightBlue", "brightMagenta", "brightCyan", "brightWhite")
 
         /**
          * Lowest values the palette may set: WCAG AA for text and syntax, and the documented 3:1 exception for
@@ -200,19 +206,25 @@ class Palette(
             }
 
             val sections = LinkedHashMap<String, Map<String, Any>>()
-            for (section in listOf("tokens", "derived", "syntax")) {
+            for (section in listOf("tokens", "derived", "syntax", "ansi")) {
                 @Suppress("UNCHECKED_CAST")
-                val entries = doc[section] as? Map<String, Any?> ?: throw IllegalArgumentException("missing section \"$section\"")
+                val entries = (if (section == "ansi") doc[section] ?: emptyMap<String, Any?>() else doc[section]) as? Map<String, Any?>
+                    ?: throw IllegalArgumentException("missing section \"$section\"")
                 val values = LinkedHashMap<String, Any>()
                 for ((name, expr) in entries) {
                     if (section == "tokens" && !(expr is String && expr.startsWith("#"))) {
                         throw IllegalArgumentException("tokens.$name: base tokens must be #RRGGBB literals")
                     }
                     val value = ev(expr, "$section.$name")
-                    values[name] = value
-                    if (section != "syntax") scope[name] = one(value, "$section.$name")
+                    // Everything but syntax roles must be one colour; only tokens and derived colours enter the scope.
+                    values[name] = if (section == "syntax") value else one(value, "$section.$name")
+                    if (section == "tokens" || section == "derived") scope[name] = values.getValue(name) as Color
                 }
                 sections[section] = values
+            }
+            val ansi = sections.getValue("ansi")
+            if (ansi.isNotEmpty() && ansi.keys.toList() != ANSI_NAMES) {
+                throw IllegalArgumentException("ansi: expected the 16 colours ${ANSI_NAMES.joinToString()} in this order")
             }
             val contrast = contrast(doc["contrast"])
             @Suppress("UNCHECKED_CAST")
@@ -220,6 +232,7 @@ class Palette(
                 sections.getValue("tokens") as Map<String, Color>,
                 sections.getValue("derived") as Map<String, Color>,
                 sections.getValue("syntax"),
+                ansi as Map<String, Color>,
                 contrast,
             )
         }

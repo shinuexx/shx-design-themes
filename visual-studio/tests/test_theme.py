@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from shx_theme import buildinfo, colorcompiler  # noqa: E402
 import json  # noqa: E402
 
-from shx_theme.palette import GOLDEN_FILE, RESOLVED, SHX, Color, resolve  # noqa: E402
+from shx_theme.palette import ANSI_NAMES, GOLDEN_FILE, RESOLVED, SHX, Color, resolve  # noqa: E402
 from shx_theme.theme import SHELL, SHELL_INTERNAL, build_theme  # noqa: E402
 from shx_theme.tokens import SHELL_INTERNAL_TOKENS, SHELL_TOKENS  # noqa: E402
 from shx_theme.vstheme import to_xml  # noqa: E402
@@ -124,6 +124,20 @@ class PaletteTest(unittest.TestCase):
         without = dict(doc)
         with self.assertRaises(ValueError):
             resolve(without)
+
+    def test_ansi_colours_are_optional_complete_and_in_ansi_order(self) -> None:
+        doc = {"tokens": {"bg": "#000000", "text": "#FFFFFF"}, "derived": {}, "syntax": {},
+               "contrast": {"text": 4.5, "deemphasised": 3.0}}
+        self.assertEqual(resolve(doc).ansi, {})
+        full = {name: "text" for name in ANSI_NAMES}
+        self.assertEqual(list(resolve({**doc, "ansi": full}).ansi), list(ANSI_NAMES))
+        missing = {k: v for k, v in full.items() if k != "brightWhite"}
+        bad = [missing, {**full, "extra": "bg"}, {name: "text" for name in reversed(ANSI_NAMES)},
+               {**full, "red": ["bg", "text"]}, "nope", None, []]
+        for ansi in bad:
+            with self.assertRaises(ValueError, msg=repr(ansi)):
+                resolve({**doc, "ansi": ansi})
+        self.assertEqual(len(RESOLVED.ansi), 16)
 
 
 class BuildInfoTest(unittest.TestCase):

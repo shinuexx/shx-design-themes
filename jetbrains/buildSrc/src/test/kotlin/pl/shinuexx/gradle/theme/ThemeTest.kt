@@ -69,6 +69,24 @@ class ThemeTest {
     }
 
     @Test
+    fun `ansi colours are optional, complete and in ANSI order`() {
+        val doc = mapOf("tokens" to mapOf("bg" to "#000000", "text" to "#FFFFFF"), "derived" to emptyMap<String, Any>(),
+            "syntax" to emptyMap<String, Any>(), "contrast" to mapOf("text" to 4.5, "deemphasised" to 3.0))
+        assertEquals(emptyMap<String, Color>(), Palette.resolve(doc).ansi)
+        val full = Palette.ANSI_NAMES.associateWith { "text" }
+        assertEquals(Palette.ANSI_NAMES, Palette.resolve(doc + ("ansi" to full)).ansi.keys.toList())
+        val bad = listOf(full - "brightWhite", full + ("extra" to "bg"), Palette.ANSI_NAMES.reversed().associateWith { "text" },
+            full + ("red" to listOf("bg", "text")), "nope")
+        for (ansi in bad) {
+            assertThrows<IllegalArgumentException>(ansi.toString()) { Palette.resolve(doc + ("ansi" to ansi)) }
+        }
+        // The console uses the palette's ANSI colours
+        assertEquals(palette.ansi.getValue("red"), scheme.effective("CONSOLE_RED_OUTPUT").foreground)
+        assertEquals(palette.ansi.getValue("brightWhite"), scheme.effective("CONSOLE_WHITE_OUTPUT").foreground)
+        assertEquals(16, palette.ansi.size)
+    }
+
+    @Test
     fun `self-checks pass`() {
         Checks.keys(theme, scheme, File(repo, "jetbrains/data/known-keys.json"))
         Checks.contrast(palette, theme, scheme)
