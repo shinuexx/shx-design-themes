@@ -25,15 +25,15 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from shx_editors import buildinfo  # noqa: E402
-from shx_editors.common import PALETTE_FILE, PALETTE_MODULE, REPO, check_golden, zip_bytes, zip_stamp  # noqa: E402
-from shx_editors.targets import MODULES, Target, load  # noqa: E402
+from shx_editors.common import PALETTE_FILE, PALETTE_MODULE, REPO, check_golden  # noqa: E402
+from shx_editors.packaging import package  # noqa: E402
+from shx_editors.targets import MODULES, load  # noqa: E402
 
 log = logging.getLogger("shx-editors")
 
 BUILD = ROOT / "build"
 DIST = ROOT / "dist"
 LICENSE = REPO / "LICENSE"
-DOCS = ("README.md", "README.pl.md", "CHANGELOG.md")
 
 
 def read_properties(path: Path) -> dict[str, str]:
@@ -71,21 +71,6 @@ def write_build_info(info: buildinfo.BuildInfo) -> object:
     return module
 
 
-def package(target: Target, files: dict[str, bytes], info: buildinfo.BuildInfo, prefix: str) -> Path:
-    """dist/<prefix>-<artifact>-<version>.zip: the generated files, docs, LICENSE and buildinfo.json in one folder."""
-    entries = dict(files)
-    for doc in DOCS:
-        path = ROOT / target.id / doc
-        if not path.is_file():
-            raise SystemExit(f"{target.id}/{doc} is missing")
-        entries[doc] = path.read_bytes()
-    entries["LICENSE"] = LICENSE.read_bytes()
-    entries["buildinfo.json"] = info.to_json().encode("utf-8")
-    out = DIST / f"{prefix}-{target.artifact}-{info.base_version}.zip"
-    out.write_bytes(zip_bytes({f"{target.folder}/{name}": data for name, data in entries.items()}, zip_stamp(info)))
-    return out
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--release-version", help="build a release with this X.Y.Z instead of the snapshot version")
@@ -113,7 +98,8 @@ def main() -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         summary = target.check(files)
-        artifact = package(target, files, info, props.get("artifactPrefix", "ShX-Theme"))
+        artifact = DIST / f"{props.get('artifactPrefix', 'ShX-Theme')}-{target.artifact}-{info.base_version}.zip"
+        artifact.write_bytes(package(target, files, info, ROOT / target.id, LICENSE))
         log.info("%-17s %s", target.title, summary)
         log.info("%-17s %s", "", artifact.relative_to(ROOT))
     return 0

@@ -205,11 +205,15 @@ class Palette(
                 else -> throw IllegalArgumentException("$where: cannot evaluate $expr")
             }
 
+            // "ansi" may be left out (no terminal colours), but when it is there, even as null, it must list all 16.
+            val hasAnsi = doc.containsKey("ansi")
             val sections = LinkedHashMap<String, Map<String, Any>>()
             for (section in listOf("tokens", "derived", "syntax", "ansi")) {
+                val raw = if (section == "ansi" && !hasAnsi) emptyMap<String, Any?>() else doc[section]
                 @Suppress("UNCHECKED_CAST")
-                val entries = (if (section == "ansi") doc[section] ?: emptyMap<String, Any?>() else doc[section]) as? Map<String, Any?>
-                    ?: throw IllegalArgumentException("missing section \"$section\"")
+                val entries = raw as? Map<String, Any?> ?: throw IllegalArgumentException(
+                    if (section == "ansi") "ansi: must be an object with the 16 terminal colours" else "missing section \"$section\"",
+                )
                 val values = LinkedHashMap<String, Any>()
                 for ((name, expr) in entries) {
                     if (section == "tokens" && !(expr is String && expr.startsWith("#"))) {
@@ -223,7 +227,7 @@ class Palette(
                 sections[section] = values
             }
             val ansi = sections.getValue("ansi")
-            if (ansi.isNotEmpty() && ansi.keys.toList() != ANSI_NAMES) {
+            if (hasAnsi && ansi.keys.toList() != ANSI_NAMES) {
                 throw IllegalArgumentException("ansi: expected the 16 colours ${ANSI_NAMES.joinToString()} in this order")
             }
             val contrast = contrast(doc["contrast"])

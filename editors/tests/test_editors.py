@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from shx_editors import buildinfo  # noqa: E402
 from shx_editors.common import ANSI, UI, X, Color, xterm256, zip_bytes  # noqa: E402
+from shx_editors.packaging import DOCS, package  # noqa: E402
 from shx_editors.targets import MODULES, load  # noqa: E402
 from shx_editors.targets import emacs, notepad_plus_plus, vim, zed  # noqa: E402
 
@@ -66,6 +67,10 @@ class BuildInfoTest(unittest.TestCase):
         self.assertEqual({"zed": "Zed"}, namespace["TARGETS"])
         self.assertEqual(i.summary(), json.loads(i.to_json())["summary"])
 
+    def test_lf_normalises_text_only(self) -> None:
+        self.assertEqual(b"a\nb\n", buildinfo.lf(b"a\r\nb\r\n"))
+        self.assertEqual(b"PK\x00\x01\r\n", buildinfo.lf(b"PK\x00\x01\r\n"))  # binary stays as it is
+
     def test_source_hash_ignores_line_endings_and_covers_content(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -96,6 +101,26 @@ class PackagingTest(unittest.TestCase):
                 self.assertEqual(target.build(info()), target.build(info()))
         stamp = (2026, 12, 10, 12, 0, 0)
         self.assertEqual(zip_bytes({"b": b"2", "a": b"1"}, stamp), zip_bytes({"a": b"1", "b": b"2"}, stamp))
+
+    def test_packages_do_not_depend_on_line_endings(self) -> None:
+        """Docs and licence checked out with CRLF (core.autocrlf) must give the same zip as with LF."""
+        target = load(["vim"])[0]
+        files = target.build(info())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            texts = {name: f"# {name}\n\nline one\nline two\n".encode() for name in (*DOCS, "LICENSE")}
+            zips = []
+            for eol in (b"\n", b"\r\n"):
+                for name, text in texts.items():
+                    (root / name).write_bytes(text.replace(b"\n", eol))
+                zips.append(package(target, files, info(), root, root / "LICENSE"))
+            self.assertEqual(zips[0], zips[1])
+            with tempfile.TemporaryDirectory() as out:
+                path = Path(out) / "p.zip"
+                path.write_bytes(zips[1])
+                with zipfile.ZipFile(path) as zf:
+                    self.assertEqual(texts["LICENSE"], zf.read("shx/LICENSE"))
+                    self.assertEqual(texts["README.md"], zf.read("shx/README.md"))
 
     def test_zip_has_one_top_folder(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

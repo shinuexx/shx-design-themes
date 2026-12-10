@@ -7,7 +7,7 @@ import { join, relative, sep } from 'node:path';
 import test from 'node:test';
 import { ROOT, UNKNOWN, create, fullVersion, manifestVersion, sourceFiles, sourceHash, summaryOf } from '../scripts/build-info.mjs';
 import { ANSI, ANSI_NAMES, Color, GOLDEN_FILE, RESOLVED, SHX, resolve, resolvedJson } from '../src/palette.mjs';
-import { buildTheme, syntaxOf } from '../src/theme.mjs';
+import { buildTheme, syntaxOf, terminalColors } from '../src/theme.mjs';
 
 const theme = buildTheme();
 const known = new Set(JSON.parse(readFileSync(join(ROOT, 'src', 'color-keys.json'), 'utf8')).keys);
@@ -47,21 +47,27 @@ test('contrast thresholds are validated', () => {
   }
 });
 
-test('ansi colours are optional, complete and in ANSI order', () => {
-  const doc = { tokens: { bg: '#000000', text: '#FFFFFF' }, derived: {}, syntax: {}, contrast: { text: 4.5, deemphasised: 3 } };
-  assert.deepEqual(resolve(doc).ansi, {});
-  const full = Object.fromEntries(ANSI_NAMES.map((n) => [n, 'text']));
-  assert.deepEqual(Object.keys(resolve({ ...doc, ansi: full }).ansi), [...ANSI_NAMES]);
-  const { brightWhite, ...missing } = full;
-  const bad = [missing, { ...full, extra: 'bg' }, Object.fromEntries([...ANSI_NAMES].reverse().map((n) => [n, 'text'])),
-    { ...full, red: ['bg', 'text'] }, 'nope', null, []];
-  for (const ansi of bad) {
-    assert.throws(() => resolve({ ...doc, ansi }), Error, JSON.stringify(ansi));
+test('shared validation cases (palette/test-cases.json)', () => {
+  // The palettes the Python, Node and Kotlin evaluators must accept or reject alike.
+  const cases = JSON.parse(readFileSync(join(GOLDEN_FILE, '..', 'test-cases.json'), 'utf8'));
+  for (const c of cases.cases) {
+    const doc = { ...cases.base, ...c.set };
+    for (const key of c.remove ?? []) delete doc[key];
+    if (c.valid) {
+      assert.equal(Object.keys(resolve(doc).ansi).length, c.ansi, c.name);
+    } else {
+      assert.throws(() => resolve(doc), Error, c.name);
+    }
   }
-  // The integrated terminal uses the palette's ANSI colours
-  assert.equal(Object.keys(ANSI).length, 16);
+});
+
+test('the integrated terminal uses the palette\'s 16 ANSI colours', () => {
+  assert.deepEqual(Object.keys(ANSI), [...ANSI_NAMES]);
   assert.equal(theme.colors['terminal.ansiRed'], ANSI.red.hex);
   assert.equal(theme.colors['terminal.ansiBrightWhite'], ANSI.brightWhite.hex);
+  // Optional in the palette file, but the theme needs the section
+  assert.throws(() => terminalColors({}), /"ansi" section/);
+  assert.throws(() => terminalColors({ ...ANSI, extra: ANSI.red }), /"ansi" section/);
 });
 
 test('every workbench colour id is one VS Code registers', () => {

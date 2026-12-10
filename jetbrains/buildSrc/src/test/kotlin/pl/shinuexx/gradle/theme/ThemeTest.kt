@@ -69,21 +69,34 @@ class ThemeTest {
     }
 
     @Test
-    fun `ansi colours are optional, complete and in ANSI order`() {
-        val doc = mapOf("tokens" to mapOf("bg" to "#000000", "text" to "#FFFFFF"), "derived" to emptyMap<String, Any>(),
-            "syntax" to emptyMap<String, Any>(), "contrast" to mapOf("text" to 4.5, "deemphasised" to 3.0))
-        assertEquals(emptyMap<String, Color>(), Palette.resolve(doc).ansi)
-        val full = Palette.ANSI_NAMES.associateWith { "text" }
-        assertEquals(Palette.ANSI_NAMES, Palette.resolve(doc + ("ansi" to full)).ansi.keys.toList())
-        val bad = listOf(full - "brightWhite", full + ("extra" to "bg"), Palette.ANSI_NAMES.reversed().associateWith { "text" },
-            full + ("red" to listOf("bg", "text")), "nope")
-        for (ansi in bad) {
-            assertThrows<IllegalArgumentException>(ansi.toString()) { Palette.resolve(doc + ("ansi" to ansi)) }
+    fun `shared validation cases`() {
+        // palette/test-cases.json: the palettes the Python, Node and Kotlin evaluators must accept or reject alike.
+        @Suppress("UNCHECKED_CAST")
+        val cases = Json.parse(File(repo, "palette/test-cases.json").readText()) as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        for (case in cases["cases"] as List<Map<String, Any?>>) {
+            val doc = LinkedHashMap(cases["base"] as Map<String, Any?>)
+            doc.putAll(case["set"] as Map<String, Any?>)
+            (case["remove"] as List<String>? ?: emptyList()).forEach { doc.remove(it) }
+            val name = case["name"] as String
+            if (case["valid"] == true) {
+                assertEquals((case["ansi"] as Number).toInt(), Palette.resolve(doc).ansi.size, name)
+            } else {
+                assertThrows<IllegalArgumentException>(name) { Palette.resolve(doc) }
+            }
         }
-        // The console uses the palette's ANSI colours
+    }
+
+    @Test
+    fun `the console uses the palette's 16 ANSI colours`() {
+        assertEquals(Palette.ANSI_NAMES, palette.ansi.keys.toList())
         assertEquals(palette.ansi.getValue("red"), scheme.effective("CONSOLE_RED_OUTPUT").foreground)
         assertEquals(palette.ansi.getValue("brightWhite"), scheme.effective("CONSOLE_WHITE_OUTPUT").foreground)
-        assertEquals(16, palette.ansi.size)
+        // Optional in the palette file, but the scheme needs the section
+        @Suppress("UNCHECKED_CAST")
+        val withoutAnsi = (Json.parse(File(repo, "palette/shx.json").readText()) as Map<String, Any?>) - "ansi"
+        val error = assertThrows<IllegalArgumentException> { buildEditorScheme(Palette.resolve(withoutAnsi), "ShX") }
+        assertTrue("\"ansi\" section" in error.message.orEmpty(), error.message)
     }
 
     @Test

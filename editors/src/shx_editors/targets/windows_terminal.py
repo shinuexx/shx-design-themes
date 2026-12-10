@@ -48,7 +48,8 @@ def theme() -> dict:
         "window": {
             "applicationTheme": "dark",
             "useMica": False,
-            # Windows 11: the neon hairline around the active window, as in the VS Code theme.
+            # The neon hairline around the active window, as in the VS Code theme. Frame colours need Windows 11
+            # and, per Microsoft's docs, Windows Terminal Preview; the stable release ignores them.
             "frame": hex6(SHX.primary),
             "unfocusedFrame": hex6(UI.border),
         },

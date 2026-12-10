@@ -124,12 +124,15 @@ export function resolve(doc) {
     throw new Error(`${where}: cannot evaluate ${JSON.stringify(expr)}`);
   };
 
+  // "ansi" may be left out (no terminal colours), but when it is there it must list all 16 colours.
+  const hasAnsi = Object.hasOwn(doc, 'ansi');
   const out = {};
   for (const section of ['tokens', 'derived', 'syntax', 'ansi']) {
     out[section] = {};
-    const entries = section === 'ansi' && doc.ansi === undefined ? {} : doc[section];
+    const entries = section === 'ansi' && !hasAnsi ? {} : doc[section];
     if (entries === null || typeof entries !== 'object' || Array.isArray(entries)) {
-      throw new Error(`missing section "${section}"`);
+      throw new Error(section === 'ansi' ? 'ansi: must be an object with the 16 terminal colours'
+        : `missing section "${section}"`);
     }
     for (const [name, expr] of Object.entries(entries)) {
       if (section === 'tokens' && !(typeof expr === 'string' && expr.startsWith('#'))) {
@@ -142,7 +145,7 @@ export function resolve(doc) {
     }
   }
   const ansiNames = Object.keys(out.ansi);
-  if (ansiNames.length && ansiNames.join() !== ANSI_NAMES.join()) {
+  if (hasAnsi && (ansiNames.length !== ANSI_NAMES.length || ansiNames.some((name, i) => name !== ANSI_NAMES[i]))) {
     throw new Error(`ansi: expected the 16 colours ${ANSI_NAMES.join(', ')} in this order`);
   }
   out.contrast = validateContrast(doc.contrast);

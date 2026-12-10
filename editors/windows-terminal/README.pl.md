@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Schemat kolorów i motyw okna ShX dla Windows Terminal w stylu ShX Design System v1.0: tło w terminalowej czerni `#070D18`, tekst `#E5E7EB`, błękitny kursor i 16 kolorów ANSI ze wspólnej palety ShX, tych samych, których używają terminale w motywach VS Code, JetBrains i pozostałych. Motyw okna daje pasowi zakładek granat `#0B1020` z powłoki DS, łączy aktywną zakładkę z terminalem pod nią, a w Windows 11 rysuje neonową ramkę okna.
+Schemat kolorów i motyw okna ShX dla Windows Terminal w stylu ShX Design System v1.0: tło w terminalowej czerni `#070D18`, tekst `#E5E7EB`, błękitny kursor i 16 kolorów ANSI ze wspólnej palety ShX, tych samych, których używają terminale w motywach VS Code, JetBrains i pozostałych. Motyw okna daje pasowi zakładek granat `#0B1020` z powłoki DS, łączy aktywną zakładkę z terminalem pod nią i rysuje neonową ramkę okna tam, gdzie Windows Terminal obsługuje kolory ramki (zob. niżej).
 
 | Plik | Co to jest |
 |---|---|
@@ -23,12 +23,14 @@ Schemat kolorów i motyw okna ShX dla Windows Terminal w stylu ShX Design System
 2. Uruchom ponownie Windows Terminal, potem **Ustawienia → Wartości domyślne → Wygląd → Schemat kolorów → ShX** (albo wybierz go tylko dla jednego profilu).
 3. Opcjonalnie motyw okna (Windows Terminal 1.16+): **Ustawienia → Otwórz plik JSON**, dodaj obiekt z tablicy `themes` z `settings-theme.json` do tablicy `themes` w `settings.json` (jeśli jej nie ma, utwórz ją) i ustaw `"theme": "ShX"`.
 
+   Kolory ramki okna (`window.frame` i `window.unfocusedFrame`) wymagają Windows 11 i, według [dokumentacji Microsoftu](https://learn.microsoft.com/windows/terminal/customize-settings/themes#window-border), [Windows Terminal Preview](https://aka.ms/terminal-preview). Wersja stabilna stosuje resztę motywu (zakładki, pas zakładek, ciemne kontrolki) i zostawia systemową ramkę.
+
 Żeby usunąć schemat, skasuj folder `Fragments\ShX`; profile, które go używały, wrócą do domyślnego schematu.
 
 ## Co ustawia
 
 - Schemat kolorów: tło, tekst, kursor, zaznaczenie i wszystkie 16 kolorów tabeli (`black` … `brightWhite`; Windows Terminal nazywa magentę `purple`).
-- Motyw okna: aktywna i nieaktywne zakładki, pas zakładek, ciemne kontrolki aplikacji, ramka okna (Windows 11), bez Mica.
+- Motyw okna: aktywna i nieaktywne zakładki, pas zakładek, ciemne kontrolki aplikacji, bez Mica, oraz ramka okna (tylko Windows 11 z Windows Terminal Preview).
 
 Motyw nie ustawia czcionki; DS używa do kodu Fira Code (`"font": { "face": "Fira Code" }` w profilu).
 

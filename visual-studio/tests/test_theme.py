@@ -125,19 +125,20 @@ class PaletteTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve(without)
 
-    def test_ansi_colours_are_optional_complete_and_in_ansi_order(self) -> None:
-        doc = {"tokens": {"bg": "#000000", "text": "#FFFFFF"}, "derived": {}, "syntax": {},
-               "contrast": {"text": 4.5, "deemphasised": 3.0}}
-        self.assertEqual(resolve(doc).ansi, {})
-        full = {name: "text" for name in ANSI_NAMES}
-        self.assertEqual(list(resolve({**doc, "ansi": full}).ansi), list(ANSI_NAMES))
-        missing = {k: v for k, v in full.items() if k != "brightWhite"}
-        bad = [missing, {**full, "extra": "bg"}, {name: "text" for name in reversed(ANSI_NAMES)},
-               {**full, "red": ["bg", "text"]}, "nope", None, []]
-        for ansi in bad:
-            with self.assertRaises(ValueError, msg=repr(ansi)):
-                resolve({**doc, "ansi": ansi})
-        self.assertEqual(len(RESOLVED.ansi), 16)
+    def test_shared_validation_cases(self) -> None:
+        """palette/test-cases.json: the palettes the Python, Node and Kotlin evaluators must accept or reject alike."""
+        cases = json.loads((GOLDEN_FILE.parent / "test-cases.json").read_text(encoding="utf-8"))
+        for case in cases["cases"]:
+            doc = {**cases["base"], **case["set"]}
+            for key in case.get("remove", []):
+                doc.pop(key, None)
+            with self.subTest(case["name"]):
+                if case["valid"]:
+                    self.assertEqual(case["ansi"], len(resolve(doc).ansi))
+                else:
+                    with self.assertRaises(ValueError):
+                        resolve(doc)
+        self.assertEqual(list(RESOLVED.ansi), list(ANSI_NAMES))
 
 
 class BuildInfoTest(unittest.TestCase):
@@ -188,6 +189,11 @@ class BuildInfoTest(unittest.TestCase):
             root.mkdir()
             (Path(tmp) / "LICENSE").write_text("MIT\n")
             self.assertRegex(buildinfo.source_hash(root, [Path(tmp) / "LICENSE"]), r"^src-[0-9a-f]{12}$")
+
+    def test_lf_normalises_text_only(self) -> None:
+        """How SOURCE_HASH reads its inputs and how the licence is packaged."""
+        self.assertEqual(b"a\nb\n", buildinfo.lf(b"a\r\nb\r\n"))
+        self.assertEqual(b"\x89PNG\x00\r\n", buildinfo.lf(b"\x89PNG\x00\r\n"))  # binary stays as it is
 
     def test_source_hash_ignores_line_endings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

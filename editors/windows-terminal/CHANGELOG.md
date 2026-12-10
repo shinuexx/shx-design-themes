@@ -10,4 +10,4 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 - **ShX** colour scheme as a JSON fragment extension: terminal-black background, the 16 ANSI colours of the shared
   palette (`palette/shx.json`, also used by the VS Code and JetBrains terminals), sky-blue cursor.
 - **ShX** window theme for `settings.json`: navy tab row, the active tab merged into the terminal, dark controls,
-  neon window frame on Windows 11.
+  neon window frame (Windows 11 with Windows Terminal Preview).

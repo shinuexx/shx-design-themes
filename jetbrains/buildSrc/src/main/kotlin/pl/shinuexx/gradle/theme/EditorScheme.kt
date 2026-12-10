@@ -320,9 +320,13 @@ fun buildEditorScheme(p: Palette, name: String): EditorScheme {
         attr("CONSOLE_ERROR_OUTPUT", fg(p.danger))
         attr("CONSOLE_USER_INPUT", fg(p.success, Attr.ITALIC))
         attr("CONSOLE_RANGE_TO_EXECUTE", Attr(effectColor = p.success))
-        // The palette's "ansi" section; JetBrains names ANSI white "gray" and bright black "dark gray".
+        // The palette's "ansi" section (optional in the palette file, needed here); JetBrains names ANSI white
+        // "gray" and bright black "dark gray".
+        require(p.ansi.keys.toList() == Palette.ANSI_NAMES) {
+            "palette/shx.json needs the \"ansi\" section with the 16 terminal colours for the console"
+        }
         fun ansi(key: String, name: String) {
-            val c = p.ansi[name] ?: error("The palette has no ANSI colour $name")
+            val c = p.ansi.getValue(name)
             attr(key, Attr(foreground = c, background = c))
         }
         ansi("CONSOLE_BLACK_OUTPUT", "black")

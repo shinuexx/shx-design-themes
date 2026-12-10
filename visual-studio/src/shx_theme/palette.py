@@ -253,11 +253,15 @@ def resolve(doc: Mapping[str, Any]) -> Resolved:
             raise ValueError(f"{where}: unknown operation {op!r}")
         raise ValueError(f"{where}: cannot evaluate {expr!r}")
 
+    # "ansi" may be left out (no terminal colours), but when it is there it must list all 16 colours.
+    has_ansi = "ansi" in doc
     sections: dict[str, dict[str, Value]] = {}
     for section in ("tokens", "derived", "syntax", "ansi"):
         values: dict[str, Value] = {}
-        entries = doc.get(section, {}) if section == "ansi" else doc.get(section)
+        entries = (doc["ansi"] if has_ansi else {}) if section == "ansi" else doc.get(section)
         if not isinstance(entries, dict):
+            if section == "ansi":
+                raise ValueError("ansi: must be an object with the 16 terminal colours")
             raise ValueError(f"missing section {section!r}")
         for name, expr in entries.items():
             if section == "tokens" and not (isinstance(expr, str) and expr.startswith("#")):
@@ -268,7 +272,7 @@ def resolve(doc: Mapping[str, Any]) -> Resolved:
             if section in ("tokens", "derived"):
                 scope[name] = values[name]  # type: ignore[assignment]
         sections[section] = values
-    if sections["ansi"] and list(sections["ansi"]) != list(ANSI_NAMES):
+    if has_ansi and list(sections["ansi"]) != list(ANSI_NAMES):
         raise ValueError(f"ansi: expected the 16 colours {', '.join(ANSI_NAMES)} in this order")
     contrast = _contrast(doc.get("contrast"))
     return Resolved(sections["tokens"], sections["derived"], sections["syntax"], sections["ansi"],  # type: ignore[arg-type]

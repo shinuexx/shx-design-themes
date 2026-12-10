@@ -57,6 +57,12 @@ def _is_text(data: bytes) -> bool:
     return b"\x00" not in data[:8000]
 
 
+def lf(data: bytes) -> bytes:
+    """Text with CRLF line endings normalised to LF (binary data unchanged): how SOURCE_HASH reads its inputs,
+    and how text read from disk is packaged, so a checkout with core.autocrlf builds the same bytes."""
+    return data.replace(b"\r\n", b"\n") if _is_text(data) else data
+
+
 def source_hash(root: Path, files: list[Path]) -> str:
     """SHA-256 over sorted relative paths and contents, CRLF normalised to LF in text files,
     so a Windows checkout with autocrlf hashes the same as a Linux one."""
@@ -64,9 +70,7 @@ def source_hash(root: Path, files: list[Path]) -> str:
     # relpath, not relative_to: inputs live outside the project too (the shared palette, the LICENSE).
     entries = sorted((Path(os.path.relpath(f, root)).as_posix(), f) for f in files if f.is_file())
     for rel, path in entries:
-        data = path.read_bytes()
-        if _is_text(data):
-            data = data.replace(b"\r\n", b"\n")
+        data = lf(path.read_bytes())
         digest.update(rel.encode("utf-8"))
         digest.update(b"\x00")
         digest.update(str(len(data)).encode("utf-8"))
