@@ -69,6 +69,37 @@ class ThemeTest {
     }
 
     @Test
+    fun `shared validation cases`() {
+        // palette/test-cases.json: the palettes the Python, Node and Kotlin evaluators must accept or reject alike.
+        @Suppress("UNCHECKED_CAST")
+        val cases = Json.parse(File(repo, "palette/test-cases.json").readText()) as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        for (case in cases["cases"] as List<Map<String, Any?>>) {
+            val doc = LinkedHashMap(cases["base"] as Map<String, Any?>)
+            doc.putAll(case["set"] as Map<String, Any?>)
+            (case["remove"] as List<String>? ?: emptyList()).forEach { doc.remove(it) }
+            val name = case["name"] as String
+            if (case["valid"] == true) {
+                assertEquals((case["ansi"] as Number).toInt(), Palette.resolve(doc).ansi.size, name)
+            } else {
+                assertThrows<IllegalArgumentException>(name) { Palette.resolve(doc) }
+            }
+        }
+    }
+
+    @Test
+    fun `the console uses the palette's 16 ANSI colours`() {
+        assertEquals(Palette.ANSI_NAMES, palette.ansi.keys.toList())
+        assertEquals(palette.ansi.getValue("red"), scheme.effective("CONSOLE_RED_OUTPUT").foreground)
+        assertEquals(palette.ansi.getValue("brightWhite"), scheme.effective("CONSOLE_WHITE_OUTPUT").foreground)
+        // Optional in the palette file, but the scheme needs the section
+        @Suppress("UNCHECKED_CAST")
+        val withoutAnsi = (Json.parse(File(repo, "palette/shx.json").readText()) as Map<String, Any?>) - "ansi"
+        val error = assertThrows<IllegalArgumentException> { buildEditorScheme(Palette.resolve(withoutAnsi), "ShX") }
+        assertTrue("\"ansi\" section" in error.message.orEmpty(), error.message)
+    }
+
+    @Test
     fun `self-checks pass`() {
         Checks.keys(theme, scheme, File(repo, "jetbrains/data/known-keys.json"))
         Checks.contrast(palette, theme, scheme)

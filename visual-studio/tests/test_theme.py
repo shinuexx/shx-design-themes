@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from shx_theme import buildinfo, colorcompiler  # noqa: E402
 import json  # noqa: E402
 
-from shx_theme.palette import GOLDEN_FILE, RESOLVED, SHX, Color, resolve  # noqa: E402
+from shx_theme.palette import ANSI_NAMES, GOLDEN_FILE, RESOLVED, SHX, Color, resolve  # noqa: E402
 from shx_theme.theme import SHELL, SHELL_INTERNAL, build_theme  # noqa: E402
 from shx_theme.tokens import SHELL_INTERNAL_TOKENS, SHELL_TOKENS  # noqa: E402
 from shx_theme.vstheme import to_xml  # noqa: E402
@@ -125,6 +125,21 @@ class PaletteTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve(without)
 
+    def test_shared_validation_cases(self) -> None:
+        """palette/test-cases.json: the palettes the Python, Node and Kotlin evaluators must accept or reject alike."""
+        cases = json.loads((GOLDEN_FILE.parent / "test-cases.json").read_text(encoding="utf-8"))
+        for case in cases["cases"]:
+            doc = {**cases["base"], **case["set"]}
+            for key in case.get("remove", []):
+                doc.pop(key, None)
+            with self.subTest(case["name"]):
+                if case["valid"]:
+                    self.assertEqual(case["ansi"], len(resolve(doc).ansi))
+                else:
+                    with self.assertRaises(ValueError):
+                        resolve(doc)
+        self.assertEqual(list(RESOLVED.ansi), list(ANSI_NAMES))
+
 
 class BuildInfoTest(unittest.TestCase):
     def info(self, sha: str = buildinfo.UNKNOWN, dirty: bool = False) -> buildinfo.SourceInfo:
@@ -174,6 +189,11 @@ class BuildInfoTest(unittest.TestCase):
             root.mkdir()
             (Path(tmp) / "LICENSE").write_text("MIT\n")
             self.assertRegex(buildinfo.source_hash(root, [Path(tmp) / "LICENSE"]), r"^src-[0-9a-f]{12}$")
+
+    def test_lf_normalises_text_only(self) -> None:
+        """How SOURCE_HASH reads its inputs and how the licence is packaged."""
+        self.assertEqual(b"a\nb\n", buildinfo.lf(b"a\r\nb\r\n"))
+        self.assertEqual(b"\x89PNG\x00\r\n", buildinfo.lf(b"\x89PNG\x00\r\n"))  # binary stays as it is
 
     def test_source_hash_ignores_line_endings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

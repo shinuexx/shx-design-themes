@@ -6,6 +6,8 @@ name: Themes
 #   Tag visual-studio-vX.Y.Z:        only the Visual Studio theme.
 #   Tag vscode-vX.Y.Z:               only the VS Code theme.
 #   Tag jetbrains-vX.Y.Z:            only the JetBrains theme.
+#   Tag editors-vX.Y.Z:              only the themes for more editors (Windows Terminal, Zed, Sublime Text,
+#                                    Vim/Neovim, Emacs, Notepad++, Eclipse, Qt Creator).
 # A version with -rc.N makes a pre-release. The VSIX and ZIP files are attached with SHA256SUMS; the release notes
 # come from the "## [X.Y.Z]" section of each theme's CHANGELOG.md.
 on:
@@ -14,14 +16,14 @@ on:
       theme:
         description: 'Theme to build'
         type: choice
-        options: [ all, visual-studio, vscode, jetbrains ]
+        options: [ all, visual-studio, vscode, jetbrains, editors ]
         default: all
       release-version:
         description: 'Build as release X.Y.Z (empty: snapshot)'
         type: string
         required: false
   push:
-    tags: [ 'v[0-9]*', 'visual-studio-v[0-9]*', 'vscode-v[0-9]*', 'jetbrains-v[0-9]*' ]
+    tags: [ 'v[0-9]*', 'visual-studio-v[0-9]*', 'vscode-v[0-9]*', 'jetbrains-v[0-9]*', 'editors-v[0-9]*' ]
 
 permissions:
   contents: read
@@ -37,6 +39,7 @@ jobs:
       visual-studio: ${{ steps.plan.outputs.visual-studio }}
       vscode: ${{ steps.plan.outputs.vscode }}
       jetbrains: ${{ steps.plan.outputs.jetbrains }}
+      editors: ${{ steps.plan.outputs.editors }}
       version: ${{ steps.plan.outputs.version }}
       release: ${{ steps.plan.outputs.release }}
       prerelease: ${{ steps.plan.outputs.prerelease }}
@@ -56,6 +59,7 @@ jobs:
               visual-studio-v*) theme=visual-studio; version=${REF_NAME#visual-studio-v} ;;
               vscode-v*)        theme=vscode;        version=${REF_NAME#vscode-v} ;;
               jetbrains-v*)     theme=jetbrains;     version=${REF_NAME#jetbrains-v} ;;
+              editors-v*)       theme=editors;       version=${REF_NAME#editors-v} ;;
               *)                theme=all;           version=${REF_NAME#v} ;;
             esac
             release=true
@@ -69,16 +73,18 @@ jobs:
             exit 1
           fi
           case "$theme" in
-            all)           vs=true;  code=true;  jb=true;  title="ShX Themes $version" ;;
-            visual-studio) vs=true;  code=false; jb=false; title="ShX for Visual Studio $version" ;;
-            vscode)        vs=false; code=true;  jb=false; title="ShX for VS Code $version" ;;
-            jetbrains)     vs=false; code=false; jb=true;  title="ShX for JetBrains IDEs $version" ;;
+            all)           vs=true;  code=true;  jb=true;  ed=true;  title="ShX Themes $version" ;;
+            visual-studio) vs=true;  code=false; jb=false; ed=false; title="ShX for Visual Studio $version" ;;
+            vscode)        vs=false; code=true;  jb=false; ed=false; title="ShX for VS Code $version" ;;
+            jetbrains)     vs=false; code=false; jb=true;  ed=false; title="ShX for JetBrains IDEs $version" ;;
+            editors)       vs=false; code=false; jb=false; ed=true;  title="ShX for more editors $version" ;;
           esac
           if [[ "$version" == *-rc.* ]]; then prerelease=true; else prerelease=false; fi
           {
             echo "visual-studio=$vs"
             echo "vscode=$code"
             echo "jetbrains=$jb"
+            echo "editors=$ed"
             echo "version=$version"
             echo "release=$release"
             echo "prerelease=$prerelease"
@@ -107,8 +113,15 @@ jobs:
     with:
       release-version: ${{ needs.plan.outputs.version }}
 
+  editors:
+    needs: plan
+    if: needs.plan.outputs.editors == 'true'
+    uses: ./.github/workflows/editors.yml
+    with:
+      release-version: ${{ needs.plan.outputs.version }}
+
   publish:
-    needs: [ plan, visual-studio, vscode, jetbrains ]
+    needs: [ plan, visual-studio, vscode, jetbrains, editors ]
     if: ${{ !cancelled() && needs.plan.outputs.release == 'true' && !contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     permissions:
@@ -127,15 +140,26 @@ jobs:
           VS: ${{ needs.plan.outputs.visual-studio }}
           CODE: ${{ needs.plan.outputs.vscode }}
           JB: ${{ needs.plan.outputs.jetbrains }}
+          ED: ${{ needs.plan.outputs.editors }}
         run: |
           set -euo pipefail
           mkdir release
-          find artifacts \( -name '*.vsix' -o -name 'ShX-Theme-JetBrains-*.zip' \) -exec cp {} release/ \;
+          find artifacts \( -name '*.vsix' -o -name 'ShX-Theme-*.zip' \) -exec cp {} release/ \;
           (cd release && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
           sections=()
           if [ "$VS" = true ]; then sections+=("ShX for Visual Studio 2026=visual-studio/CHANGELOG.md"); fi
           if [ "$CODE" = true ]; then sections+=("ShX for VS Code=vscode/CHANGELOG.md"); fi
           if [ "$JB" = true ]; then sections+=("ShX for JetBrains IDEs=jetbrains/CHANGELOG.md"); fi
+          if [ "$ED" = true ]; then
+            sections+=("ShX for Windows Terminal=editors/windows-terminal/CHANGELOG.md"
+                       "ShX for Zed=editors/zed/CHANGELOG.md"
+                       "ShX for Sublime Text=editors/sublime-text/CHANGELOG.md"
+                       "ShX for Vim and Neovim=editors/vim/CHANGELOG.md"
+                       "ShX for Emacs=editors/emacs/CHANGELOG.md"
+                       "ShX for Notepad++=editors/notepad-plus-plus/CHANGELOG.md"
+                       "ShX for Eclipse=editors/eclipse/CHANGELOG.md"
+                       "ShX for Qt Creator=editors/qt-creator/CHANGELOG.md")
+          fi
           .github/scripts/release-notes.sh "$VERSION" "${sections[@]}" > notes.md
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
 

@@ -51,6 +51,24 @@
     "brace": ["primary", "secondary", "highlight"],
     "error": "danger"
   },
+  "ansi": {
+    "black": "surface2",
+    "red": "danger",
+    "green": "success",
+    "yellow": "warning",
+    "blue": "primary",
+    "magenta": "highlight",
+    "cyan": "teal",
+    "white": "text",
+    "brightBlack": "faint",
+    "brightRed": { "soft": ["danger", 0.65] },
+    "brightGreen": { "soft": ["success", 0.65] },
+    "brightYellow": { "soft": ["warning", 0.65] },
+    "brightBlue": { "soft": ["primary", 0.65] },
+    "brightMagenta": { "soft": ["highlight", 0.65] },
+    "brightCyan": { "soft": ["teal", 0.65] },
+    "brightWhite": "#FFFFFF"
+  },
   "contrast": {
     "text": 4.5,
     "deemphasised": 3.0

@@ -1,0 +1,9 @@
+# Text files are checked out with LF on every platform, whatever core.autocrlf says, so every build hashes and
+# packages the same bytes (the Python builds also normalise CRLF in what they read; see buildinfo.lf).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jar binary
+*.zip binary
+*.vsix binary

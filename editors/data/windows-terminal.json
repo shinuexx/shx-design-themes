@@ -1,0 +1,58 @@
+{
+  "source": {
+    "repo": "https://github.com/microsoft/terminal",
+    "commit": "5f3c142df103ee6b053012d56c3cc9dd4c0d30ba",
+    "date": "2026-12-10",
+    "paths": [
+      "doc/cascadia/profiles.schema.json"
+    ]
+  },
+  "scheme": [
+    "name",
+    "background",
+    "black",
+    "blue",
+    "brightBlack",
+    "brightBlue",
+    "brightCyan",
+    "brightGreen",
+    "brightPurple",
+    "brightRed",
+    "brightWhite",
+    "brightYellow",
+    "cursorColor",
+    "cyan",
+    "foreground",
+    "green",
+    "purple",
+    "red",
+    "selectionBackground",
+    "white",
+    "yellow"
+  ],
+  "theme": [
+    "name",
+    "settings",
+    "tab",
+    "tabRow",
+    "window"
+  ],
+  "tab": [
+    "background",
+    "unfocusedBackground",
+    "showCloseButton",
+    "iconStyle"
+  ],
+  "tabRow": [
+    "background",
+    "unfocusedBackground"
+  ],
+  "window": [
+    "applicationTheme",
+    "useMica",
+    "experimental.rainbowFrame",
+    "frame",
+    "unfocusedFrame",
+    "showWorkspacesButton"
+  ]
+}

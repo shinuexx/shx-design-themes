@@ -1,0 +1,8611 @@
+{
+  "source": {
+    "repo": "https://github.com/notepad-plus-plus/notepad-plus-plus",
+    "commit": "40a34676a11f1debff47880b1e190ad327d5094f",
+    "date": "2026-12-10",
+    "paths": [
+      "PowerEditor/src/stylers.model.xml"
+    ]
+  },
+  "modelDate": "20261117",
+  "lexers": [
+    {
+      "name": "actionscript",
+      "desc": "ActionScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "20",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "ada",
+      "desc": "ADA",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "1",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "DELIMITER",
+          "styleID": "4"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING",
+          "styleID": "7"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "9"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "10"
+        },
+        {
+          "name": "ILLEGAL",
+          "styleID": "11"
+        }
+      ]
+    },
+    {
+      "name": "asn1",
+      "desc": "ASN.1",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "IDENTIFIERS",
+          "styleID": "2"
+        },
+        {
+          "name": "DOUBLE QUOTED STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMERIC OID DEFINITION",
+          "styleID": "4"
+        },
+        {
+          "name": "NON OID NUMBERS",
+          "styleID": "5"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "ATTRIBUTES",
+          "styleID": "7",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "DESCRIPTORS",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "TYPES",
+          "styleID": "9",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "10"
+        }
+      ]
+    },
+    {
+      "name": "asp",
+      "desc": "ASP",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "81"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "82"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "83"
+        },
+        {
+          "name": "WORD",
+          "styleID": "84",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "85"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "86"
+        },
+        {
+          "name": "ASP SYMBOL",
+          "styleID": "15"
+        },
+        {
+          "name": "SCRIPT TYPE",
+          "styleID": "16"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "216",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "217",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "218",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "219",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "220",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "221",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "222",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "223",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "asm",
+      "desc": "Assembly",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "4"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "5"
+        },
+        {
+          "name": "CPU INSTRUCTION",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "MATH INSTRUCTION",
+          "styleID": "7",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "REGISTER",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "DIRECTIVE",
+          "styleID": "9",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "DIRECTIVE OPERAND",
+          "styleID": "10",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "11"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "12"
+        },
+        {
+          "name": "EXT INSTRUCTION",
+          "styleID": "14",
+          "keywordClass": "type4"
+        }
+      ]
+    },
+    {
+      "name": "autoit",
+      "desc": "AutoIt",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "MACRO",
+          "styleID": "6",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "8"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "9"
+        },
+        {
+          "name": "SENT",
+          "styleID": "10",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "11",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "SPECIAL",
+          "styleID": "12",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "EXPAND",
+          "styleID": "13",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "COMOBJ",
+          "styleID": "14"
+        }
+      ]
+    },
+    {
+      "name": "avs",
+      "desc": "AviSynth",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "32"
+        },
+        {
+          "name": "WHITE SPACE",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT: /* */",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT: [* *]",
+          "styleID": "2"
+        },
+        {
+          "name": "LINE COMMENT: #",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "5"
+        },
+        {
+          "name": "IDENTIFIERS",
+          "styleID": "6"
+        },
+        {
+          "name": "DOUBLE QUOTED STRING",
+          "styleID": "7"
+        },
+        {
+          "name": "STRING WITH THREE DOUBLE QUOTES",
+          "styleID": "8"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "9",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FILTER",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "PLUGIN",
+          "styleID": "11",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "12",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "CLIP PROPERTIES",
+          "styleID": "13",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "USER DEFINED",
+          "styleID": "14",
+          "keywordClass": "type4"
+        }
+      ]
+    },
+    {
+      "name": "baanc",
+      "desc": "BaanC",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "5"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "6"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "7"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "8"
+        },
+        {
+          "name": "STRING EOL NC",
+          "styleID": "9"
+        },
+        {
+          "name": "FUNCTIONS",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "FUNCTIONS ABRIDGED",
+          "styleID": "11",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "SUB SECTIONS",
+          "styleID": "12",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "MAIN SECTIONS",
+          "styleID": "13",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "PREDEFINED VARIABLE",
+          "styleID": "14",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "PREDEFINED ATTRIBUTES",
+          "styleID": "15",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "ENUM DOMAINS",
+          "styleID": "16",
+          "keywordClass": "type6"
+        },
+        {
+          "name": "USER DEFINED",
+          "styleID": "17",
+          "keywordClass": "type7"
+        },
+        {
+          "name": "TABLE DEFINITIONS",
+          "styleID": "18"
+        },
+        {
+          "name": "TABLE SQL",
+          "styleID": "19"
+        },
+        {
+          "name": "DLL FUNCTIONS",
+          "styleID": "20"
+        },
+        {
+          "name": "DOMAIN DEFINITIONS",
+          "styleID": "21"
+        },
+        {
+          "name": "FUNCTION DEFINITIONS",
+          "styleID": "22"
+        },
+        {
+          "name": "OBJECT DEFINITIONS",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROC DEFINITIONS",
+          "styleID": "24"
+        }
+      ]
+    },
+    {
+      "name": "bash",
+      "desc": "Bash",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "1"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING",
+          "styleID": "5"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "6"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "7"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "8"
+        },
+        {
+          "name": "SCALAR",
+          "styleID": "9"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "PARAM",
+          "styleID": "10"
+        },
+        {
+          "name": "BACKTICKS",
+          "styleID": "11"
+        },
+        {
+          "name": "HERE DELIM",
+          "styleID": "12"
+        },
+        {
+          "name": "HERE Q",
+          "styleID": "13"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER SCALAR 1",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER SCALAR 2",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER SCALAR 3",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER SCALAR 4",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "batch",
+      "desc": "Batch",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "2",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "3"
+        },
+        {
+          "name": "HIDE SYMBOL",
+          "styleID": "4"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "5"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "6"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "7"
+        },
+        {
+          "name": "AFTER LABEL",
+          "styleID": "8"
+        }
+      ]
+    },
+    {
+      "name": "blitzbasic",
+      "desc": "BlitzBasic",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "KEYWORD1",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "KEYWORD2",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD3",
+          "styleID": "11",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "KEYWORD4",
+          "styleID": "12",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "15"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "16"
+        },
+        {
+          "name": "HEXNUMBER",
+          "styleID": "17"
+        },
+        {
+          "name": "BINNUMBER",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "c",
+      "desc": "C",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "cpp",
+      "desc": "C++",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "STRINGRAW",
+          "styleID": "20"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USERLITERAL",
+          "styleID": "25"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "cs",
+      "desc": "C#",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "caml",
+      "desc": "Caml",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "1"
+        },
+        {
+          "name": "TAGNAME",
+          "styleID": "2"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "BUILIN FUNC & TYPE",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "TYPE",
+          "styleID": "5",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "LINENUM",
+          "styleID": "6"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "7"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "8"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "9"
+        },
+        {
+          "name": "STRING",
+          "styleID": "11"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "12"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "13"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        }
+      ]
+    },
+    {
+      "name": "cmake",
+      "desc": "CMake",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "STRING D",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING L",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING R",
+          "styleID": "4"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "PARAMETER",
+          "styleID": "6"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "7"
+        },
+        {
+          "name": "USER DEFINED",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "WHILEDEF",
+          "styleID": "9"
+        },
+        {
+          "name": "FOREACHDEF",
+          "styleID": "10"
+        },
+        {
+          "name": "IFDEF",
+          "styleID": "11"
+        },
+        {
+          "name": "MACRODEF",
+          "styleID": "12"
+        },
+        {
+          "name": "STRING VARIABLE",
+          "styleID": "13"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "14"
+        }
+      ]
+    },
+    {
+      "name": "cobol",
+      "desc": "COBOL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "DECLARATION",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "16",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "csound",
+      "desc": "Csound",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "3"
+        },
+        {
+          "name": "INSTR",
+          "styleID": "4"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "5"
+        },
+        {
+          "name": "OPCODE",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "HEADER STATEMENT",
+          "styleID": "7",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "USER KEYWORDS",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "9"
+        },
+        {
+          "name": "PARAMETER",
+          "styleID": "10"
+        },
+        {
+          "name": "A-RATE VARIABLE",
+          "styleID": "11"
+        },
+        {
+          "name": "K-RATE VARIABLE",
+          "styleID": "12"
+        },
+        {
+          "name": "I-RATE VARIABLE",
+          "styleID": "13"
+        },
+        {
+          "name": "GLOBAL VARIABLE",
+          "styleID": "14"
+        },
+        {
+          "name": "END OF LINE WHERE STRING IS NOT CLOSED",
+          "styleID": "15"
+        }
+      ]
+    },
+    {
+      "name": "coffeescript",
+      "desc": "CoffeeScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREDEFINED CONSTANT",
+          "styleID": "19",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "22"
+        },
+        {
+          "name": "VERBOSE REGEX",
+          "styleID": "23"
+        },
+        {
+          "name": "VERBOSE REGEX COMMENT",
+          "styleID": "24"
+        }
+      ]
+    },
+    {
+      "name": "css",
+      "desc": "CSS",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "TAG",
+          "styleID": "1"
+        },
+        {
+          "name": "CLASS",
+          "styleID": "2"
+        },
+        {
+          "name": "PSEUDOCLASS",
+          "styleID": "3",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "UNKNOWN PSEUDOCLASS",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "5"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "UNKNOWN IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "VALUE",
+          "styleID": "8"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "9"
+        },
+        {
+          "name": "ID",
+          "styleID": "10"
+        },
+        {
+          "name": "IMPORTANT",
+          "styleID": "11"
+        },
+        {
+          "name": "DIRECTIVE",
+          "styleID": "12"
+        },
+        {
+          "name": "DOUBLE STRING",
+          "styleID": "13"
+        },
+        {
+          "name": "SINGLE STRING",
+          "styleID": "14"
+        },
+        {
+          "name": "ATTRIBUTE",
+          "styleID": "16"
+        },
+        {
+          "name": "PSEUDOELEMENT",
+          "styleID": "18",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "LEGACY PSEUDOELEMENT",
+          "styleID": "20",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "MEDIA",
+          "styleID": "22"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "23"
+        }
+      ]
+    },
+    {
+      "name": "d",
+      "desc": "D",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "14"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORD1",
+          "styleID": "7",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD2",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "KEYWORD3",
+          "styleID": "9",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "KEYWORD4",
+          "styleID": "20",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "KEYWORD5",
+          "styleID": "21",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "KEYWORD6",
+          "styleID": "22",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING",
+          "styleID": "10"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "12"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "13"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT NESTED",
+          "styleID": "4"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "16"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "17"
+        },
+        {
+          "name": "STRING B",
+          "styleID": "18"
+        },
+        {
+          "name": "STRING R",
+          "styleID": "19"
+        }
+      ]
+    },
+    {
+      "name": "diff",
+      "desc": "diff file",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "2"
+        },
+        {
+          "name": "HEADER",
+          "styleID": "3"
+        },
+        {
+          "name": "POSITION",
+          "styleID": "4"
+        },
+        {
+          "name": "DELETED",
+          "styleID": "5"
+        },
+        {
+          "name": "ADDED",
+          "styleID": "6"
+        }
+      ]
+    },
+    {
+      "name": "erlang",
+      "desc": "Erlang",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT STYLE",
+          "styleID": "0"
+        },
+        {
+          "name": "DEFAULT COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "FUNCTION COMMENT",
+          "styleID": "14"
+        },
+        {
+          "name": "MODULE COMMENT",
+          "styleID": "15"
+        },
+        {
+          "name": "DOCUMENTATION HELPER IN COMMENT",
+          "styleID": "16",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "DOCUMENTATION MACRO IN COMMENT",
+          "styleID": "17",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING",
+          "styleID": "5"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "9"
+        },
+        {
+          "name": "MACRO",
+          "styleID": "10"
+        },
+        {
+          "name": "MACRO QUOTED",
+          "styleID": "19"
+        },
+        {
+          "name": "RECORD",
+          "styleID": "11"
+        },
+        {
+          "name": "RECORD QUOTED",
+          "styleID": "20"
+        },
+        {
+          "name": "ATOM",
+          "styleID": "7"
+        },
+        {
+          "name": "ATOM QUOTED",
+          "styleID": "18"
+        },
+        {
+          "name": "NODE NAME",
+          "styleID": "13"
+        },
+        {
+          "name": "NODE NAME QUOTED",
+          "styleID": "21"
+        },
+        {
+          "name": "RESERVED WORDS",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "BUILT-IN FUNCTIONS",
+          "styleID": "22",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "FUNCTION NAME",
+          "styleID": "8"
+        },
+        {
+          "name": "MODULE NAME",
+          "styleID": "23"
+        },
+        {
+          "name": "MODULE ATTRIBUTES",
+          "styleID": "24",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "12",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "6"
+        },
+        {
+          "name": "UNKNOWN: ERROR",
+          "styleID": "31"
+        }
+      ]
+    },
+    {
+      "name": "errorlist",
+      "desc": "ErrorList",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT STYLE",
+          "styleID": "0"
+        },
+        {
+          "name": "PYTHON Error",
+          "styleID": "1"
+        },
+        {
+          "name": "GCC Error",
+          "styleID": "2"
+        },
+        {
+          "name": "MS Error",
+          "styleID": "3"
+        },
+        {
+          "name": "CMD Error",
+          "styleID": "4"
+        },
+        {
+          "name": "BORLAND Error",
+          "styleID": "5"
+        },
+        {
+          "name": "PERL Error",
+          "styleID": "6"
+        },
+        {
+          "name": "NET Error",
+          "styleID": "7"
+        },
+        {
+          "name": "LUA Error",
+          "styleID": "8"
+        },
+        {
+          "name": "CTAG Error",
+          "styleID": "9"
+        },
+        {
+          "name": "DIFF Changed",
+          "styleID": "10"
+        },
+        {
+          "name": "DIFF Addition",
+          "styleID": "11"
+        },
+        {
+          "name": "DIFF Deletion",
+          "styleID": "12"
+        },
+        {
+          "name": "DIFF Message",
+          "styleID": "13"
+        },
+        {
+          "name": "PHP Error",
+          "styleID": "14"
+        },
+        {
+          "name": "ELF Error",
+          "styleID": "15"
+        },
+        {
+          "name": "IFC Error",
+          "styleID": "16"
+        },
+        {
+          "name": "IFORT Error",
+          "styleID": "17"
+        },
+        {
+          "name": "ABSF Error",
+          "styleID": "18"
+        },
+        {
+          "name": "TIDY Error",
+          "styleID": "19"
+        },
+        {
+          "name": "JAVA Stack Error",
+          "styleID": "20"
+        },
+        {
+          "name": "VALUE Error",
+          "styleID": "21"
+        },
+        {
+          "name": "GCC Included-From Error",
+          "styleID": "22"
+        },
+        {
+          "name": "Escape Sequence",
+          "styleID": "23"
+        },
+        {
+          "name": "Unknown Escape Sequence",
+          "styleID": "24"
+        },
+        {
+          "name": "GCC Excerpt Error",
+          "styleID": "25"
+        },
+        {
+          "name": "BASH Error",
+          "styleID": "26"
+        },
+        {
+          "name": "ANSI COLOR BLACK",
+          "styleID": "40"
+        },
+        {
+          "name": "ANSI COLOR RED",
+          "styleID": "41"
+        },
+        {
+          "name": "ANSI COLOR GREEN",
+          "styleID": "42"
+        },
+        {
+          "name": "ANSI COLOR BROWN",
+          "styleID": "43"
+        },
+        {
+          "name": "ANSI COLOR BLUE",
+          "styleID": "44"
+        },
+        {
+          "name": "ANSI COLOR MAGENTA",
+          "styleID": "45"
+        },
+        {
+          "name": "ANSI COLOR CYAN",
+          "styleID": "46"
+        },
+        {
+          "name": "ANSI COLOR GRAY",
+          "styleID": "47"
+        },
+        {
+          "name": "ANSI COLOR DARK GRAY",
+          "styleID": "48"
+        },
+        {
+          "name": "ANSI COLOR BRIGHT RED",
+          "styleID": "49"
+        },
+        {
+          "name": "ANSI COLOR BRIGHT GREEN",
+          "styleID": "50"
+        },
+        {
+          "name": "ANSI COLOR YELLOW",
+          "styleID": "51"
+        },
+        {
+          "name": "ANSI COLOR BRIGHT BLUE",
+          "styleID": "52"
+        },
+        {
+          "name": "ANSI COLOR BRIGHT MAGENTA",
+          "styleID": "53"
+        },
+        {
+          "name": "ANSI COLOR BRIGHT CYAN",
+          "styleID": "54"
+        },
+        {
+          "name": "ANSI COLOR WHITE",
+          "styleID": "55"
+        }
+      ]
+    },
+    {
+      "name": "escseq",
+      "desc": "Escape Sequence (ANSI)",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT on DEFAULT",
+          "styleID": "0",
+          "colorStyle": "0"
+        },
+        {
+          "name": "BLACK on DEFAULT",
+          "styleID": "1",
+          "colorStyle": "1"
+        },
+        {
+          "name": "RED on DEFAULT",
+          "styleID": "2",
+          "colorStyle": "1"
+        },
+        {
+          "name": "GREEN on DEFAULT",
+          "styleID": "3",
+          "colorStyle": "1"
+        },
+        {
+          "name": "YELLOW on DEFAULT",
+          "styleID": "4",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BLUE on DEFAULT",
+          "styleID": "5",
+          "colorStyle": "1"
+        },
+        {
+          "name": "MAGENTA on DEFAULT",
+          "styleID": "6",
+          "colorStyle": "1"
+        },
+        {
+          "name": "CYAN on DEFAULT",
+          "styleID": "7",
+          "colorStyle": "1"
+        },
+        {
+          "name": "WHITE on DEFAULT",
+          "styleID": "8",
+          "colorStyle": "1"
+        },
+        {
+          "name": "DEFAULT on BLACK",
+          "styleID": "9",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on BLACK",
+          "styleID": "10"
+        },
+        {
+          "name": "RED on BLACK",
+          "styleID": "11"
+        },
+        {
+          "name": "GREEN on BLACK",
+          "styleID": "12"
+        },
+        {
+          "name": "YELLOW on BLACK",
+          "styleID": "13"
+        },
+        {
+          "name": "BLUE on BLACK",
+          "styleID": "14"
+        },
+        {
+          "name": "MAGENTA on BLACK",
+          "styleID": "15"
+        },
+        {
+          "name": "CYAN on BLACK",
+          "styleID": "16"
+        },
+        {
+          "name": "WHITE on BLACK",
+          "styleID": "17"
+        },
+        {
+          "name": "DEFAULT on RED",
+          "styleID": "18",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on RED",
+          "styleID": "19"
+        },
+        {
+          "name": "RED on RED",
+          "styleID": "20"
+        },
+        {
+          "name": "GREEN on RED",
+          "styleID": "21"
+        },
+        {
+          "name": "YELLOW on RED",
+          "styleID": "22"
+        },
+        {
+          "name": "BLUE on RED",
+          "styleID": "23"
+        },
+        {
+          "name": "MAGENTA on RED",
+          "styleID": "24"
+        },
+        {
+          "name": "CYAN on RED",
+          "styleID": "25"
+        },
+        {
+          "name": "WHITE on RED",
+          "styleID": "26"
+        },
+        {
+          "name": "DEFAULT on GREEN",
+          "styleID": "27",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on GREEN",
+          "styleID": "28"
+        },
+        {
+          "name": "RED on GREEN",
+          "styleID": "29"
+        },
+        {
+          "name": "GREEN on GREEN",
+          "styleID": "30"
+        },
+        {
+          "name": "YELLOW on GREEN",
+          "styleID": "40"
+        },
+        {
+          "name": "BLUE on GREEN",
+          "styleID": "41"
+        },
+        {
+          "name": "MAGENTA on GREEN",
+          "styleID": "42"
+        },
+        {
+          "name": "CYAN on GREEN",
+          "styleID": "43"
+        },
+        {
+          "name": "WHITE on GREEN",
+          "styleID": "44"
+        },
+        {
+          "name": "DEFAULT on YELLOW",
+          "styleID": "45",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on YELLOW",
+          "styleID": "46"
+        },
+        {
+          "name": "RED on YELLOW",
+          "styleID": "47"
+        },
+        {
+          "name": "GREEN on YELLOW",
+          "styleID": "48"
+        },
+        {
+          "name": "YELLOW on YELLOW",
+          "styleID": "49"
+        },
+        {
+          "name": "BLUE on YELLOW",
+          "styleID": "50"
+        },
+        {
+          "name": "MAGENTA on YELLOW",
+          "styleID": "51"
+        },
+        {
+          "name": "CYAN on YELLOW",
+          "styleID": "52"
+        },
+        {
+          "name": "WHITE on YELLOW",
+          "styleID": "53"
+        },
+        {
+          "name": "DEFAULT on BLUE",
+          "styleID": "54",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on BLUE",
+          "styleID": "55"
+        },
+        {
+          "name": "RED on BLUE",
+          "styleID": "56"
+        },
+        {
+          "name": "GREEN on BLUE",
+          "styleID": "57"
+        },
+        {
+          "name": "YELLOW on BLUE",
+          "styleID": "58"
+        },
+        {
+          "name": "BLUE on BLUE",
+          "styleID": "59"
+        },
+        {
+          "name": "MAGENTA on BLUE",
+          "styleID": "60"
+        },
+        {
+          "name": "CYAN on BLUE",
+          "styleID": "61"
+        },
+        {
+          "name": "WHITE on BLUE",
+          "styleID": "62"
+        },
+        {
+          "name": "DEFAULT on MAGENTA",
+          "styleID": "63",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on MAGENTA",
+          "styleID": "64"
+        },
+        {
+          "name": "RED on MAGENTA",
+          "styleID": "65"
+        },
+        {
+          "name": "GREEN on MAGENTA",
+          "styleID": "66"
+        },
+        {
+          "name": "YELLOW on MAGENTA",
+          "styleID": "67"
+        },
+        {
+          "name": "BLUE on MAGENTA",
+          "styleID": "68"
+        },
+        {
+          "name": "MAGENTA on MAGENTA",
+          "styleID": "69"
+        },
+        {
+          "name": "CYAN on MAGENTA",
+          "styleID": "70"
+        },
+        {
+          "name": "WHITE on MAGENTA",
+          "styleID": "71"
+        },
+        {
+          "name": "DEFAULT on CYAN",
+          "styleID": "72",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on CYAN",
+          "styleID": "73"
+        },
+        {
+          "name": "RED on CYAN",
+          "styleID": "74"
+        },
+        {
+          "name": "GREEN on CYAN",
+          "styleID": "75"
+        },
+        {
+          "name": "YELLOW on CYAN",
+          "styleID": "76"
+        },
+        {
+          "name": "BLUE on CYAN",
+          "styleID": "77"
+        },
+        {
+          "name": "MAGENTA on CYAN",
+          "styleID": "78"
+        },
+        {
+          "name": "CYAN on CYAN",
+          "styleID": "79"
+        },
+        {
+          "name": "WHITE on CYAN",
+          "styleID": "80"
+        },
+        {
+          "name": "DEFAULT on WHITE",
+          "styleID": "81",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BLACK on WHITE",
+          "styleID": "82"
+        },
+        {
+          "name": "RED on WHITE",
+          "styleID": "83"
+        },
+        {
+          "name": "GREEN on WHITE",
+          "styleID": "84"
+        },
+        {
+          "name": "YELLOW on WHITE",
+          "styleID": "85"
+        },
+        {
+          "name": "BLUE on WHITE",
+          "styleID": "86"
+        },
+        {
+          "name": "MAGENTA on WHITE",
+          "styleID": "87"
+        },
+        {
+          "name": "CYAN on WHITE",
+          "styleID": "88"
+        },
+        {
+          "name": "WHITE on WHITE",
+          "styleID": "89"
+        },
+        {
+          "name": "BOLD DEFAULT on DEFAULT",
+          "styleID": "090",
+          "colorStyle": "0"
+        },
+        {
+          "name": "BOLD BLACK on DEFAULT",
+          "styleID": "091",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD RED on DEFAULT",
+          "styleID": "092",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD GREEN on DEFAULT",
+          "styleID": "093",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD YELLOW on DEFAULT",
+          "styleID": "094",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD BLUE on DEFAULT",
+          "styleID": "095",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD MAGENTA on DEFAULT",
+          "styleID": "096",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD CYAN on DEFAULT",
+          "styleID": "097",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD WHITE on DEFAULT",
+          "styleID": "098",
+          "colorStyle": "1"
+        },
+        {
+          "name": "BOLD DEFAULT on BLACK",
+          "styleID": "099",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on BLACK",
+          "styleID": "100"
+        },
+        {
+          "name": "BOLD RED on BLACK",
+          "styleID": "101"
+        },
+        {
+          "name": "BOLD GREEN on BLACK",
+          "styleID": "102"
+        },
+        {
+          "name": "BOLD YELLOW on BLACK",
+          "styleID": "103"
+        },
+        {
+          "name": "BOLD BLUE on BLACK",
+          "styleID": "104"
+        },
+        {
+          "name": "BOLD MAGENTA on BLACK",
+          "styleID": "105"
+        },
+        {
+          "name": "BOLD CYAN on BLACK",
+          "styleID": "106"
+        },
+        {
+          "name": "BOLD WHITE on BLACK",
+          "styleID": "107"
+        },
+        {
+          "name": "BOLD DEFAULT on RED",
+          "styleID": "108",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on RED",
+          "styleID": "109"
+        },
+        {
+          "name": "BOLD RED on RED",
+          "styleID": "110"
+        },
+        {
+          "name": "BOLD GREEN on RED",
+          "styleID": "111"
+        },
+        {
+          "name": "BOLD YELLOW on RED",
+          "styleID": "112"
+        },
+        {
+          "name": "BOLD BLUE on RED",
+          "styleID": "113"
+        },
+        {
+          "name": "BOLD MAGENTA on RED",
+          "styleID": "114"
+        },
+        {
+          "name": "BOLD CYAN on RED",
+          "styleID": "115"
+        },
+        {
+          "name": "BOLD WHITE on RED",
+          "styleID": "116"
+        },
+        {
+          "name": "BOLD DEFAULT on GREEN",
+          "styleID": "117",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on GREEN",
+          "styleID": "118"
+        },
+        {
+          "name": "BOLD RED on GREEN",
+          "styleID": "119"
+        },
+        {
+          "name": "BOLD GREEN on GREEN",
+          "styleID": "120"
+        },
+        {
+          "name": "BOLD YELLOW on GREEN",
+          "styleID": "121"
+        },
+        {
+          "name": "BOLD BLUE on GREEN",
+          "styleID": "122"
+        },
+        {
+          "name": "BOLD MAGENTA on GREEN",
+          "styleID": "123"
+        },
+        {
+          "name": "BOLD CYAN on GREEN",
+          "styleID": "124"
+        },
+        {
+          "name": "BOLD WHITE on GREEN",
+          "styleID": "125"
+        },
+        {
+          "name": "BOLD DEFAULT on YELLOW",
+          "styleID": "126",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on YELLOW",
+          "styleID": "127"
+        },
+        {
+          "name": "BOLD RED on YELLOW",
+          "styleID": "128"
+        },
+        {
+          "name": "BOLD GREEN on YELLOW",
+          "styleID": "129"
+        },
+        {
+          "name": "BOLD YELLOW on YELLOW",
+          "styleID": "130"
+        },
+        {
+          "name": "BOLD BLUE on YELLOW",
+          "styleID": "131"
+        },
+        {
+          "name": "BOLD MAGENTA on YELLOW",
+          "styleID": "132"
+        },
+        {
+          "name": "BOLD CYAN on YELLOW",
+          "styleID": "133"
+        },
+        {
+          "name": "BOLD WHITE on YELLOW",
+          "styleID": "134"
+        },
+        {
+          "name": "BOLD DEFAULT on BLUE",
+          "styleID": "135",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on BLUE",
+          "styleID": "136"
+        },
+        {
+          "name": "BOLD RED on BLUE",
+          "styleID": "137"
+        },
+        {
+          "name": "BOLD GREEN on BLUE",
+          "styleID": "138"
+        },
+        {
+          "name": "BOLD YELLOW on BLUE",
+          "styleID": "139"
+        },
+        {
+          "name": "BOLD BLUE on BLUE",
+          "styleID": "140"
+        },
+        {
+          "name": "BOLD MAGENTA on BLUE",
+          "styleID": "141"
+        },
+        {
+          "name": "BOLD CYAN on BLUE",
+          "styleID": "142"
+        },
+        {
+          "name": "BOLD WHITE on BLUE",
+          "styleID": "143"
+        },
+        {
+          "name": "BOLD DEFAULT on MAGENTA",
+          "styleID": "144",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on MAGENTA",
+          "styleID": "145"
+        },
+        {
+          "name": "BOLD RED on MAGENTA",
+          "styleID": "146"
+        },
+        {
+          "name": "BOLD GREEN on MAGENTA",
+          "styleID": "147"
+        },
+        {
+          "name": "BOLD YELLOW on MAGENTA",
+          "styleID": "148"
+        },
+        {
+          "name": "BOLD BLUE on MAGENTA",
+          "styleID": "149"
+        },
+        {
+          "name": "BOLD MAGENTA on MAGENTA",
+          "styleID": "150"
+        },
+        {
+          "name": "BOLD CYAN on MAGENTA",
+          "styleID": "151"
+        },
+        {
+          "name": "BOLD WHITE on MAGENTA",
+          "styleID": "152"
+        },
+        {
+          "name": "BOLD DEFAULT on CYAN",
+          "styleID": "153",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on CYAN",
+          "styleID": "154"
+        },
+        {
+          "name": "BOLD RED on CYAN",
+          "styleID": "155"
+        },
+        {
+          "name": "BOLD GREEN on CYAN",
+          "styleID": "156"
+        },
+        {
+          "name": "BOLD YELLOW on CYAN",
+          "styleID": "157"
+        },
+        {
+          "name": "BOLD BLUE on CYAN",
+          "styleID": "158"
+        },
+        {
+          "name": "BOLD MAGENTA on CYAN",
+          "styleID": "159"
+        },
+        {
+          "name": "BOLD CYAN on CYAN",
+          "styleID": "160"
+        },
+        {
+          "name": "BOLD WHITE on CYAN",
+          "styleID": "161"
+        },
+        {
+          "name": "BOLD DEFAULT on WHITE",
+          "styleID": "162",
+          "colorStyle": "2"
+        },
+        {
+          "name": "BOLD BLACK on WHITE",
+          "styleID": "163"
+        },
+        {
+          "name": "BOLD RED on WHITE",
+          "styleID": "164"
+        },
+        {
+          "name": "BOLD GREEN on WHITE",
+          "styleID": "165"
+        },
+        {
+          "name": "BOLD YELLOW on WHITE",
+          "styleID": "166"
+        },
+        {
+          "name": "BOLD BLUE on WHITE",
+          "styleID": "167"
+        },
+        {
+          "name": "BOLD MAGENTA on WHITE",
+          "styleID": "168"
+        },
+        {
+          "name": "BOLD CYAN on WHITE",
+          "styleID": "169"
+        },
+        {
+          "name": "BOLD WHITE on WHITE",
+          "styleID": "170"
+        },
+        {
+          "name": "Sequence Identifier",
+          "styleID": "171"
+        },
+        {
+          "name": "Sequence Unknown",
+          "styleID": "172"
+        }
+      ]
+    },
+    {
+      "name": "escript",
+      "desc": "eScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "LINE COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "DOC COMMENT",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "DOUBLE QUOTED STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "7"
+        },
+        {
+          "name": "IDENTIFIERS",
+          "styleID": "8"
+        },
+        {
+          "name": "BRACES",
+          "styleID": "9"
+        },
+        {
+          "name": "KEYWORDS2",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORDS3",
+          "styleID": "11",
+          "keywordClass": "type1"
+        }
+      ]
+    },
+    {
+      "name": "forth",
+      "desc": "Forth",
+      "ext": "",
+      "styles": [
+        {
+          "name": "WHITESPACE",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "ML COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "3"
+        },
+        {
+          "name": "CONTROL",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "5",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "DEFWORDS",
+          "styleID": "6",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "PREWORD1",
+          "styleID": "7",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "PREWORD2",
+          "styleID": "8",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "9"
+        },
+        {
+          "name": "DOUBLE QUOTED STRING",
+          "styleID": "10",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "LOCALE",
+          "styleID": "11"
+        }
+      ]
+    },
+    {
+      "name": "fortran",
+      "desc": "Fortran (free form)",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING2",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "8",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FUNCTION1",
+          "styleID": "9",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "FUNCTION2",
+          "styleID": "10",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "11"
+        },
+        {
+          "name": "OPERATOR2",
+          "styleID": "12"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "13"
+        },
+        {
+          "name": "CONTINUATION",
+          "styleID": "14"
+        }
+      ]
+    },
+    {
+      "name": "fortran77",
+      "desc": "Fortran (fixed form)",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING2",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "8",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FUNCTION1",
+          "styleID": "9",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "FUNCTION2",
+          "styleID": "10",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "11"
+        },
+        {
+          "name": "OPERATOR2",
+          "styleID": "12"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "13"
+        },
+        {
+          "name": "CONTINUATION",
+          "styleID": "14"
+        }
+      ]
+    },
+    {
+      "name": "freebasic",
+      "desc": "FreeBASIC",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "KEYWORD1",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "5"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "KEYWORD2",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD3",
+          "styleID": "11",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "KEYWORD4",
+          "styleID": "12",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "15"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "16"
+        },
+        {
+          "name": "HEXNUMBER",
+          "styleID": "17"
+        },
+        {
+          "name": "BINNUMBER",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "gdscript",
+      "desc": "GDScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "4"
+        },
+        {
+          "name": "WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TRIPLE",
+          "styleID": "6"
+        },
+        {
+          "name": "TRIPLE DOUBLE",
+          "styleID": "7"
+        },
+        {
+          "name": "CLASS NAME",
+          "styleID": "8"
+        },
+        {
+          "name": "FUNC NAME",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "11"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "12"
+        },
+        {
+          "name": "STRING EOL",
+          "styleID": "13"
+        },
+        {
+          "name": "WORD2",
+          "styleID": "14",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "ANNOTATION",
+          "styleID": "15"
+        },
+        {
+          "name": "NODEPATH",
+          "styleID": "16"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "go",
+      "desc": "Go",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "PREDECLARED IDENTIFIERS",
+          "styleID": "19",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING RAW",
+          "styleID": "20"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "gui4cli",
+      "desc": "Gui4Cli",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "GLOBAL",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "EVENT",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "ATTRIBUTE",
+          "styleID": "5",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "CONTROL",
+          "styleID": "6",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "7",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "STRING",
+          "styleID": "8"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "9"
+        }
+      ]
+    },
+    {
+      "name": "haskell",
+      "desc": "Haskell",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "1"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "5"
+        },
+        {
+          "name": "CLASS",
+          "styleID": "6"
+        },
+        {
+          "name": "MODULE",
+          "styleID": "7"
+        },
+        {
+          "name": "CAPITAL",
+          "styleID": "8"
+        },
+        {
+          "name": "DATA",
+          "styleID": "9"
+        },
+        {
+          "name": "IMPORT",
+          "styleID": "10"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTANCE",
+          "styleID": "12"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "13"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT BLOCK2",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT BLOCK3",
+          "styleID": "16"
+        }
+      ]
+    },
+    {
+      "name": "hollywood",
+      "desc": "Hollywood",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "CORE API",
+          "styleID": "5",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "PLUGIN API",
+          "styleID": "6",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "PLUGIN METHOD",
+          "styleID": "7",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "8"
+        },
+        {
+          "name": "STRING BLOCK",
+          "styleID": "9"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "10"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "11"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "12"
+        },
+        {
+          "name": "CONSTANT",
+          "styleID": "13"
+        },
+        {
+          "name": "HEXNUMBER",
+          "styleID": "14"
+        }
+      ]
+    },
+    {
+      "name": "html",
+      "desc": "HTML",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "9"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "DOUBLE STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "SINGLE STRING",
+          "styleID": "7"
+        },
+        {
+          "name": "TAG",
+          "styleID": "1",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TAG END",
+          "styleID": "11"
+        },
+        {
+          "name": "TAG UNKNOWN",
+          "styleID": "2"
+        },
+        {
+          "name": "ATTRIBUTE",
+          "styleID": "3"
+        },
+        {
+          "name": "ATTRIBUTE UNKNOWN",
+          "styleID": "4"
+        },
+        {
+          "name": "SGML DEFAULT",
+          "styleID": "21"
+        },
+        {
+          "name": "SGML COMMAND",
+          "styleID": "22",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "SGML 1ST PARAM",
+          "styleID": "23"
+        },
+        {
+          "name": "SGML DOUBLESTRING",
+          "styleID": "24"
+        },
+        {
+          "name": "SGML SIMPLESTRING",
+          "styleID": "25"
+        },
+        {
+          "name": "SGML BLOCK DEFAULT",
+          "styleID": "31"
+        },
+        {
+          "name": "CDATA",
+          "styleID": "17"
+        },
+        {
+          "name": "VALUE",
+          "styleID": "19"
+        },
+        {
+          "name": "ENTITY",
+          "styleID": "10"
+        },
+        {
+          "name": "USER TAGS1",
+          "styleID": "192",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER TAGS2",
+          "styleID": "193",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER TAGS3",
+          "styleID": "194",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER TAGS4",
+          "styleID": "195",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER ATTRIBUTES1",
+          "styleID": "196",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER ATTRIBUTES2",
+          "styleID": "197",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER ATTRIBUTES3",
+          "styleID": "198",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER ATTRIBUTES4",
+          "styleID": "199",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "ihex",
+      "desc": "Intel HEX",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "RECSTART",
+          "styleID": "1"
+        },
+        {
+          "name": "RECTYPE",
+          "styleID": "2"
+        },
+        {
+          "name": "RECTYPE_UNKNOWN",
+          "styleID": "3"
+        },
+        {
+          "name": "BYTECOUNT",
+          "styleID": "4"
+        },
+        {
+          "name": "BYTECOUNT_WRONG",
+          "styleID": "5"
+        },
+        {
+          "name": "NOADDRESS",
+          "styleID": "6"
+        },
+        {
+          "name": "DATAADDRESS",
+          "styleID": "7"
+        },
+        {
+          "name": "STARTADDRESS",
+          "styleID": "9"
+        },
+        {
+          "name": "ADDRESSFIELD_UNKNOWN",
+          "styleID": "10"
+        },
+        {
+          "name": "EXTENDEDADDRESS",
+          "styleID": "11"
+        },
+        {
+          "name": "DATA_ODD",
+          "styleID": "12"
+        },
+        {
+          "name": "DATA_EVEN",
+          "styleID": "13"
+        },
+        {
+          "name": "DATA_UNKNOWN",
+          "styleID": "14"
+        },
+        {
+          "name": "DATA_EMPTY",
+          "styleID": "15"
+        },
+        {
+          "name": "CHECKSUM",
+          "styleID": "16"
+        },
+        {
+          "name": "CHECKSUM_WRONG",
+          "styleID": "17"
+        },
+        {
+          "name": "GARBAGE",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "ini",
+      "desc": "INI file",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "SECTION",
+          "styleID": "2"
+        },
+        {
+          "name": "ASSIGNMENT",
+          "styleID": "3"
+        },
+        {
+          "name": "DEFVAL",
+          "styleID": "4"
+        },
+        {
+          "name": "KEY",
+          "styleID": "5"
+        }
+      ]
+    },
+    {
+      "name": "inno",
+      "desc": "InnoSetup",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "2",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "PARAMETER",
+          "styleID": "3",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "SECTION",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "5",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "PREPROCESSOR INLINE",
+          "styleID": "6"
+        },
+        {
+          "name": "COMMENT PASCAL",
+          "styleID": "7"
+        },
+        {
+          "name": "KEYWORD PASCAL",
+          "styleID": "8",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "KEYWORD USER",
+          "styleID": "9",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "STRING DOUBLE",
+          "styleID": "10"
+        },
+        {
+          "name": "STRING SINGLE",
+          "styleID": "11"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "12"
+        }
+      ]
+    },
+    {
+      "name": "java",
+      "desc": "Java",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "javascript",
+      "desc": "JavaScript (embedded)",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "41"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "45"
+        },
+        {
+          "name": "WORD",
+          "styleID": "46"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "47",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "DOUBLE STRING",
+          "styleID": "48"
+        },
+        {
+          "name": "SINGLE STRING",
+          "styleID": "49"
+        },
+        {
+          "name": "TEMPLATE LIT. (CLIENT)",
+          "styleID": "53"
+        },
+        {
+          "name": "TEMPLATE LIT. (SERVER)",
+          "styleID": "68"
+        },
+        {
+          "name": "SYMBOLS",
+          "styleID": "50"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "52"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "42"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "43"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "44"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "200",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "201",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "202",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "203",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "204",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "205",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "206",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "207",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "javascript.js",
+      "desc": "JavaScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "WINDOW INSTRUCTION",
+          "styleID": "19",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING RAW",
+          "styleID": "20"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "json",
+      "desc": "JSON",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING EOL",
+          "styleID": "3"
+        },
+        {
+          "name": "PROPERTY NAME",
+          "styleID": "4"
+        },
+        {
+          "name": "ESCAPE SEQUENCE",
+          "styleID": "5"
+        },
+        {
+          "name": "LINE COMMENT",
+          "styleID": "6"
+        },
+        {
+          "name": "BLOCK COMMENT",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "8"
+        },
+        {
+          "name": "URI",
+          "styleID": "9"
+        },
+        {
+          "name": "COMPACT IRI",
+          "styleID": "10"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "11",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "LD KEYWORD",
+          "styleID": "12",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "13"
+        }
+      ]
+    },
+    {
+      "name": "kix",
+      "desc": "KiXtart",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "31"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING2",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "VAR",
+          "styleID": "5"
+        },
+        {
+          "name": "MACRO",
+          "styleID": "6",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "7",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "9"
+        }
+      ]
+    },
+    {
+      "name": "lisp",
+      "desc": "LISP",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "FUNCTION WORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FUNCTION WORD2",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "SYMBOL",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "SPECIAL",
+          "styleID": "11"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "12"
+        }
+      ]
+    },
+    {
+      "name": "latex",
+      "desc": "LaTeX",
+      "ext": "",
+      "styles": [
+        {
+          "name": "WHITE SPACE",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "1"
+        },
+        {
+          "name": "TAG OPENING",
+          "styleID": "2"
+        },
+        {
+          "name": "MATH INLINE",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "4"
+        },
+        {
+          "name": "TAG CLOSING",
+          "styleID": "5"
+        },
+        {
+          "name": "MATH BLOCK",
+          "styleID": "6"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "7"
+        },
+        {
+          "name": "VERBATIM SEGMENT",
+          "styleID": "8"
+        },
+        {
+          "name": "SHORT COMMAND",
+          "styleID": "9"
+        },
+        {
+          "name": "SPECIAL CHAR",
+          "styleID": "10"
+        },
+        {
+          "name": "COMMAND OPTIONAL ARGUMENT",
+          "styleID": "11"
+        },
+        {
+          "name": "SYNTAX ERROR",
+          "styleID": "12"
+        }
+      ]
+    },
+    {
+      "name": "lua",
+      "desc": "Lua",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "LITERAL STRING",
+          "styleID": "8"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "FUNC1",
+          "styleID": "13",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "FUNC2",
+          "styleID": "14",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "FUNC3",
+          "styleID": "15",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "16",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "17",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "18",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "19",
+          "keywordClass": "type6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "11"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "20"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        }
+      ]
+    },
+    {
+      "name": "makefile",
+      "desc": "Makefile",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "2"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "3"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "4"
+        },
+        {
+          "name": "TARGET",
+          "styleID": "5"
+        },
+        {
+          "name": "IDEOL",
+          "styleID": "9"
+        }
+      ]
+    },
+    {
+      "name": "matlab",
+      "desc": "Matlab",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "4",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "5"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "DOUBLE QUOTE STRING",
+          "styleID": "8"
+        }
+      ]
+    },
+    {
+      "name": "mssql",
+      "desc": "MS T-SQL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "STATEMENT",
+          "styleID": "9",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "DATA TYPE",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "SYSTEM TABLE",
+          "styleID": "11",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "GLOBAL",
+          "styleID": "12",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "13",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "SYSTEM STORED PROC",
+          "styleID": "14",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "5"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "6"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "7"
+        },
+        {
+          "name": "COL NAME",
+          "styleID": "8"
+        },
+        {
+          "name": "COL NAME IN []'s",
+          "styleID": "16"
+        }
+      ]
+    },
+    {
+      "name": "mmixal",
+      "desc": "MMIXAL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DIVSION OF LEADING WHITESPACE IN LINE",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "2"
+        },
+        {
+          "name": "OPCODE",
+          "styleID": "3"
+        },
+        {
+          "name": "DIVISION BETWEEN LABEL AND OPCODE",
+          "styleID": "4"
+        },
+        {
+          "name": "VALID OPCODE",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "UNKNOWN OPCODE",
+          "styleID": "6"
+        },
+        {
+          "name": "DIVISION BETWEEN OPCODE AND OPERANDS",
+          "styleID": "7"
+        },
+        {
+          "name": "DIVISION OF OPERANDS",
+          "styleID": "8"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "9"
+        },
+        {
+          "name": "REFERENCE (TO A LABEL)",
+          "styleID": "10"
+        },
+        {
+          "name": "CHAR",
+          "styleID": "11"
+        },
+        {
+          "name": "STRING",
+          "styleID": "12"
+        },
+        {
+          "name": "REGISTER",
+          "styleID": "13",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "HEXADECIMAL NUMBER",
+          "styleID": "14"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "15"
+        },
+        {
+          "name": "SYMBOL",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "COMMENT OTHERWISE",
+          "styleID": "17"
+        }
+      ]
+    },
+    {
+      "name": "nfo",
+      "desc": "DOS Style",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "32"
+        }
+      ]
+    },
+    {
+      "name": "nsis",
+      "desc": "NSIS",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "STRING DOUBLE QUOTE",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING LEFT QUOTE",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING RIGHT QUOTE",
+          "styleID": "4"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "6",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "7",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "USER DEFINED",
+          "styleID": "8",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "SECTION",
+          "styleID": "9"
+        },
+        {
+          "name": "SUBSECTION",
+          "styleID": "10"
+        },
+        {
+          "name": "IF DEFINE",
+          "styleID": "11"
+        },
+        {
+          "name": "MACRO",
+          "styleID": "12"
+        },
+        {
+          "name": "STRING VAR",
+          "styleID": "13"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "14"
+        },
+        {
+          "name": "SECTION GROUP",
+          "styleID": "15"
+        },
+        {
+          "name": "PAGE EX",
+          "styleID": "16"
+        },
+        {
+          "name": "FUNCTION DEFINITIONS",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "nim",
+      "desc": "Nim",
+      "ext": "",
+      "styles": [
+        {
+          "name": "WHITE SPACE",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "SINGLE QUOTED STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TRIPLE QUOTES",
+          "styleID": "6"
+        },
+        {
+          "name": "TRIPLE DOUBLE QUOTES",
+          "styleID": "7"
+        },
+        {
+          "name": "CLASS NAME DEFINITION",
+          "styleID": "8"
+        },
+        {
+          "name": "FUNCTION OR METHOD NAME DEFINITION",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "10"
+        },
+        {
+          "name": "IDENTIFIERS",
+          "styleID": "11"
+        },
+        {
+          "name": "COMMENT-BLOCKS",
+          "styleID": "12"
+        },
+        {
+          "name": "END OF LINE WHERE STRING IS NOT CLOSED",
+          "styleID": "13"
+        },
+        {
+          "name": "HIGHLIGHTED IDENTIFIERS",
+          "styleID": "14"
+        },
+        {
+          "name": "DECORATORS",
+          "styleID": "15"
+        }
+      ]
+    },
+    {
+      "name": "nncrontab",
+      "desc": "nnCron",
+      "ext": "",
+      "styles": [
+        {
+          "name": "WHITE SPACE",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "TASK START/END",
+          "styleID": "2"
+        },
+        {
+          "name": "SECTION KEYWORDS",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "MODIFICATORS",
+          "styleID": "5",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "ASTERISK",
+          "styleID": "6"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "7"
+        },
+        {
+          "name": "DOUBLE QUOTED STRING",
+          "styleID": "8"
+        },
+        {
+          "name": "ENVIRONMENT VARIABLE",
+          "styleID": "9"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "10"
+        }
+      ]
+    },
+    {
+      "name": "oscript",
+      "desc": "OScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT TEXT STYLE",
+          "styleID": "0"
+        },
+        {
+          "name": "SINGLE-LINE COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "MULTI-LINE COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "#IFDEF DOC AND #ENDIF",
+          "styleID": "3"
+        },
+        {
+          "name": "PREPROCESSOR DIRECTIVE",
+          "styleID": "4"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING SINGLE QUOTES",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING DOUBLE QUOTES",
+          "styleID": "7"
+        },
+        {
+          "name": "CONSTANT LITERAL",
+          "styleID": "8",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "9"
+        },
+        {
+          "name": "SERVER-GLOBAL VARIABLE (PREFIXED BY $)",
+          "styleID": "10"
+        },
+        {
+          "name": "LANGUAGE NATIVE KEYWORD OR RESERVED WORD",
+          "styleID": "11",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "OPERATOR; EITHER SYMBOLIC OR LITERAL",
+          "styleID": "12",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "LABEL TO JUMP TO WITH THE GOTO STATEMENT",
+          "styleID": "13"
+        },
+        {
+          "name": "TYPE",
+          "styleID": "14",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "15",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "STATIC BUILT-IN OBJECT",
+          "styleID": "16",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "OBJECT PROPERTY",
+          "styleID": "17"
+        },
+        {
+          "name": "OBJECT METHOD",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "objc",
+      "desc": "Objective-C",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DIRECTIVE",
+          "styleID": "19",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "QUALIFIER",
+          "styleID": "20",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "pascal",
+      "desc": "Pascal",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "4"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "5"
+        },
+        {
+          "name": "PREPROCESSOR2",
+          "styleID": "6"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "7"
+        },
+        {
+          "name": "HEX NUMBER",
+          "styleID": "8"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "9",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "10"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "12"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "13"
+        },
+        {
+          "name": "ASM",
+          "styleID": "14"
+        },
+        {
+          "name": "MULTILINESTRING",
+          "styleID": "15"
+        }
+      ]
+    },
+    {
+      "name": "perl",
+      "desc": "Perl",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "11"
+        },
+        {
+          "name": "SCALAR",
+          "styleID": "12"
+        },
+        {
+          "name": "ARRAY",
+          "styleID": "13"
+        },
+        {
+          "name": "HASH",
+          "styleID": "14"
+        },
+        {
+          "name": "SYMBOL TABLE",
+          "styleID": "15"
+        },
+        {
+          "name": "PROTOTYPE",
+          "styleID": "40"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING SINGLEQUOTE",
+          "styleID": "7"
+        },
+        {
+          "name": "STRING DOUBLEQUOTE",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING BACKTICKS",
+          "styleID": "20"
+        },
+        {
+          "name": "STRING Q",
+          "styleID": "26"
+        },
+        {
+          "name": "STRING QQ",
+          "styleID": "27"
+        },
+        {
+          "name": "STRING QX",
+          "styleID": "28"
+        },
+        {
+          "name": "STRING QR",
+          "styleID": "29"
+        },
+        {
+          "name": "STRING QW",
+          "styleID": "30"
+        },
+        {
+          "name": "REGEX MATCH",
+          "styleID": "17"
+        },
+        {
+          "name": "REGEX SUBSTITUTION",
+          "styleID": "18"
+        },
+        {
+          "name": "TRANSLATION",
+          "styleID": "44"
+        },
+        {
+          "name": "HEREDOC DELIMITER",
+          "styleID": "22"
+        },
+        {
+          "name": "HEREDOC SINGLEQUOTE",
+          "styleID": "23"
+        },
+        {
+          "name": "HEREDOC DOUBLEQUOTE",
+          "styleID": "24"
+        },
+        {
+          "name": "HEREDOC BACKTICK",
+          "styleID": "25"
+        },
+        {
+          "name": "VAR IN STRING",
+          "styleID": "43"
+        },
+        {
+          "name": "VAR IN REGEX",
+          "styleID": "54"
+        },
+        {
+          "name": "VAR IN REGEX SUBSTITUTION",
+          "styleID": "55"
+        },
+        {
+          "name": "VAR IN BACKTICKS",
+          "styleID": "57"
+        },
+        {
+          "name": "VAR IN HEREDOC DOUBLEQUOTE",
+          "styleID": "61"
+        },
+        {
+          "name": "VAR IN HEREDOC BACKTICK",
+          "styleID": "62"
+        },
+        {
+          "name": "VAR IN STRING QQ",
+          "styleID": "64"
+        },
+        {
+          "name": "VAR IN STRING QX",
+          "styleID": "65"
+        },
+        {
+          "name": "VAR IN STRING QR",
+          "styleID": "66"
+        },
+        {
+          "name": "FORMAT IDENTIFIER",
+          "styleID": "41"
+        },
+        {
+          "name": "FORMAT BODY",
+          "styleID": "42"
+        },
+        {
+          "name": "DATA SECTION",
+          "styleID": "21"
+        },
+        {
+          "name": "POD",
+          "styleID": "3"
+        },
+        {
+          "name": "POD VERBATIM",
+          "styleID": "31"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "1"
+        }
+      ]
+    },
+    {
+      "name": "php",
+      "desc": "PHP",
+      "ext": "",
+      "styles": [
+        {
+          "name": "QUESTION MARK",
+          "styleID": "18"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "118"
+        },
+        {
+          "name": "STRING",
+          "styleID": "119"
+        },
+        {
+          "name": "COMPLEX VARIABLE",
+          "styleID": "104"
+        },
+        {
+          "name": "STRING VARIABLE",
+          "styleID": "126"
+        },
+        {
+          "name": "SIMPLE STRING",
+          "styleID": "120"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "121",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "122"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "123"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "124"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "125"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "127"
+        },
+        {
+          "name": "PREDEFINED",
+          "styleID": "213",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "FUNCS AND METHODS 1",
+          "styleID": "214",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "FUNCS AND METHODS 2",
+          "styleID": "215",
+          "keywordClass": "substyle8"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "208",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "209",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "210",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "211",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "212",
+          "keywordClass": "substyle5"
+        }
+      ]
+    },
+    {
+      "name": "postscript",
+      "desc": "Postscript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "DSC COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "DSC VALUE",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "Name",
+          "styleID": "5"
+        },
+        {
+          "name": "INSTRUCTION",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "LITERAL",
+          "styleID": "7"
+        },
+        {
+          "name": "IMMEVAL",
+          "styleID": "8"
+        },
+        {
+          "name": "PAREN ARRAY",
+          "styleID": "9"
+        },
+        {
+          "name": "PAREN DICT",
+          "styleID": "10"
+        },
+        {
+          "name": "PAREN PROC",
+          "styleID": "11"
+        },
+        {
+          "name": "TEXT",
+          "styleID": "12"
+        },
+        {
+          "name": "HEX STRING",
+          "styleID": "13"
+        },
+        {
+          "name": "BASE85 STRING",
+          "styleID": "14"
+        },
+        {
+          "name": "BAD STRING CHAR",
+          "styleID": "15"
+        }
+      ]
+    },
+    {
+      "name": "powershell",
+      "desc": "PowerShell",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "2"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "5"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "8",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "CMDLET",
+          "styleID": "9",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "ALIAS",
+          "styleID": "10",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "11",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "USER KEYWORDS",
+          "styleID": "12",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "COMMENT STREAM",
+          "styleID": "13"
+        },
+        {
+          "name": "HERE STRING",
+          "styleID": "14"
+        },
+        {
+          "name": "HERE CHARACTER",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "16",
+          "keywordClass": "type4"
+        }
+      ]
+    },
+    {
+      "name": "props",
+      "desc": "Properties file",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "SECTION",
+          "styleID": "2"
+        },
+        {
+          "name": "ASSIGNMENT",
+          "styleID": "3"
+        },
+        {
+          "name": "DEFVAL",
+          "styleID": "4"
+        },
+        {
+          "name": "KEY",
+          "styleID": "5"
+        }
+      ]
+    },
+    {
+      "name": "purebasic",
+      "desc": "PureBasic",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "KEYWORD1",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "KEYWORD2",
+          "styleID": "10",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD3",
+          "styleID": "11",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "KEYWORD4",
+          "styleID": "12",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "CONSTANT",
+          "styleID": "13"
+        },
+        {
+          "name": "LABEL",
+          "styleID": "15"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "16"
+        },
+        {
+          "name": "HEXNUMBER",
+          "styleID": "17"
+        },
+        {
+          "name": "BINNUMBER",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "python",
+      "desc": "Python",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "4"
+        },
+        {
+          "name": "KEYWORDS",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TRIPLE",
+          "styleID": "6"
+        },
+        {
+          "name": "TRIPLE DOUBLE",
+          "styleID": "7"
+        },
+        {
+          "name": "CLASS NAME",
+          "styleID": "8"
+        },
+        {
+          "name": "DEF NAME",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "11"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "12"
+        },
+        {
+          "name": "BUILTINS",
+          "styleID": "14",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "DECORATOR",
+          "styleID": "15"
+        },
+        {
+          "name": "ATTRIBUTE",
+          "styleID": "20"
+        },
+        {
+          "name": "F STRING",
+          "styleID": "16"
+        },
+        {
+          "name": "F CHARACTER",
+          "styleID": "17"
+        },
+        {
+          "name": "F TRIPLE",
+          "styleID": "18"
+        },
+        {
+          "name": "F TRIPLEDOUBLE",
+          "styleID": "19"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "r",
+      "desc": "R",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "2",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "BASE WORD",
+          "styleID": "3",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "4",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING2",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "8"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "9"
+        },
+        {
+          "name": "INFIX",
+          "styleID": "10"
+        },
+        {
+          "name": "INFIXEOL",
+          "styleID": "11"
+        },
+        {
+          "name": "BACKTICKS",
+          "styleID": "12"
+        },
+        {
+          "name": "RAWSTRING",
+          "styleID": "13"
+        },
+        {
+          "name": "RAWSTRING2",
+          "styleID": "14"
+        },
+        {
+          "name": "ESCAPESEQUENCE",
+          "styleID": "15"
+        }
+      ]
+    },
+    {
+      "name": "raku",
+      "desc": "Raku",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT EMBED",
+          "styleID": "3"
+        },
+        {
+          "name": "POD",
+          "styleID": "4"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "5"
+        },
+        {
+          "name": "HEREDOC Q",
+          "styleID": "6"
+        },
+        {
+          "name": "HEREDOC QQ",
+          "styleID": "7"
+        },
+        {
+          "name": "STRING",
+          "styleID": "8"
+        },
+        {
+          "name": "STRING Q",
+          "styleID": "9"
+        },
+        {
+          "name": "STRING QQ",
+          "styleID": "10"
+        },
+        {
+          "name": "STRING Q_LANG",
+          "styleID": "11"
+        },
+        {
+          "name": "STRING VAR",
+          "styleID": "12"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX VAR",
+          "styleID": "14"
+        },
+        {
+          "name": "ADVERB",
+          "styleID": "15",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "16"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "17"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "18"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "19",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "20",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "21"
+        },
+        {
+          "name": "TYPEDEF",
+          "styleID": "22",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "MU",
+          "styleID": "23"
+        },
+        {
+          "name": "POSITIONAL",
+          "styleID": "24"
+        },
+        {
+          "name": "ASSOCIATIVE",
+          "styleID": "25"
+        },
+        {
+          "name": "CALLABLE",
+          "styleID": "26"
+        },
+        {
+          "name": "GRAMMAR",
+          "styleID": "27"
+        },
+        {
+          "name": "CLASS",
+          "styleID": "28"
+        }
+      ]
+    },
+    {
+      "name": "rc",
+      "desc": "Resource file",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "rebol",
+      "desc": "REBOL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "32"
+        },
+        {
+          "name": "ANY OTHER TEXT",
+          "styleID": "0"
+        },
+        {
+          "name": "LINE COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "BLOCK COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "PREFACE",
+          "styleID": "3"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "4"
+        },
+        {
+          "name": "CHARACTERS",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING WITH QUOTES",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING WITH BRACES",
+          "styleID": "7"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "8"
+        },
+        {
+          "name": "PAIR ( 800X600 )",
+          "styleID": "9"
+        },
+        {
+          "name": "TUPLE ( 127.0.0.1 )",
+          "styleID": "10"
+        },
+        {
+          "name": "BINARY ( 16#{1A803F59} )",
+          "styleID": "11"
+        },
+        {
+          "name": "MONEY",
+          "styleID": "12"
+        },
+        {
+          "name": "ISSUE { #123-CD-456 }",
+          "styleID": "13"
+        },
+        {
+          "name": "TAG { <TITLE HEIGHT=100> }",
+          "styleID": "14"
+        },
+        {
+          "name": "FILE { %/C/WINNT/SOME.DLL }",
+          "styleID": "15"
+        },
+        {
+          "name": "EMAIL { JOE@MAIL.DOM }",
+          "styleID": "16"
+        },
+        {
+          "name": "URL { FTP://THERE.DOM }",
+          "styleID": "17"
+        },
+        {
+          "name": "DATE { 17-FEB-2004 1/3/99 }",
+          "styleID": "18"
+        },
+        {
+          "name": "TIME { 12:30 11:22:59 01:59:59.123 }",
+          "styleID": "19"
+        },
+        {
+          "name": "IDENTIFIERS",
+          "styleID": "20"
+        },
+        {
+          "name": "KEYWORD (ALL)",
+          "styleID": "21",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORD (TEST FUNCTIONS)",
+          "styleID": "22",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD (DATATYPES)",
+          "styleID": "23",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "KEYWORD 4",
+          "styleID": "24",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "KEYWORD 5",
+          "styleID": "25",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "KEYWORD 6",
+          "styleID": "26",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "KEYWORD 7",
+          "styleID": "27",
+          "keywordClass": "type5"
+        }
+      ]
+    },
+    {
+      "name": "registry",
+      "desc": "Registry",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT STYLE",
+          "styleID": "32"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "VALUE NAME",
+          "styleID": "2"
+        },
+        {
+          "name": "STRING",
+          "styleID": "3"
+        },
+        {
+          "name": "HEX DIGIT",
+          "styleID": "4"
+        },
+        {
+          "name": "VALUE TYPE",
+          "styleID": "5"
+        },
+        {
+          "name": "ADDED KEY",
+          "styleID": "6"
+        },
+        {
+          "name": "REMOVED KEY",
+          "styleID": "7"
+        },
+        {
+          "name": "ESCAPED CHARACTERS IN STRINGS",
+          "styleID": "8"
+        },
+        {
+          "name": "GUID IN KEY PATH",
+          "styleID": "9"
+        },
+        {
+          "name": "GUID IN STRING",
+          "styleID": "10"
+        },
+        {
+          "name": "PARAMETER",
+          "styleID": "11"
+        },
+        {
+          "name": "OPERATORS",
+          "styleID": "12"
+        }
+      ]
+    },
+    {
+      "name": "ruby",
+      "desc": "Ruby",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "POD",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "INSTRUCTION",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "CLASS NAME",
+          "styleID": "8"
+        },
+        {
+          "name": "DEF NAME",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "11"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "12"
+        },
+        {
+          "name": "GLOBAL",
+          "styleID": "13"
+        },
+        {
+          "name": "SYMBOL",
+          "styleID": "14"
+        },
+        {
+          "name": "MODULE NAME",
+          "styleID": "15"
+        },
+        {
+          "name": "INSTANCE VAR",
+          "styleID": "16"
+        },
+        {
+          "name": "CLASS VAR",
+          "styleID": "17"
+        },
+        {
+          "name": "BACKTICKS",
+          "styleID": "18"
+        },
+        {
+          "name": "DATA SECTION",
+          "styleID": "19"
+        },
+        {
+          "name": "STRING Q",
+          "styleID": "24"
+        }
+      ]
+    },
+    {
+      "name": "rust",
+      "desc": "Rust",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "32"
+        },
+        {
+          "name": "WHITESPACE",
+          "styleID": "0"
+        },
+        {
+          "name": "BLOCK COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "LINE COMMENT",
+          "styleID": "2"
+        },
+        {
+          "name": "BLOCK DOC COMMENT",
+          "styleID": "3"
+        },
+        {
+          "name": "LINE DOC COMMENT",
+          "styleID": "4"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "KEYWORDS 1",
+          "styleID": "6",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORDS 2",
+          "styleID": "7",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORDS 3",
+          "styleID": "8",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "KEYWORDS 4",
+          "styleID": "9",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "KEYWORDS 5",
+          "styleID": "10",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "KEYWORDS 6",
+          "styleID": "11",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "KEYWORDS 7",
+          "styleID": "12",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "REGULAR STRING",
+          "styleID": "13"
+        },
+        {
+          "name": "RAW STRING",
+          "styleID": "14"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "15"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "16"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "17"
+        },
+        {
+          "name": "LIFETIME",
+          "styleID": "18"
+        },
+        {
+          "name": "MACRO",
+          "styleID": "19"
+        },
+        {
+          "name": "LEXICAL ERROR",
+          "styleID": "20"
+        },
+        {
+          "name": "BYTE STRING",
+          "styleID": "21"
+        },
+        {
+          "name": "RAW BYTE STRING",
+          "styleID": "22"
+        },
+        {
+          "name": "BYTE CHARACTER",
+          "styleID": "23"
+        },
+        {
+          "name": "C STRING",
+          "styleID": "24"
+        },
+        {
+          "name": "RAW C STRING",
+          "styleID": "25"
+        }
+      ]
+    },
+    {
+      "name": "sas",
+      "desc": "SAS",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "5"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING",
+          "styleID": "7"
+        },
+        {
+          "name": "MACRO",
+          "styleID": "11"
+        },
+        {
+          "name": "MACRO KEYWORD",
+          "styleID": "12",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "MACRO FUNCTION",
+          "styleID": "14",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "13",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "STATEMENT",
+          "styleID": "15",
+          "keywordClass": "type2"
+        }
+      ]
+    },
+    {
+      "name": "fcST",
+      "desc": "Structured Text",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "FUNCTION",
+          "styleID": "5",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "FUNCTION BLOCK",
+          "styleID": "6",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "7"
+        },
+        {
+          "name": "HEX NUMBER",
+          "styleID": "8"
+        },
+        {
+          "name": "PRAGMA",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "11"
+        },
+        {
+          "name": "STRING",
+          "styleID": "12"
+        },
+        {
+          "name": "DOUBLE-QUOTED STRING",
+          "styleID": "13"
+        },
+        {
+          "name": "STRING EOL",
+          "styleID": "14"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "15"
+        },
+        {
+          "name": "DATE AND TIME",
+          "styleID": "16"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "17",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "PRAGMA KEYWORD",
+          "styleID": "18",
+          "keywordClass": "type4"
+        }
+      ]
+    },
+    {
+      "name": "scheme",
+      "desc": "Scheme",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "FUNCTION WORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "FUNCTION WORD2",
+          "styleID": "4",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "SYMBOL",
+          "styleID": "5"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "9"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "SPECIAL",
+          "styleID": "11"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "12"
+        }
+      ]
+    },
+    {
+      "name": "smalltalk",
+      "desc": "Smalltalk",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "STRING",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "3"
+        },
+        {
+          "name": "SYMBOL",
+          "styleID": "4"
+        },
+        {
+          "name": "BINARY",
+          "styleID": "5"
+        },
+        {
+          "name": "BOOL",
+          "styleID": "6"
+        },
+        {
+          "name": "SELF",
+          "styleID": "7"
+        },
+        {
+          "name": "SUPER",
+          "styleID": "8"
+        },
+        {
+          "name": "NIL",
+          "styleID": "9"
+        },
+        {
+          "name": "GLOBAL",
+          "styleID": "10"
+        },
+        {
+          "name": "RETURN",
+          "styleID": "11"
+        },
+        {
+          "name": "SPECIAL",
+          "styleID": "12"
+        },
+        {
+          "name": "KWS END",
+          "styleID": "13"
+        },
+        {
+          "name": "ASSIGN",
+          "styleID": "14"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "15"
+        },
+        {
+          "name": "SPECIAL SELECTOR",
+          "styleID": "16"
+        }
+      ]
+    },
+    {
+      "name": "spice",
+      "desc": "SPICE",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIERS",
+          "styleID": "1"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "2",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORD2",
+          "styleID": "3",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD3",
+          "styleID": "4",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "OPERATORS (DELIMITERS)",
+          "styleID": "6"
+        },
+        {
+          "name": "VALUE",
+          "styleID": "7"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "8"
+        }
+      ]
+    },
+    {
+      "name": "sql",
+      "desc": "SQL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "KEYWORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "USER1",
+          "styleID": "16",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "KEYWORD2",
+          "styleID": "19",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING2",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "Q OPERATOR",
+          "styleID": "24"
+        }
+      ]
+    },
+    {
+      "name": "srec",
+      "desc": "S-Record",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "RECSTART",
+          "styleID": "1"
+        },
+        {
+          "name": "RECTYPE",
+          "styleID": "2"
+        },
+        {
+          "name": "RECTYPE_UNKNOWN",
+          "styleID": "3"
+        },
+        {
+          "name": "BYTECOUNT",
+          "styleID": "4"
+        },
+        {
+          "name": "BYTECOUNT_WRONG",
+          "styleID": "5"
+        },
+        {
+          "name": "NOADDRESS",
+          "styleID": "6"
+        },
+        {
+          "name": "DATAADDRESS",
+          "styleID": "7"
+        },
+        {
+          "name": "RECCOUNT",
+          "styleID": "8"
+        },
+        {
+          "name": "STARTADDRESS",
+          "styleID": "9"
+        },
+        {
+          "name": "ADDRESSFIELD_UNKNOWN",
+          "styleID": "10"
+        },
+        {
+          "name": "DATA_ODD",
+          "styleID": "12"
+        },
+        {
+          "name": "DATA_EVEN",
+          "styleID": "13"
+        },
+        {
+          "name": "DATA_UNKNOWN",
+          "styleID": "14"
+        },
+        {
+          "name": "DATA_EMPTY",
+          "styleID": "15"
+        },
+        {
+          "name": "CHECKSUM",
+          "styleID": "16"
+        },
+        {
+          "name": "CHECKSUM_WRONG",
+          "styleID": "17"
+        },
+        {
+          "name": "GARBAGE",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "swift",
+      "desc": "Swift",
+      "ext": "",
+      "styles": [
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROCESSOR COMMENT DOC",
+          "styleID": "24"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "tcl",
+      "desc": "TCL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "MODIFIER",
+          "styleID": "10"
+        },
+        {
+          "name": "EXPAND",
+          "styleID": "11",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "TCL KEYWORD",
+          "styleID": "12",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "iTCL KEYWORD",
+          "styleID": "13",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "TK KEYWORD",
+          "styleID": "14",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "TK COMMAND",
+          "styleID": "15",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "SUB BRACE",
+          "styleID": "9"
+        },
+        {
+          "name": "SUBSTITUTION",
+          "styleID": "8"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "7"
+        },
+        {
+          "name": "WORD IN QUOTE",
+          "styleID": "4"
+        },
+        {
+          "name": "IN QUOTE",
+          "styleID": "5"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT BOX",
+          "styleID": "20"
+        },
+        {
+          "name": "BLOCK COMMENT",
+          "styleID": "21"
+        },
+        {
+          "name": "USER1",
+          "styleID": "16",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "USER2",
+          "styleID": "17",
+          "keywordClass": "type5"
+        },
+        {
+          "name": "USER3",
+          "styleID": "18",
+          "keywordClass": "type6"
+        },
+        {
+          "name": "USER4",
+          "styleID": "19",
+          "keywordClass": "type7"
+        }
+      ]
+    },
+    {
+      "name": "tehex",
+      "desc": "Tektronix extended HEX",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "RECSTART",
+          "styleID": "1"
+        },
+        {
+          "name": "RECTYPE",
+          "styleID": "2"
+        },
+        {
+          "name": "RECTYPE_UNKNOWN",
+          "styleID": "3"
+        },
+        {
+          "name": "BYTECOUNT",
+          "styleID": "4"
+        },
+        {
+          "name": "BYTECOUNT_WRONG",
+          "styleID": "5"
+        },
+        {
+          "name": "DATAADDRESS",
+          "styleID": "7"
+        },
+        {
+          "name": "STARTADDRESS",
+          "styleID": "9"
+        },
+        {
+          "name": "ADDRESSFIELD_UNKNOWN",
+          "styleID": "10"
+        },
+        {
+          "name": "DATA_ODD",
+          "styleID": "12"
+        },
+        {
+          "name": "DATA_EVEN",
+          "styleID": "13"
+        },
+        {
+          "name": "CHECKSUM",
+          "styleID": "16"
+        },
+        {
+          "name": "CHECKSUM_WRONG",
+          "styleID": "17"
+        },
+        {
+          "name": "GARBAGE",
+          "styleID": "18"
+        }
+      ]
+    },
+    {
+      "name": "tex",
+      "desc": "TeX",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "SPECIAL",
+          "styleID": "1"
+        },
+        {
+          "name": "GROUP",
+          "styleID": "2"
+        },
+        {
+          "name": "SYMBOL",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMAND",
+          "styleID": "4"
+        },
+        {
+          "name": "TEXT",
+          "styleID": "5"
+        }
+      ]
+    },
+    {
+      "name": "toml",
+      "desc": "TOML",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "2"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "TABLE",
+          "styleID": "5"
+        },
+        {
+          "name": "KEY",
+          "styleID": "6"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "8"
+        },
+        {
+          "name": "STRING SQ",
+          "styleID": "9"
+        },
+        {
+          "name": "STRING DQ",
+          "styleID": "10"
+        },
+        {
+          "name": "TRIPLE STRING SQ",
+          "styleID": "11"
+        },
+        {
+          "name": "TRIPLE STRING DQ",
+          "styleID": "12"
+        },
+        {
+          "name": "ESCAPE CHAR",
+          "styleID": "13"
+        },
+        {
+          "name": "DATETIME",
+          "styleID": "14"
+        }
+      ]
+    },
+    {
+      "name": "txt2tags",
+      "desc": "txt2tags",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "SPECIAL",
+          "styleID": "1"
+        },
+        {
+          "name": "STRONG",
+          "styleID": "2"
+        },
+        {
+          "name": "STRONG 2 (NOT USED)",
+          "styleID": "3"
+        },
+        {
+          "name": "EM1 (ITALIC)",
+          "styleID": "4"
+        },
+        {
+          "name": "EM2 (UNDERLINE)",
+          "styleID": "5"
+        },
+        {
+          "name": "H1",
+          "styleID": "6"
+        },
+        {
+          "name": "H2",
+          "styleID": "7"
+        },
+        {
+          "name": "H3",
+          "styleID": "8"
+        },
+        {
+          "name": "H4",
+          "styleID": "9"
+        },
+        {
+          "name": "H5",
+          "styleID": "10"
+        },
+        {
+          "name": "H6",
+          "styleID": "11"
+        },
+        {
+          "name": "PRECHAR (NOT USED)",
+          "styleID": "12"
+        },
+        {
+          "name": "ULIST",
+          "styleID": "13"
+        },
+        {
+          "name": "OLIST",
+          "styleID": "14"
+        },
+        {
+          "name": "BLOCKQUOTE",
+          "styleID": "15"
+        },
+        {
+          "name": "STRIKEOUT",
+          "styleID": "16"
+        },
+        {
+          "name": "HRULE",
+          "styleID": "17"
+        },
+        {
+          "name": "LINK",
+          "styleID": "18"
+        },
+        {
+          "name": "CODE",
+          "styleID": "19"
+        },
+        {
+          "name": "CODE2",
+          "styleID": "20"
+        },
+        {
+          "name": "CODEBLOCK",
+          "styleID": "21"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "22"
+        },
+        {
+          "name": "OPTION",
+          "styleID": "23"
+        },
+        {
+          "name": "PREPROC",
+          "styleID": "24"
+        },
+        {
+          "name": "POSTPROC",
+          "styleID": "25"
+        }
+      ]
+    },
+    {
+      "name": "typescript",
+      "desc": "TypeScript",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "TYPE WORD",
+          "styleID": "16",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "WINDOW INSTRUCTION",
+          "styleID": "19"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "STRING RAW",
+          "styleID": "20"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "VERBATIM",
+          "styleID": "13"
+        },
+        {
+          "name": "REGEX",
+          "styleID": "14"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT DOC",
+          "styleID": "3"
+        },
+        {
+          "name": "COMMENT LINE DOC",
+          "styleID": "15"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD",
+          "styleID": "17"
+        },
+        {
+          "name": "COMMENT DOC KEYWORD ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "USER KEYWORDS 1",
+          "styleID": "128",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER KEYWORDS 2",
+          "styleID": "129",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER KEYWORDS 3",
+          "styleID": "130",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER KEYWORDS 4",
+          "styleID": "131",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER KEYWORDS 5",
+          "styleID": "132",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER KEYWORDS 6",
+          "styleID": "133",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER KEYWORDS 7",
+          "styleID": "134",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER KEYWORDS 8",
+          "styleID": "135",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "vb",
+      "desc": "VB / VBS",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "7"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "2"
+        },
+        {
+          "name": "WORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "5"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "6"
+        },
+        {
+          "name": "DATE",
+          "styleID": "8"
+        }
+      ]
+    },
+    {
+      "name": "verilog",
+      "desc": "Verilog",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "11"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "5",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "KEYWORD",
+          "styleID": "7",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "10"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "PREPROCESSOR",
+          "styleID": "9"
+        },
+        {
+          "name": "STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT LINE BANG",
+          "styleID": "3"
+        },
+        {
+          "name": "USER",
+          "styleID": "19"
+        }
+      ]
+    },
+    {
+      "name": "vhdl",
+      "desc": "VHDL",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "COMMENT LINE BANG",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "15"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "3"
+        },
+        {
+          "name": "STRING",
+          "styleID": "4"
+        },
+        {
+          "name": "STRING EOL",
+          "styleID": "7"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "5"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "6"
+        },
+        {
+          "name": "INSTRUCTION",
+          "styleID": "8",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "STD OPERATOR",
+          "styleID": "9",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "ATTRIBUTE",
+          "styleID": "10",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "STD FUNCTION",
+          "styleID": "11",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "STD PACKAGE",
+          "styleID": "12",
+          "keywordClass": "type3"
+        },
+        {
+          "name": "STD TYPE",
+          "styleID": "13",
+          "keywordClass": "type4"
+        },
+        {
+          "name": "USER DEFINE",
+          "styleID": "14",
+          "keywordClass": "type5"
+        }
+      ]
+    },
+    {
+      "name": "visualprolog",
+      "desc": "Visual Prolog",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "MAJOR",
+          "styleID": "1",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "MINOR",
+          "styleID": "2",
+          "keywordClass": "instre2"
+        },
+        {
+          "name": "DIRECTIVE",
+          "styleID": "3",
+          "keywordClass": "type1"
+        },
+        {
+          "name": "COMMENT BLOCK",
+          "styleID": "4"
+        },
+        {
+          "name": "COMMENT LINE",
+          "styleID": "5"
+        },
+        {
+          "name": "COMMENT KEY",
+          "styleID": "6",
+          "keywordClass": "type2"
+        },
+        {
+          "name": "COMMENT KEY ERROR",
+          "styleID": "7"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "8"
+        },
+        {
+          "name": "VARIABLE",
+          "styleID": "9"
+        },
+        {
+          "name": "ANONYMOUS",
+          "styleID": "10"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "11"
+        },
+        {
+          "name": "OPERATOR",
+          "styleID": "12"
+        },
+        {
+          "name": "CHARACTER",
+          "styleID": "13"
+        },
+        {
+          "name": "CHARACTER TOO MANY",
+          "styleID": "14"
+        },
+        {
+          "name": "CHARACTER ESCAPE ERROR",
+          "styleID": "15"
+        },
+        {
+          "name": "STRING",
+          "styleID": "16"
+        },
+        {
+          "name": "STRING ESCAPE",
+          "styleID": "17"
+        },
+        {
+          "name": "STRING ESCAPE ERROR",
+          "styleID": "18"
+        },
+        {
+          "name": "STRING EOL OPEN",
+          "styleID": "19"
+        },
+        {
+          "name": "STRING VERBATIM",
+          "styleID": "20"
+        },
+        {
+          "name": "STRING VERBATIM SPECIAL",
+          "styleID": "21"
+        },
+        {
+          "name": "STRING VERBATIM EOL",
+          "styleID": "22"
+        }
+      ]
+    },
+    {
+      "name": "xml",
+      "desc": "XML",
+      "ext": "",
+      "styles": [
+        {
+          "name": "XML START",
+          "styleID": "12"
+        },
+        {
+          "name": "XML END",
+          "styleID": "13"
+        },
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "9"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "5"
+        },
+        {
+          "name": "DOUBLE STRING",
+          "styleID": "6"
+        },
+        {
+          "name": "SINGLE STRING",
+          "styleID": "7"
+        },
+        {
+          "name": "TAG",
+          "styleID": "1"
+        },
+        {
+          "name": "TAG END",
+          "styleID": "11"
+        },
+        {
+          "name": "TAG UNKNOWN",
+          "styleID": "2"
+        },
+        {
+          "name": "ATTRIBUTE",
+          "styleID": "3"
+        },
+        {
+          "name": "ATTRIBUTE UNKNOWN",
+          "styleID": "4"
+        },
+        {
+          "name": "SGML DEFAULT",
+          "styleID": "21"
+        },
+        {
+          "name": "SGML COMMAND",
+          "styleID": "22",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "SGML 1ST PARAM",
+          "styleID": "23"
+        },
+        {
+          "name": "SGML DOUBLESTRING",
+          "styleID": "24"
+        },
+        {
+          "name": "SGML SIMPLESTRING",
+          "styleID": "25"
+        },
+        {
+          "name": "SGML BLOCK DEFAULT",
+          "styleID": "31"
+        },
+        {
+          "name": "CDATA",
+          "styleID": "17"
+        },
+        {
+          "name": "ENTITY",
+          "styleID": "10"
+        },
+        {
+          "name": "USER ATTRIBUTES 1",
+          "styleID": "192",
+          "keywordClass": "substyle1"
+        },
+        {
+          "name": "USER ATTRIBUTES 2",
+          "styleID": "193",
+          "keywordClass": "substyle2"
+        },
+        {
+          "name": "USER ATTRIBUTES 3",
+          "styleID": "194",
+          "keywordClass": "substyle3"
+        },
+        {
+          "name": "USER ATTRIBUTES 4",
+          "styleID": "195",
+          "keywordClass": "substyle4"
+        },
+        {
+          "name": "USER ATTRIBUTES 5",
+          "styleID": "196",
+          "keywordClass": "substyle5"
+        },
+        {
+          "name": "USER ATTRIBUTES 6",
+          "styleID": "197",
+          "keywordClass": "substyle6"
+        },
+        {
+          "name": "USER ATTRIBUTES 7",
+          "styleID": "198",
+          "keywordClass": "substyle7"
+        },
+        {
+          "name": "USER ATTRIBUTES 8",
+          "styleID": "199",
+          "keywordClass": "substyle8"
+        }
+      ]
+    },
+    {
+      "name": "yaml",
+      "desc": "YAML",
+      "ext": "",
+      "styles": [
+        {
+          "name": "DEFAULT",
+          "styleID": "0"
+        },
+        {
+          "name": "IDENTIFIER",
+          "styleID": "2"
+        },
+        {
+          "name": "COMMENT",
+          "styleID": "1"
+        },
+        {
+          "name": "INSTRUCTION WORD",
+          "styleID": "3",
+          "keywordClass": "instre1"
+        },
+        {
+          "name": "NUMBER",
+          "styleID": "4"
+        },
+        {
+          "name": "REFERENCE",
+          "styleID": "5"
+        },
+        {
+          "name": "DOCUMENT",
+          "styleID": "6"
+        },
+        {
+          "name": "TEXT",
+          "styleID": "7"
+        },
+        {
+          "name": "ERROR",
+          "styleID": "8"
+        }
+      ]
+    },
+    {
+      "name": "searchResult",
+      "desc": "Search result",
+      "ext": "",
+      "styles": [
+        {
+          "name": "Search Header",
+          "styleID": "1"
+        },
+        {
+          "name": "File Header",
+          "styleID": "2"
+        },
+        {
+          "name": "Line Number",
+          "styleID": "3"
+        },
+        {
+          "name": "Hit Word",
+          "styleID": "4"
+        },
+        {
+          "name": "Current line background colour",
+          "styleID": "6"
+        }
+      ]
+    }
+  ],
+  "globals": [
+    {
+      "name": "Default Style",
+      "styleID": "32",
+      "attributes": [
+        "fgColor",
+        "bgColor",
+        "fontName",
+        "fontStyle",
+        "fontSize"
+      ]
+    },
+    {
+      "name": "Indent guideline style",
+      "styleID": "37",
+      "attributes": [
+        "fgColor",
+        "bgColor",
+        "fontName",
+        "fontStyle",
+        "fontSize"
+      ]
+    },
+    {
+      "name": "Brace highlight style",
+      "styleID": "34",
+      "attributes": [
+        "fgColor",
+        "bgColor",
+        "fontName",
+        "fontStyle",
+        "fontSize"
+      ]
+    },
+    {
+      "name": "Bad brace colour",
+      "styleID": "35",
+      "attributes": [
+        "fgColor",
+        "bgColor",
+        "fontName",
+        "fontStyle",
+        "fontSize"
+      ]
+    },
+    {
+      "name": "Current line background colour",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Selected text colour",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Multi-selected text color",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Caret colour",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Multi-edit carets color",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Edge colour",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Line number margin",
+      "styleID": "33",
+      "attributes": [
+        "fgColor",
+        "bgColor",
+        "fontName",
+        "fontStyle",
+        "fontSize"
+      ]
+    },
+    {
+      "name": "Bookmark margin",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Change History margin",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Change History modified",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Change History revert modified",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Change History revert origin",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Change History saved",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Fold",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Fold active",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Fold margin",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "White space symbol",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Smart Highlighting",
+      "styleID": "29",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Find Mark Style",
+      "styleID": "31",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Find status: Not found",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Find status: Message",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Find status: Search end reached",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Mark Style 1",
+      "styleID": "25",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Mark Style 2",
+      "styleID": "24",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Mark Style 3",
+      "styleID": "23",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Mark Style 4",
+      "styleID": "22",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Mark Style 5",
+      "styleID": "21",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Find matches highlight all",
+      "styleID": "28",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tags match highlighting",
+      "styleID": "27",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tags attribute",
+      "styleID": "26",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Active tab focused indicator",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Active tab unfocused indicator",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Active tab text",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Inactive tabs",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color 1",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color 2",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color 3",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color 4",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color 5",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color dark mode 1",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color dark mode 2",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color dark mode 3",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color dark mode 4",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "Tab color dark mode 5",
+      "styleID": "0",
+      "attributes": [
+        "bgColor"
+      ]
+    },
+    {
+      "name": "URL hovered",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Document map",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor"
+      ]
+    },
+    {
+      "name": "EOL custom color",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Non-printing characters custom color",
+      "styleID": "0",
+      "attributes": [
+        "fgColor"
+      ]
+    },
+    {
+      "name": "Global override",
+      "styleID": "0",
+      "attributes": [
+        "fgColor",
+        "bgColor",
+        "fontName",
+        "fontStyle",
+        "fontSize"
+      ]
+    }
+  ]
+}

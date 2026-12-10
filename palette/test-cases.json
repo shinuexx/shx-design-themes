@@ -1,0 +1,280 @@
+{
+  "comment": "Palettes every evaluator must accept or reject alike: the Visual Studio (Python), VS Code (Node) and JetBrains (Kotlin) tests all read this file. A case starts from \"base\", sets the keys of \"set\" and removes those of \"remove\"; \"ansi\" is the number of terminal colours a valid palette resolves to.",
+  "base": {
+    "tokens": {
+      "bg": "#000000",
+      "text": "#FFFFFF"
+    },
+    "derived": {},
+    "syntax": {},
+    "contrast": {
+      "text": 4.5,
+      "deemphasised": 3.0
+    }
+  },
+  "cases": [
+    {
+      "name": "ansi absent",
+      "set": {},
+      "remove": [
+        "ansi"
+      ],
+      "valid": true,
+      "ansi": 0
+    },
+    {
+      "name": "ansi complete",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": "text",
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text"
+        }
+      },
+      "valid": true,
+      "ansi": 16
+    },
+    {
+      "name": "ansi colours are expressions",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": {
+            "alpha": [
+              "text",
+              0.5
+            ]
+          },
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text"
+        }
+      },
+      "valid": true,
+      "ansi": 16
+    },
+    {
+      "name": "ansi empty",
+      "set": {
+        "ansi": {}
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi null",
+      "set": {
+        "ansi": null
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi list",
+      "set": {
+        "ansi": []
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi string",
+      "set": {
+        "ansi": "text"
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi incomplete",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": "text",
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi extra colour",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": "text",
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text",
+          "orange": "text"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi wrong order",
+      "set": {
+        "ansi": {
+          "brightWhite": "text",
+          "brightCyan": "text",
+          "brightMagenta": "text",
+          "brightBlue": "text",
+          "brightYellow": "text",
+          "brightGreen": "text",
+          "brightRed": "text",
+          "brightBlack": "text",
+          "white": "text",
+          "cyan": "text",
+          "magenta": "text",
+          "blue": "text",
+          "yellow": "text",
+          "green": "text",
+          "red": "text",
+          "black": "text"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi unknown name",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": "text",
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "purple": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi colour is a list",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": [
+            "bg",
+            "text"
+          ],
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi colour is null",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": null,
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "ansi colour unknown",
+      "set": {
+        "ansi": {
+          "black": "text",
+          "red": "nope",
+          "green": "text",
+          "yellow": "text",
+          "blue": "text",
+          "magenta": "text",
+          "cyan": "text",
+          "white": "text",
+          "brightBlack": "text",
+          "brightRed": "text",
+          "brightGreen": "text",
+          "brightYellow": "text",
+          "brightBlue": "text",
+          "brightMagenta": "text",
+          "brightCyan": "text",
+          "brightWhite": "text"
+        }
+      },
+      "valid": false
+    }
+  ]
+}

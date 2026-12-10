@@ -220,7 +220,8 @@ def main() -> int:
     if ICON.exists():
         payload[f"Resources/{ICON.name}"] = ICON.read_bytes()
     if LICENSE:
-        payload["LICENSE.txt"] = LICENSE.read_bytes()
+        # LF like SOURCE_HASH reads it, so a checkout with core.autocrlf packages the same bytes.
+        payload["LICENSE.txt"] = buildinfo.lf(LICENSE.read_bytes())
     stamp = (2026, 1, 1, 0, 0, 0)
     if info.commit_time:
         stamp = tuple(int(x) for x in info.commit_time[:19].replace("T", "-").replace(":", "-").split("-"))

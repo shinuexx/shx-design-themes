@@ -1,0 +1,26 @@
+{
+  "source": {
+    "url": "https://www.sublimetext.com/docs/color_schemes.html",
+    "retrieved": "2026-12-10",
+    "note": "Sublime Text is closed source: copied by hand from the documentation."
+  },
+  "top": ["name", "author", "variables", "globals", "rules"],
+  "globals": [
+    "background", "foreground", "invisibles", "caret", "block_caret", "block_caret_border", "block_caret_underline",
+    "block_caret_corner_style", "block_caret_corner_radius", "line_highlight",
+    "misspelling", "fold_marker", "minimap_border", "accent",
+    "popup_css", "phantom_css", "sheet_css",
+    "gutter", "gutter_foreground", "gutter_foreground_highlight",
+    "line_diff_width", "line_diff_added", "line_diff_modified", "line_diff_deleted",
+    "selection", "selection_foreground", "selection_border", "selection_border_width", "inactive_selection",
+    "inactive_selection_border", "inactive_selection_foreground", "selection_corner_style", "selection_corner_radius",
+    "highlight", "find_highlight", "find_highlight_foreground", "scroll_highlight", "scroll_selected_highlight",
+    "rulers",
+    "guide", "active_guide", "stack_guide",
+    "brackets_options", "brackets_foreground", "bracket_contents_options", "bracket_contents_foreground",
+    "tags_options", "tags_foreground",
+    "shadow", "shadow_width"
+  ],
+  "rule": ["name", "scope", "foreground", "background", "foreground_adjust", "selection_foreground", "font_style"],
+  "font_style": ["bold", "italic", "glow", "underline", "stippled_underline", "squiggly_underline"]
+}
