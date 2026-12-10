@@ -55,7 +55,7 @@ Java 21 (the foojay plugin downloads it if missing). The Gradle wrapper (9.8.1),
 `generateTheme` (`buildSrc/src/main/kotlin/pl/shinuexx/gradle/theme/`) evaluates the shared palette and fails the build unless:
 
 - the palette evaluates exactly as in the other builds (`../palette/shx.resolved.json`),
-- every UI key and editor scheme key is one the IDE knows (`data/known-keys.json`: the platform's theme metadata and every key of the bundled Darcula, Dark, Islands Dark 2025.3 to 2026.3 and High Contrast themes and schemes, plus language keys of plugins outside intellij-community),
+- every UI key and editor scheme key is one the IDE knows (`data/known-keys.json`: the platform's theme metadata and every key of the bundled Darcula, Dark, Islands Dark (2025.3, 2026.1, 2026.2 and the current development version) and High Contrast themes and schemes, plus language keys of plugins outside intellij-community),
 - contrast holds: text and syntax at least 4.5:1 (WCAG AA) against what they are drawn on, comments, line numbers and other de-emphasised text deliberately only 3:1, below AA; islands at least 1.2:1 against the main window.
 
 It writes `themes/ShX.theme.json` and `themes/ShX.xml` into the plugin and `build/preview.html`, a mock-up of the IDE painted with the generated values (the same C++ sample as the other previews).

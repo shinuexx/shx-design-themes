@@ -53,7 +53,7 @@ Java 21 (plugin foojay pobierze ją, jeśli jej brak). Resztę robią wrapper Gr
 `generateTheme` (`buildSrc/src/main/kotlin/pl/shinuexx/gradle/theme/`) liczy wspólną paletę i przerywa build, jeśli:
 
 - paleta wychodzi inaczej niż w pozostałych buildach (`../palette/shx.resolved.json`),
-- któryś klucz UI albo schematu edytora jest nieznany IDE (`data/known-keys.json`: metadane motywów platformy i wszystkie klucze wbudowanych motywów i schematów Darcula, Dark, Islands Dark od 2025.3 do 2026.3 i High Contrast, plus klucze języków z pluginów spoza intellij-community),
+- któryś klucz UI albo schematu edytora jest nieznany IDE (`data/known-keys.json`: metadane motywów platformy i wszystkie klucze wbudowanych motywów i schematów Darcula, Dark, Islands Dark (2025.3, 2026.1, 2026.2 i bieżąca wersja rozwojowa) i High Contrast, plus klucze języków z pluginów spoza intellij-community),
 - brakuje kontrastu: tekst i składnia co najmniej 4,5:1 (WCAG AA) względem tła, na którym są rysowane, komentarze, numery linii i inny przygaszony tekst celowo tylko 3:1, czyli poniżej AA; wyspy co najmniej 1,2:1 względem okna głównego.
 
 Zapisuje `themes/ShX.theme.json` i `themes/ShX.xml` do pluginu oraz `build/preview.html`, makietę IDE pomalowaną wygenerowanymi wartościami (ten sam przykład C++ co w pozostałych podglądach).
