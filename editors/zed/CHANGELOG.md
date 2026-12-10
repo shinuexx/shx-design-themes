@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **ShX** dark theme as a Zed extension (theme schema v0.2.0), generated from the shared palette `palette/shx.json`

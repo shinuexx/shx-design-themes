@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **ShX** dark Islands theme for IntelliJ-based IDEs 2025.3+, built on Islands Dark: terminal-black editor,
@@ -12,11 +16,8 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 - **ShX** editor colour scheme with the syntax roles of the Visual Studio and VS Code themes (operators in teal,
   local and global variables in peach and orange), language colours for C/C++, Kotlin, Java, Python, JavaScript,
   TypeScript, Rust, Go, markup, CSS, JSON, YAML and Markdown, and ANSI console colours from the DS accents.
-- Generated from the shared palette `palette/shx.json` with checks for palette parity, known UI and scheme keys
-  and contrast; HTML preview with the same C++ sample as the other themes.
-- Plugin versions `X.Y.Z`, `X.Y.Z-rc.K` and `X.Y.Z-SNAPSHOT.<commit count>`, ordered snapshot < rc < release by the
-  IDE; BuildInfo from `shx.build-info`, whose `summary()` the plugin logs at startup.
-- GitHub Actions: `jetbrains.yml` tests, builds and verifies the plugin on IntelliJ IDEA 2025.3 and 2026.3;
-  `themes.yml` builds all themes and publishes releases for `vX.Y.Z` and `jetbrains-vX.Y.Z` tags.
-- Gradle wrapper pinned to the official SHA-256 of Gradle 9.8.1 and part of `SOURCE_HASH`; a manual check list
-  for releases in the README.
+- Colours from the shared palette `palette/shx.json`, with checks for palette parity, known UI and scheme keys and
+  contrast; HTML preview with the same C++ sample as the other themes.
+- `ShX-Theme-JetBrains-<version>.zip`, verified with the JetBrains Plugin Verifier on IntelliJ IDEA 2025.3 and
+  2026.3. Plugin versions `X.Y.Z`, `X.Y.Z-rc.K` and `X.Y.Z-SNAPSHOT.<commit count>`, ordered snapshot < rc < release
+  by the IDE; the plugin logs its BuildInfo `summary()` at startup.

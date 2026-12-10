@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **shx** colour scheme for Vim 8.2+ (`colors/shx.vim`) and Neovim 0.9+ (`colors/shx.lua`), generated from one table

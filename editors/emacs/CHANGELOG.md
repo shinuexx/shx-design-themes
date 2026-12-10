@@ -5,6 +5,10 @@ versions: [SemVer](https://semver.org/). Before a release, move the `Unreleased`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+
+First release.
+
 ### Added
 
 - **shx** theme for Emacs 27.1+ (`shx-theme.el`, installable with `package-install-file`), generated from the shared
