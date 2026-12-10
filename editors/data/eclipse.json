@@ -1,0 +1,279 @@
+{
+  "source": {
+    "repo": "https://github.com/eclipse-color-theme/eclipse-color-theme",
+    "commit": "963afa3fd4d23eb042127b1d47702d0b671c2ecb",
+    "date": "2016-09-16",
+    "paths": [
+      "com.github.eclipsecolortheme/mappings/org.eclipse.ui.editors.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.jdt.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.cdt.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.debug.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.ant.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.pde.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.wst.xml.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.wst.html.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.wst.css.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.eclipse.wst.dtd.ui.xml",
+      "com.github.eclipsecolortheme/mappings/org.python.pydev.xml"
+    ]
+  },
+  "plugins": {
+    "org.eclipse.ui.editors": {
+      "mappings": {
+        "AbstractTextEditor.Color.Foreground": "foreground",
+        "AbstractTextEditor.Color.Background": "background",
+        "AbstractTextEditor.Color.SelectionForeground": "selectionForeground",
+        "AbstractTextEditor.Color.SelectionBackground": "selectionBackground",
+        "currentLineColor": "currentLine",
+        "lineNumberColor": "lineNumber",
+        "filteredSearchResultIndicationColor": "filteredSearchResultIndication",
+        "occurrenceIndicationColor": "occurrenceIndication",
+        "javaScriptOccurrenceIndicationColor": "occurrenceIndication",
+        "deletionIndicationColor": "deletionIndication",
+        "AbstractTextEditor.Color.FindScope": "findScope",
+        "printMarginColor": "lineNumber",
+        "writeOccurrenceIndicationColor": "writeOccurrenceIndication",
+        "searchResultIndicationColor": "searchResultIndication",
+        "PHPWriteOccurrenceIndicationColor": "writeOccurrenceIndication",
+        "PHPReadOccurrenceIndicationColor": "occurrenceIndication",
+        "currentIPColor": "debugCurrentInstructionPointer",
+        "secondaryIPColor": "debugSecondaryInstructionPointer",
+        "pydevOccurrenceIndicationColor": "occurrenceIndication",
+        "matchingTagIndicationColor": "occurrenceIndication",
+        "asOccurencesIndicationColor": "occurrenceIndication",
+        "occurrenceAnnotation.color": "occurenceIndication",
+        "org.eclipse.cdt.ui.occurrenceIndicationColor": "occurrenceIndication"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.jdt.ui": {
+      "mappings": {
+        "java_default": "foreground",
+        "java_single_line_comment": "singleLineComment",
+        "java_multi_line_comment": "multiLineComment",
+        "java_comment_task_tag": "commentTaskTag",
+        "sourceHoverBackgroundColor": "sourceHoverBackground",
+        "java_string": "string",
+        "java_bracket": "bracket",
+        "java_operator": "operator",
+        "java_keyword_return": "keyword",
+        "java_keyword": "keyword",
+        "java_doc_default": "javadoc",
+        "java_doc_link": "javadocLink",
+        "java_doc_keyword": "javadocKeyword",
+        "java_doc_tag": "javadocTag",
+        "pf_coloring_comment": "singleLineComment",
+        "pf_coloring_key": "foreground",
+        "pf_coloring_assignment": "foreground",
+        "pf_coloring_value": "string",
+        "pf_coloring_argument": "keyword"
+      },
+      "semantic": {
+        "semanticHighlighting.number": "number",
+        "semanticHighlighting.class": "class",
+        "semanticHighlighting.interface": "interface",
+        "semanticHighlighting.enum": "enum",
+        "semanticHighlighting.method": "method",
+        "semanticHighlighting.methodDeclarationName": "methodDeclaration",
+        "semanticHighlighting.staticMethodInvocation": "staticMethod",
+        "semanticHighlighting.annotation": "annotation",
+        "semanticHighlighting.localVariable": "localVariable",
+        "semanticHighlighting.inheritedMethodInvocation": "inheritedMethod",
+        "semanticHighlighting.abstractMethodInvocation": "abstractMethod",
+        "semanticHighlighting.localVariableDeclaration": "localVariableDeclaration",
+        "semanticHighlighting.typeArgument": "typeArgument",
+        "semanticHighlighting.typeParameter": "typeParameter",
+        "semanticHighlighting.parameterVariable": "parameterVariable",
+        "semanticHighlighting.field": "field",
+        "semanticHighlighting.staticField": "staticField",
+        "semanticHighlighting.staticFinalField": "staticFinalField",
+        "semanticHighlighting.deprecatedMember": "deprecatedMember"
+      }
+    },
+    "org.eclipse.cdt.ui": {
+      "mappings": {
+        "c_default": "foreground",
+        "c_braces": "bracket",
+        "c_type": "keyword",
+        "c_keyword": "keyword",
+        "c_numbers": "number",
+        "c_operators": "operator",
+        "c_string": "string",
+        "c_multi_line_comment": "multiLineComment",
+        "c_single_line_comment": "singleLineComment",
+        "c_comment_task_tag": "commentTaskTag",
+        "asm_directive": "keyword",
+        "asm_label": "foreground",
+        "pp_directive": "keyword",
+        "pp_header": "string",
+        "pp_default": "foreground",
+        "org.eclipse.cdt.internal.ui.text.doctools.multi": "javadoc",
+        "org.eclipse.cdt.internal.ui.text.doctools.single": "javadoc",
+        "org.eclipse.cdt.internal.ui.text.doctools.recognizedTag": "javadocTag",
+        "sourceHoverBackgroundColor": "sourceHoverBackground",
+        "matchingBracketsColor": "occurenceIndication",
+        "content_assist_parameters_foreground": "foreground",
+        "content_assist_parameters_background": "background",
+        "content_assist_proposals_foreground": "foreground",
+        "content_assist_proposals_background": "background",
+        "inactiveCodeColor": "occurrenceIndication"
+      },
+      "semantic": {
+        "semanticHighlighting.class": "class",
+        "semanticHighlighting.enum": "enum",
+        "semanticHighlighting.enumerator": "staticFinalField",
+        "semanticHighlighting.externalSDK": "staticMethod",
+        "semanticHighlighting.field": "field",
+        "semanticHighlighting.functionDeclaration": "methodDeclaration",
+        "semanticHighlighting.function": "method",
+        "semanticHighlighting.localVariableDeclaration": "localVariableDeclaration",
+        "semanticHighlighting.localVariable": "localVariable",
+        "semanticHighlighting.typeParameter": "typeParameter",
+        "semanticHighlighting.parameterVariable": "parameterVariable",
+        "semanticHighlighting.macroDefinition": "methodDeclaration",
+        "semanticHighlighting.methodDeclaration": "methodDeclaration",
+        "semanticHighlighting.method": "method",
+        "semanticHighlighting.namespace": "interface",
+        "semanticHighlighting.staticMethod": "staticMethod",
+        "semanticHighlighting.staticField": "staticField",
+        "semanticHighlighting.typedef": "class"
+      }
+    },
+    "org.eclipse.debug.ui": {
+      "mappings": {
+        "org.eclipse.debug.ui.inColor": "foreground",
+        "org.eclipse.debug.ui.outColor": "foreground",
+        "org.eclipse.debug.ui.consoleBackground": "background",
+        "org.eclipse.debug.ui.errorColor": "commentTaskTag"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.ant.ui": {
+      "mappings": {
+        "org.eclipse.ant.ui.textColor": "foreground",
+        "org.eclipse.ant.ui.tagsColor": "method",
+        "org.eclipse.ant.ui.dtdColor": "method",
+        "org.eclipse.ant.ui.commentsColor": "multiLineComment",
+        "org.eclipse.ant.ui.constantStringsColor": "string",
+        "org.eclipse.ant.ui.processingInstructionsColor": "foreground"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.pde.ui": {
+      "mappings": {
+        "editor.color.string": "string",
+        "editor.color.header_assignment": "operator",
+        "editor.color.header_value": "string",
+        "editor.color.default": "foreground",
+        "editor.color.header_attributes": "localVariable",
+        "editor.color.tag": "localVariable",
+        "editor.color.header_key": "keyword",
+        "editor.color.instr": "method",
+        "editor.color.header_osgi": "keyword",
+        "editor.color.xml_comment": "multiLineComment",
+        "editor.color.externalized_string": "string"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.wst.xml.ui": {
+      "mappings": {
+        "tagBorder": "localVariable",
+        "tagName": "localVariableDeclaration",
+        "tagAttributeName": "field",
+        "tagAttributeEquals": "foreground",
+        "tagAttributeValue": "string",
+        "xmlContent": "foreground",
+        "commentBorder": "multiLineComment",
+        "commentText": "multiLineComment",
+        "entityReference": "keyword",
+        "doctypeName": "method",
+        "doctypeExternalPubref": "method",
+        "doctypeExtrenalSysref": "method",
+        "doctypeExternalId": "method",
+        "declBoder": "method",
+        "declBorder": "method",
+        "cdataBorder": "method",
+        "cdataText": "foreground",
+        "piBorder": "method",
+        "piContent": "foreground"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.wst.html.ui": {
+      "mappings": {
+        "tagBorder": "localVariable",
+        "tagName": "localVariableDeclaration",
+        "tagAttributeName": "field",
+        "tagAttributeEquals": "foreground",
+        "tagAttributeValue": "string",
+        "xmlContent": "foreground",
+        "commentBorder": "multiLineComment",
+        "commentText": "multiLineComment",
+        "entityReference": "keyword",
+        "doctypeName": "method",
+        "doctypeExternalPubref": "method",
+        "doctypeExtrenalSysref": "method",
+        "doctypeExternalId": "method",
+        "declBoder": "method"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.wst.css.ui": {
+      "mappings": {
+        "PROPERTY_NAME": "field",
+        "CLASS": "method",
+        "ATTRIBUTE_VALUE": "method",
+        "UNIVERSAL": "method",
+        "COMBINATOR": "method",
+        "SEMI_COLON": "foreground",
+        "ATTRIBUTE_DELIM": "method",
+        "SELECTOR": "method",
+        "URI": "string",
+        "ATTRIBUTE_NAME": "method",
+        "COLON": "foreground",
+        "ID": "method",
+        "NORMAL": "foreground",
+        "STRING": "string",
+        "CURLY_BRACE": "bracket",
+        "PSEUDO": "method",
+        "COMMENT": "multiLineComment",
+        "PROPERTY_VALUE": "string",
+        "ATMARK_RULE": "method",
+        "ATTRIBUTE_OPERATOR": "method",
+        "MEDIA": "keyword"
+      },
+      "semantic": {}
+    },
+    "org.eclipse.wst.dtd.ui": {
+      "mappings": {
+        "dtdDefault": "foreground",
+        "dtdKeyword": "keyword",
+        "dtdData": "foreground",
+        "dtdString": "string",
+        "dtdSymbol": "field",
+        "dtdTag": "localVariableDeclaration",
+        "dtdTagName": "localVariableDeclaration",
+        "dtdComment": "multiLineComment"
+      },
+      "semantic": {}
+    },
+    "org.python.pydev": {
+      "mappings": {
+        "EDITOR_MATCHING_BRACKETS_COLOR": "bracket",
+        "CODE_COLOR": "foreground",
+        "KEYWORD_COLOR": "keyword",
+        "SELF_COLOR": "keyword",
+        "FUNC_NAME_COLOR": "method",
+        "BACKQUOTES_COLOR": "foreground",
+        "NUMBER_COLOR": "number",
+        "STRING_COLOR": "string",
+        "COMMENT_COLOR": "multiLineComment",
+        "DECORATOR_COLOR": "annotation",
+        "CLASS_NAME_COLOR": "class",
+        "PARENS_COLOR": "operator",
+        "OPERATORS_COLOR": "operator"
+      },
+      "semantic": {}
+    }
+  }
+}
