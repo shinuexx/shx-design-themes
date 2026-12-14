@@ -5,6 +5,8 @@ All notable changes to the ShX theme. Format: [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
 ### Fixed
 
 - The Visual Studio Marketplace rejected the VSIX ("was not built with an up-to-date VSSDK"): `manifest.json` and
