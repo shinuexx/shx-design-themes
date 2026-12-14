@@ -238,5 +238,19 @@ class VsixTest(unittest.TestCase):
                   "ReleaseNotes", "Icon", "PreviewImage", "Tags", "Preview"]
         self.assertEqual([n for n in schema if n in names], names)
 
+    def test_vssdk_18_metadata(self) -> None:
+        """What the Marketplace checks for Visual Studio 2026 (as Microsoft.VSSDK.BuildTools 18.12 writes it)."""
+        files = self.build()
+        manifest = json.loads(files["manifest.json"])
+        catalog = json.loads(files["catalog.json"])
+        self.assertEqual("18.0", manifest["sdk"])
+        self.assertEqual(["id", "version", "type", "sdk", "vsixId"], list(manifest)[:5])
+        self.assertEqual({"Microsoft.VisualStudio.Component.CoreEditor": "18.0"}, manifest["dependencies"])
+        self.assertEqual("ShX.Test,version=1.2.3.4,sdk=18.0", catalog["info"]["id"])
+        component, vsix = catalog["packages"]
+        self.assertEqual("18.0", component["dependencies"]["Microsoft.VisualStudio.Component.CoreEditor"])
+        self.assertEqual(("Vsix", "18.0"), (vsix["type"], vsix["sdk"]))
+        self.assertNotIn("sdk", component)
+
 if __name__ == "__main__":
     unittest.main()
