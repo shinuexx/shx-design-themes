@@ -2,7 +2,7 @@
 """Compares manifest.json and catalog.json of the VSIX build.py made with those of the reference VSIX the real
 VSSDK build tools packed from the same manifest and payload (ShX.Reference.csproj).
 
-    python vssdk-reference/compare.py dist/ShX-Theme-VisualStudio-<version>.vsix vssdk-reference/bin/reference.vsix
+    python vssdk-reference/compare.py dist/ShX-Theme-VisualStudio-<version>.vsix vssdk-reference/work/bin/reference.vsix
 
 Fails when the reference has a key ours lacks (that is how a missing "sdk" marker shows), or when a key that is
 not build-specific (ids, sizes, file names, the random extension folder) has a different value.

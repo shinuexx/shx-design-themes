@@ -109,16 +109,16 @@ jobs:
         shell: pwsh
         run: |
           $vsix = Get-ChildItem artifact -Recurse -Filter *.vsix | Select-Object -First 1
-          python vssdk-reference/prepare.py $vsix.FullName
+          python vssdk-reference/prepare.py $vsix.FullName vssdk-reference/work
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
           & $msbuild --version
-          & $msbuild vssdk-reference/ShX.Reference.csproj /restore /p:Configuration=Release /nologo /v:minimal
+          & $msbuild vssdk-reference/work/ShX.Reference.csproj /restore /p:Configuration=Release /nologo /v:minimal
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Compare with build.py's VSIX
         shell: pwsh
         run: |
           $vsix = Get-ChildItem artifact -Recurse -Filter *.vsix | Select-Object -First 1
-          $reference = Get-ChildItem vssdk-reference/bin -Recurse -Filter reference.vsix | Select-Object -First 1
+          $reference = Get-ChildItem vssdk-reference/work/bin -Recurse -Filter reference.vsix | Select-Object -First 1
           python vssdk-reference/compare.py $vsix.FullName $reference.FullName
