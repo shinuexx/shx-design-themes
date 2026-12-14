@@ -18,6 +18,7 @@ import json  # noqa: E402
 from shx_theme.palette import ANSI_NAMES, GOLDEN_FILE, RESOLVED, SHX, Color, resolve  # noqa: E402
 from shx_theme.theme import SHELL, SHELL_INTERNAL, build_theme  # noqa: E402
 from shx_theme.tokens import SHELL_INTERNAL_TOKENS, SHELL_TOKENS  # noqa: E402
+from shx_theme.vsix import VsixSpec, build_vsix  # noqa: E402
 from shx_theme.vstheme import to_xml  # noqa: E402
 
 THEME_GUID = "{cf8da76a-4e57-4c63-a7c9-5ff7a5e2eb03}"
@@ -208,6 +209,34 @@ class BuildInfoTest(unittest.TestCase):
         info = buildinfo.create("ShX Theme", "1.0.0-SNAPSHOT", "[18.0,19.0)", "https://example", self.info())
         self.assertEqual(info.summary(), "ShX Theme 1.0.0-SNAPSHOT+src-0123456789ab (local, unknown, src-0123456789ab)")
 
+
+
+class VsixTest(unittest.TestCase):
+    """The VSIX must look like one the VSSDK build tools pack (CI compares with a real one: vssdk-reference/)."""
+
+    SPEC = VsixSpec(extension_id="ShX.Test", version="1.2.3.4", publisher="ShInUeXx", display_name="ShX Theme",
+                    description="Test", tags="theme", vs_target="[18.0,19.0)", more_info="https://example.com",
+                    pkgdef_name="ShX.pkgdef", icon_name="icon.png", preview_name="preview.png",
+                    license_name="LICENSE.txt")
+
+    def build(self) -> dict[str, bytes]:
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ShX.vsix"
+            payload = {"ShX.pkgdef": b"x", "Resources/icon.png": b"i", "Resources/preview.png": b"p",
+                       "LICENSE.txt": b"l"}
+            build_vsix(self.SPEC, payload, path, (2026, 1, 1, 0, 0, 0))
+            with zipfile.ZipFile(path) as zf:
+                return {name: zf.read(name) for name in zf.namelist()}
+
+    def test_metadata_follows_the_schema_order(self) -> None:
+        import xml.etree.ElementTree as ET
+        ns = "{http://schemas.microsoft.com/developer/vsx-schema/2011}"
+        root = ET.fromstring(self.build()["extension.vsixmanifest"])
+        names = [child.tag.removeprefix(ns) for child in root.find(f"{ns}Metadata")]
+        schema = ["Identity", "DisplayName", "Description", "MoreInfo", "License", "GettingStartedGuide",
+                  "ReleaseNotes", "Icon", "PreviewImage", "Tags", "Preview"]
+        self.assertEqual([n for n in schema if n in names], names)
 
 if __name__ == "__main__":
     unittest.main()

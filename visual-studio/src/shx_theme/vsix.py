@@ -62,15 +62,17 @@ def vsixmanifest(spec: VsixSpec) -> str:
         f"    </InstallationTarget>"
         for arch in ("amd64", "arm64")
     )
+    # The VSIX schema fixes the order: ... MoreInfo, License, GettingStartedGuide, ReleaseNotes, Icon, PreviewImage,
+    # Tags. The VSSDK build tools reject a manifest that breaks it (VSSDK1062).
     optional = ""
     if spec.more_info:
         optional += f"    <MoreInfo>{escape(spec.more_info)}</MoreInfo>\n"
+    if spec.license_name:
+        optional += f"    <License>{spec.license_name}</License>\n"
     if spec.icon_name:
         optional += f"    <Icon>Resources\\{spec.icon_name}</Icon>\n"
     if spec.preview_name:
         optional += f"    <PreviewImage>Resources\\{spec.preview_name}</PreviewImage>\n"
-    if spec.license_name:
-        optional += f"    <License>{spec.license_name}</License>\n"
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
