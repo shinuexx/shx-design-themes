@@ -1,6 +1,9 @@
-"""Packages the compiled theme as a VSIX (an OPC zip), the same layout Microsoft.VSSDK.BuildTools
+"""Packages the compiled theme as a VSIX (an OPC zip), the same layout Microsoft.VSSDK.BuildTools 18.x
 produces for a pkgdef-only extension: extension.vsixmanifest, manifest.json, catalog.json,
-[Content_Types].xml and the payload files."""
+[Content_Types].xml and the payload files.
+
+CI packs the same manifest and payload with the real build tools and compares the JSON files
+(.github/workflows/visual-studio.yml, job vssdk; vssdk-reference/)."""
 
 from __future__ import annotations
 
@@ -23,6 +26,9 @@ CONTENT_TYPES = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 CORE_EDITOR = "Microsoft.VisualStudio.Component.CoreEditor"
+# The SDK marker the 18.x build tools write into manifest.json and catalog.json. The Marketplace rejects an
+# extension for Visual Studio 2026 (API 18.0+) without it: "was not built with an up-to-date VSSDK".
+SDK = "18.0"
 
 
 @dataclass(frozen=True)
@@ -51,8 +57,13 @@ def _extension_dir(extension_id: str) -> str:
 
 
 def _min_version(vs_target: str) -> str:
-    """[18.0,19.0) -> [18.0,)"""
+    """[18.0,19.0) -> [18.0,) (the Prerequisite range in extension.vsixmanifest)"""
     return vs_target.split(",")[0] + ",)"
+
+
+def _min_bound(vs_target: str) -> str:
+    """[18.0,19.0) -> 18.0 (how the 18.x build tools write the dependency in manifest.json and catalog.json)"""
+    return vs_target.split(",")[0].lstrip("[(").strip()
 
 
 def vsixmanifest(spec: VsixSpec) -> str:
@@ -62,15 +73,17 @@ def vsixmanifest(spec: VsixSpec) -> str:
         f"    </InstallationTarget>"
         for arch in ("amd64", "arm64")
     )
+    # The VSIX schema fixes the order: ... MoreInfo, License, GettingStartedGuide, ReleaseNotes, Icon, PreviewImage,
+    # Tags. The VSSDK build tools reject a manifest that breaks it (VSSDK1062).
     optional = ""
     if spec.more_info:
         optional += f"    <MoreInfo>{escape(spec.more_info)}</MoreInfo>\n"
+    if spec.license_name:
+        optional += f"    <License>{spec.license_name}</License>\n"
     if spec.icon_name:
         optional += f"    <Icon>Resources\\{spec.icon_name}</Icon>\n"
     if spec.preview_name:
         optional += f"    <PreviewImage>Resources\\{spec.preview_name}</PreviewImage>\n"
-    if spec.license_name:
-        optional += f"    <License>{spec.license_name}</License>\n"
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
@@ -97,12 +110,13 @@ def build_vsix(spec: VsixSpec, payload: dict[str, bytes], output: Path, timestam
     files = {"extension.vsixmanifest": vsixmanifest(spec).encode("utf-8"), **payload}
     install_size = sum(len(data) for data in files.values())
     extension_dir = _extension_dir(spec.extension_id)
-    dependencies = {CORE_EDITOR: _min_version(spec.vs_target)}
+    dependencies = {CORE_EDITOR: _min_bound(spec.vs_target)}
 
     manifest = {
         "id": spec.extension_id,
         "version": spec.version,
         "type": "Vsix",
+        "sdk": SDK,
         "vsixId": spec.extension_id,
         "extensionDir": extension_dir,
         "files": [{"fileName": "/" + name, "sha256": None} for name in files],
@@ -113,7 +127,7 @@ def build_vsix(spec: VsixSpec, payload: dict[str, bytes], output: Path, timestam
     def catalog(vsix_size: int) -> bytes:
         data = {
             "manifestVersion": "1.1",
-            "info": {"id": f"{spec.extension_id},version={spec.version}", "manifestType": "Extension"},
+            "info": {"id": f"{spec.extension_id},version={spec.version},sdk={SDK}", "manifestType": "Extension"},
             "packages": [
                 {
                     "id": f"Component.{spec.extension_id}",
@@ -129,6 +143,7 @@ def build_vsix(spec: VsixSpec, payload: dict[str, bytes], output: Path, timestam
                     "id": spec.extension_id,
                     "version": spec.version,
                     "type": "Vsix",
+                    "sdk": SDK,
                     "payloads": [{"fileName": output.name, "size": vsix_size}],
                     "vsixId": spec.extension_id,
                     "extensionDir": extension_dir,

@@ -5,6 +5,16 @@ All notable changes to the ShX theme. Format: [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
+### Fixed
+
+- The Visual Studio Marketplace rejected the VSIX ("was not built with an up-to-date VSSDK"): `manifest.json` and
+  `catalog.json` now carry the SDK metadata of the 18.x VSSDK build tools (`"sdk": "18.0"`, the core editor
+  dependency as `18.0`), and `extension.vsixmanifest` lists `License` before `Icon`, as the VSIX schema requires.
+  CI now packs the same manifest and files with the real `Microsoft.VSSDK.BuildTools` on Visual Studio 2026 and
+  fails if the two VSIX files differ.
+
 ## [1.0.0] - 2026-12-10
 
 First release.
