@@ -1,0 +1,5 @@
+# Every change is reviewed by the owner. GitHub requests the review automatically on pull requests.
+# Do not turn on "Require review from Code Owners" in a ruleset without a bypass for the owner: GitHub does not
+# let an author approve their own pull request.
+*                   @shinuexx
+/.github/           @shinuexx

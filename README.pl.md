@@ -54,6 +54,10 @@ Każdy build liczy wspólną paletę własnym kodem i przerywa się, jeśli wyni
 
 Tagi `-rc.N` (np. `v1.1.0-rc.1`) tworzą pre-release. Notatki do wydania pochodzą z sekcji `## [X.Y.Z]` w `CHANGELOG.md` danego motywu, więc przed tagiem przenieś tam wpisy z `[Unreleased]`.
 
+Wydanie: zmerguj PR, który dodaje `## [X.Y.Z] - RRRR-MM-DD` do changelogów, potem otaguj `main`. Wydanie z tagu zatrzymuje się, zanim cokolwiek zbuduje, jeśli otagowany commit nie należy do `main` albo któryś changelog wydania nie ma sekcji dla tej wersji. Wydania powstają najpierw jako wersje robocze i są publikowane, gdy wszystkie pliki są już dołączone, więc działają też z niezmiennymi wydaniami (immutable releases).
+
+Dependabot co tydzień proponuje aktualizacje actions, `@vscode/vsce`, builda Gradle i `Microsoft.VSSDK.BuildTools`; zgłaszanie podatności opisuje [SECURITY.md](SECURITY.md).
+
 ## Licencja
 
 [MIT](LICENSE)
