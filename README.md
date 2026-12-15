@@ -52,6 +52,10 @@ Every build evaluates the shared palette with its own code and fails unless the 
 
 `-rc.N` tags (e.g. `v1.1.0-rc.1`) create pre-releases. Release notes come from the `## [X.Y.Z]` section of each theme's `CHANGELOG.md`.
 
+To release: merge the PR that adds `## [X.Y.Z] - YYYY-MM-DD` to the changelogs, then tag `main`. A tag release stops before building anything if the tagged commit is not on `main` or a changelog of the release has no section for the version. Releases are published as drafts first and made public once every file is attached, so they also work with immutable releases.
+
+Dependabot proposes weekly updates of the actions, `@vscode/vsce`, the Gradle build and `Microsoft.VSSDK.BuildTools`; see [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
 ## Licence
 
 [MIT](LICENSE)

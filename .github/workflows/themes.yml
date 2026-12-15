@@ -10,6 +10,8 @@ name: Themes
 #                                    Vim/Neovim, Emacs, Notepad++, Eclipse, Qt Creator).
 # A version with -rc.N makes a pre-release. The VSIX and ZIP files are attached with SHA256SUMS; the release notes
 # come from the "## [X.Y.Z]" section of each theme's CHANGELOG.md.
+# Before anything is built, a tag release stops unless the tagged commit is on main and every changelog of the
+# release has a section for the version: merge the release PR first, then tag main.
 on:
   workflow_dispatch:
     inputs:
@@ -92,6 +94,31 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "Theme: $theme, version: ${version:-snapshot}, release: $release" >> "$GITHUB_STEP_SUMMARY"
 
+      - uses: actions/checkout@v7
+        if: steps.plan.outputs.release == 'true'
+        with:
+          fetch-depth: 0
+
+      - name: Check the release
+        if: steps.plan.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          VS: ${{ steps.plan.outputs.visual-studio }}
+          CODE: ${{ steps.plan.outputs.vscode }}
+          JB: ${{ steps.plan.outputs.jetbrains }}
+          ED: ${{ steps.plan.outputs.editors }}
+        run: |
+          set -euo pipefail
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::The tag points to $GITHUB_SHA, which is not on main: merge the release PR, then tag main"
+            exit 1
+          fi
+          if [ "$GITHUB_SHA" != "$(git rev-parse origin/main)" ]; then
+            echo "::warning::The tag points to $GITHUB_SHA, an older commit of main than its tip $(git rev-parse --short origin/main)"
+          fi
+          mapfile -t sections < <(.github/scripts/changelogs.sh "$VS" "$CODE" "$JB" "$ED")
+          .github/scripts/release-notes.sh --check "$VERSION" "${sections[@]}"
+
   visual-studio:
     needs: plan
     if: needs.plan.outputs.visual-studio == 'true'
@@ -146,20 +173,7 @@ jobs:
           mkdir release
           find artifacts \( -name '*.vsix' -o -name 'ShX-Theme-*.zip' \) -exec cp {} release/ \;
           (cd release && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
-          sections=()
-          if [ "$VS" = true ]; then sections+=("ShX for Visual Studio 2026=visual-studio/CHANGELOG.md"); fi
-          if [ "$CODE" = true ]; then sections+=("ShX for VS Code=vscode/CHANGELOG.md"); fi
-          if [ "$JB" = true ]; then sections+=("ShX for JetBrains IDEs=jetbrains/CHANGELOG.md"); fi
-          if [ "$ED" = true ]; then
-            sections+=("ShX for Windows Terminal=editors/windows-terminal/CHANGELOG.md"
-                       "ShX for Zed=editors/zed/CHANGELOG.md"
-                       "ShX for Sublime Text=editors/sublime-text/CHANGELOG.md"
-                       "ShX for Vim and Neovim=editors/vim/CHANGELOG.md"
-                       "ShX for Emacs=editors/emacs/CHANGELOG.md"
-                       "ShX for Notepad++=editors/notepad-plus-plus/CHANGELOG.md"
-                       "ShX for Eclipse=editors/eclipse/CHANGELOG.md"
-                       "ShX for Qt Creator=editors/qt-creator/CHANGELOG.md")
-          fi
+          mapfile -t sections < <(.github/scripts/changelogs.sh "$VS" "$CODE" "$JB" "$ED")
           .github/scripts/release-notes.sh "$VERSION" "${sections[@]}" > notes.md
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -173,4 +187,7 @@ jobs:
           set -euo pipefail
           flags=()
           if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
-          gh release create "$TAG" release/* --verify-tag --title "$TITLE" --notes-file notes.md "${flags[@]}"
+          # A draft first, published once every file is attached: works with immutable releases, which lock a
+          # release's files the moment it is published.
+          gh release create "$TAG" release/* --verify-tag --draft --title "$TITLE" --notes-file notes.md "${flags[@]}"
+          gh release edit "$TAG" --draft=false

@@ -1,0 +1,30 @@
+# Weekly update pull requests; CI checks every one of them like any other change.
+version: 2
+updates:
+  # Actions used by the workflows (checkout, setup-*, upload/download-artifact, gradle/actions).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: [ '*' ]
+
+  # @vscode/vsce, which packs the VS Code extension.
+  - package-ecosystem: npm
+    directory: /vscode
+    schedule:
+      interval: weekly
+
+  # The Gradle wrapper and the IntelliJ Platform Gradle Plugin of the JetBrains theme.
+  - package-ecosystem: gradle
+    directory: /jetbrains
+    schedule:
+      interval: weekly
+
+  # Microsoft.VSSDK.BuildTools of the reference VSIX: the Marketplace wants an up-to-date VSSDK, and the vssdk job
+  # fails on the update pull request if new build tools write a VSIX build.py does not match yet.
+  - package-ecosystem: nuget
+    directory: /visual-studio/vssdk-reference
+    schedule:
+      interval: weekly
